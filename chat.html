@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>消息 · 时政汇总</title>
+<style>
+:root{
+  --bg:#0a0e17; --card:#141c2b; --card2:#18212f;
+  --line:#232e40; --line2:#2c3a50;
+  --txt:#e6edf7; --txt2:#94a3b8; --txt3:#64748b;
+  --acc:#3b82f6; --acc2:#60a5fa; --accg:linear-gradient(135deg,#3b82f6,#06b6d4);
+  --red:#ef4444; --yel:#f59e0b; --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(1100px 600px at 10% -10%,#16233c 0%,transparent 55%),
+             radial-gradient(900px 500px at 90% 0%,#1a1a2e 0%,transparent 50%),
+             var(--bg);
+  color:var(--txt);font-family:"WenQuanYi Micro Hei","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#2a374c;border-radius:8px}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit;outline:none;border:none;background:none}
+button{cursor:pointer}
+.hide{display:none!important}
+
+/* 登录 */
+#auth{min-height:100vh;display:grid;place-items:center;padding:22px}
+.authbox{width:100%;max-width:390px;background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line2);border-radius:20px;padding:28px 26px 24px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.authlogo{font-size:36px;text-align:center;margin-bottom:8px}
+.authbox h1{font-size:20px;text-align:center;margin-bottom:5px}
+.authsub{text-align:center;font-size:11px;color:var(--txt3);letter-spacing:1px;margin-bottom:20px}
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.tabs button{flex:1;padding:9px;border-radius:9px;background:#0d1420;border:1px solid var(--line);color:var(--txt2);font-size:13px}
+.tabs button.on{border-color:transparent;background:var(--accg);color:#fff;font-weight:600}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:11.5px;color:var(--txt2);margin-bottom:5px}
+.fld input{width:100%;background:#0d1420;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font-size:13px}
+.fld input:focus{border-color:var(--acc)}
+.btnmain{width:100%;padding:11px;border-radius:10px;background:var(--accg);color:#fff;font-weight:700;font-size:14px;margin-top:5px}
+.hint{font-size:11.5px;min-height:17px;margin:6px 0;color:var(--txt3)}
+.hint.bad{color:#f87171}.hint.good{color:#4ade80}
+.altline{text-align:center;font-size:11.5px;color:var(--txt3);margin-top:13px}
+.altline a{color:var(--acc2);cursor:pointer;text-decoration:none}
+
+/* 主界面 */
+header{position:sticky;top:0;z-index:20;background:rgba(10,14,23,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.hwrap{max-width:1180px;margin:auto;padding:11px 20px;display:flex;align-items:center;gap:12px}
+.logo{font-size:17px;font-weight:800;letter-spacing:.3px}
+.logo a{color:var(--txt);text-decoration:none}
+.logo a:hover{color:var(--acc2)}
+.badge{font-size:10px;color:var(--txt3);border:1px solid var(--line);padding:3px 8px;border-radius:20px}
+.spacer{flex:1}
+.hme{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--txt2)}
+.hav{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.lnk{font-size:12px;color:var(--acc2);text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+.lnk:hover{border-color:var(--acc)}
+.wrap{max-width:1180px;margin:16px auto 40px;padding:0 20px;display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+.sessions,.chat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.sessions{height:calc(100vh - 110px);min-height:420px;display:flex;flex-direction:column}
+.sessions h3{font-size:12px;color:var(--txt3);letter-spacing:1px;padding:14px 15px 10px;display:flex;align-items:center}
+.sessions h3 em{font-style:normal;background:var(--red);color:#fff;font-size:10px;border-radius:8px;
+  padding:1px 6px;margin-left:auto}
+.sessions h3 em:empty{display:none}
+#sessList{flex:1;overflow:auto;padding:0 8px 10px}
+.sess{display:flex;align-items:center;gap:9px;padding:10px 9px;border-radius:10px;cursor:pointer;transition:.14s}
+.sess:hover{background:#111a28}
+.sess.on{background:rgba(59,130,246,.13);border:1px solid rgba(59,130,246,.35)}
+.sav{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;flex:none}
+.sinof,.sinfo{flex:1;min-width:0}
+.sinfo b,.sinfo b{font-size:12.5px;font-weight:600;display:block}
+.sinfo span,.sinfo span{font-size:10.5px;color:var(--txt3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.sess i{font-style:normal;background:var(--red);color:#fff;font-size:10px;min-width:17px;height:17px;
+  border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.chat{height:calc(100vh - 110px);min-height:420px;display:flex;flex-direction:column}
+#chatHead{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px;
+  font-size:12px;color:var(--txt3);min-height:57px}
+#chatHead b{color:var(--txt);font-size:13px;display:block}
+#chatHead span{font-size:10.5px;color:var(--txt3)}
+#chatHead .lnk{margin-left:auto}
+#msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.empty{text-align:center;color:var(--txt3);font-size:12px;line-height:1.9;margin:auto;padding:20px}
+.msg{display:flex;gap:9px;max-width:84%;align-self:flex-start}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.mav{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;
+  font-weight:700;color:#fff;flex:none;margin-top:2px}
+.bub{background:#0f1725;border:1px solid var(--line);border-radius:4px 13px 13px 13px;padding:10px 12px;min-width:60px}
+.msg.me .bub{background:linear-gradient(135deg,#1d4ed8,#0e7490);border-color:transparent;border-radius:13px 4px 13px 13px}
+.mt{font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.bub em{font-style:normal;font-size:9.5px;color:var(--txt3);display:block;text-align:right;margin-top:5px}
+.msg.me .bub em{color:rgba(255,255,255,.65)}
+.mq{border-left:3px solid var(--yel);background:rgba(245,158,11,.1);border-radius:7px;padding:7px 9px;margin-bottom:7px;cursor:pointer}
+.mq:hover{background:rgba(245,158,11,.18)}
+.mq b{font-size:11.5px;display:block;color:var(--txt);margin-bottom:2px}
+.mq span{font-size:10px;color:var(--txt3)}
+.composer{border-top:1px solid var(--line);padding:11px 13px 13px}
+#quoteBar:empty{display:none}
+.qb{display:flex;align-items:center;gap:8px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);
+  border-radius:8px;padding:7px 9px;margin-bottom:8px;font-size:11px}
+.qb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qb em{font-style:normal;color:var(--txt3);margin-left:6px}
+.qb b{color:#f87171;font-weight:400;cursor:pointer}
+#txt{width:100%;min-height:62px;max-height:140px;resize:vertical;background:#0d1420;border:1px solid var(--line);
+  border-radius:10px;padding:10px 11px;font-size:13px;line-height:1.6}
+#txt:focus{border-color:var(--acc)}
+.cbar{display:flex;gap:8px;margin-top:9px;align-items:center}
+.cbar button{padding:8px 13px;border-radius:9px;font-size:12px;border:1px solid var(--line);color:var(--txt2)}
+.cbar button:hover{border-color:var(--acc);color:var(--acc2)}
+.cbar #btnSend{margin-left:auto;background:var(--accg);border-color:transparent;color:#fff;font-weight:600;padding:8px 20px}
+.cbar #btnSend:hover{color:#fff;filter:brightness(1.1)}
+
+/* 弹层 */
+.mask{position:fixed;inset:0;background:rgba(4,7,12,.78);backdrop-filter:blur(5px);z-index:50;
+  display:grid;place-items:center;padding:20px}
+.dlg{width:100%;max-width:560px;max-height:82vh;overflow:auto;background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line2);border-radius:16px;padding:20px 22px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.dlg h3{font-size:15px;margin-bottom:13px}
+.dlg input{width:100%;background:#0d1420;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px;margin-bottom:10px}
+.qi{display:flex;flex-direction:column;gap:3px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;
+  margin-bottom:7px;cursor:pointer;transition:.15s}
+.qi:hover{border-color:var(--acc);background:rgba(59,130,246,.07)}
+.qi b{font-size:12.5px}
+.qi span{font-size:10.5px;color:var(--txt3)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(14px);z-index:99;
+  background:#1e293b;border:1px solid var(--line2);color:var(--txt);padding:9px 18px;border-radius:24px;
+  font-size:12.5px;opacity:0;transition:.24s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.ntab{padding:5px 11px;border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--txt2);
+  background:#0d1420;display:inline-flex;align-items:center;gap:4px;transition:.15s}
+.ntab:hover{border-color:var(--acc)}
+.ntab.on{border-color:transparent;background:var(--accg);color:#fff;font-weight:600}
+.ntab em{font-style:normal;background:var(--red);color:#fff;font-size:10px;border-radius:8px;
+  padding:1px 5px;min-width:15px;text-align:center}
+.ntab em:empty{display:none}
+.notif{display:flex;gap:9px;padding:10px 9px;border-radius:10px;cursor:pointer;align-items:flex-start}
+.notif:hover{background:#111a28}
+.notif.un{background:rgba(59,130,246,.09)}
+.notif .ni{width:30px;height:30px;border-radius:50%;background:#0d1420;display:grid;place-items:center;
+  font-size:14px;flex:none;border:1px solid var(--line)}
+.notif .nc{flex:1;min-width:0}
+.notif .nc b{font-size:12.5px;display:block;font-weight:600}
+.notif .nc span{font-size:10.5px;color:var(--txt3);display:block;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.notif .nt{font-size:10px;color:var(--txt3);flex:none;margin-top:2px}
+.notifs-head{display:flex;align-items:center;padding:4px 8px 8px}
+.notifs-head button{margin-left:auto;font-size:11px;color:var(--acc2);border:1px solid var(--line);
+  border-radius:8px;padding:4px 9px;background:#0d1420}
+.notifs-head button:hover{border-color:var(--acc)}
+@media(max-width:800px){
+  .wrap{grid-template-columns:1fr;padding:0 12px}
+  .sessions,.chat{height:auto;min-height:0}
+  .sessions{max-height:250px}
+  .chat{height:70vh}
+  .badge{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 登录 / 注册 -->
+<div id="auth">
+  <div class="authbox">
+    <div class="authlogo">💬</div>
+    <h1>消息 · 私信</h1>
+    <div class="authsub">与 帖 子 本 共 用 本 机 账 号</div>
+    <div class="tabs"><button id="tLogin" class="on">登录</button><button id="tReg">注册</button></div>
+    <form id="fLogin">
+      <div class="fld"><label>账号</label><input id="lUser" autocomplete="username" placeholder="3–16 位字母数字下划线"></div>
+      <div class="fld"><label>密码</label><input id="lPass" type="password" autocomplete="current-password" placeholder="至少 6 位"></div>
+      <div class="hint" id="lHint">&nbsp;</div>
+      <button class="btnmain" type="submit">登 录</button>
+    </form>
+    <form id="fReg" class="hide">
+      <div class="fld"><label>账号</label><input id="rUser" placeholder="3–16 位字母数字下划线"></div>
+      <div class="fld"><label>昵称</label><input id="rNick" maxlength="12" placeholder="别人看到的名字"></div>
+      <div class="fld"><label>密码</label><input id="rPass" type="password" placeholder="至少 6 位"></div>
+      <div class="fld"><label>确认密码</label><input id="rPass2" type="password" placeholder="再输一次"></div>
+      <div class="hint" id="rHint">&nbsp;</div>
+      <button class="btnmain" type="submit">注 册 并 登 录</button>
+    </form>
+    <div class="altline">演示账号 <b>admin / admin123</b> · 返回<a href="index.html">帖子本</a></div>
+  </div>
+</div>
+
+<!-- 主界面 -->
+<div id="app" class="hide">
+  <header><div class="hwrap">
+    <div class="logo"><a href="index.html">📰 时政汇总 · 消息</a></div>
+    <div class="badge">● 纯本地 · 无服务器</div>
+    <div class="spacer"></div>
+    <div class="hme"><div class="hav" id="meAv">A</div><b id="meName">我</b></div>
+    <a class="lnk" href="index.html">返回帖子本</a>
+    <button class="lnk" id="btnLogout">退出</button>
+  </div></header>
+  <div class="wrap">
+    <aside class="sessions">
+      <h3 style="gap:7px"><button id="tabChat" class="ntab on">💬 私信</button><button id="tabNotif" class="ntab">🔔 动态<em id="notifN"></em></button><em id="totalUn"></em></h3>
+      <div id="sessList"></div>
+    </aside>
+    <section class="chat">
+      <div id="chatHead">从左侧选择一个联系人开始聊天</div>
+      <div id="msgs"><div class="empty">💬<br>本机其他账号会出现在左侧</div></div>
+      <div class="composer" id="composer">
+        <div id="quoteBar"></div>
+        <textarea id="txt" placeholder="输入消息… Ctrl+Enter 发送"></textarea>
+        <div class="cbar">
+          <button id="btnQuote">🔗 引用帖子</button>
+          <button id="btnSend">发 送</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="modal"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 局域网共享同步层（与帖子本相同） ============ */
+const SYNC_KEYS=['shizheng.users.v1','shizheng.posts.v1','shizheng.views.v1','shizheng.likes.v1','shizheng.follows.v1','shizheng.comments.v1','shizheng.favorites.v1','shizheng.chats.v1','shizheng.blocks.v1','shizheng.fspecial.v1','shizheng.fgroups.v1','shizheng.notifs.v1'];
+const SYNC_BASE=location.port==='8765'?'':(location.protocol==='file:'?'http://localhost:8765':'http://'+(location.hostname||'localhost')+':8765');
+let SYNC_REV=0, _dirty=new Set(), _pushTimer=null, _online=false, _needSeed=false, _syncRefresh=null;
+const setRefresh=fn=>{_syncRefresh=fn};
+(function syncBoot(){
+  try{
+    const x=new XMLHttpRequest(); x.open('GET',SYNC_BASE+'/api/state',false); x.send();
+    if(x.status===200){
+      const s=JSON.parse(x.responseText), d=s.data||{};
+      _online=true; SYNC_REV=s.rev||0;
+      if(SYNC_KEYS.some(k=>k in d))
+        SYNC_KEYS.forEach(k=>{if(k in d){let v=d[k];
+          if(k==='shizheng.users.v1'&&v&&typeof v==='object')Object.keys(v).forEach(n=>{if(v[n]&&v[n].deleted)delete v[n]});
+          try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}});
+      else if(SYNC_KEYS.some(k=>localStorage.getItem(k)!==null)) _needSeed=true;
+    }
+  }catch(e){}
+})();
+function pushState(){
+  if(!_online||!_dirty.size)return;
+  const data={};
+  _dirty.forEach(k=>{try{data[k]=JSON.parse(localStorage.getItem(k))}catch(e){}});
+  _dirty.clear();
+  fetch(SYNC_BASE+'/api/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})})
+    .then(r=>r.json()).then(s=>{if(s&&typeof s.rev==='number')SYNC_REV=s.rev}).catch(()=>{});
+}
+function markDirty(k){
+  if(SYNC_KEYS.indexOf(k)<0)return;
+  _dirty.add(k); clearTimeout(_pushTimer); _pushTimer=setTimeout(pushState,120);
+}
+setInterval(()=>{
+  if(!_online)return;
+  fetch(SYNC_BASE+'/api/state?rev='+SYNC_REV,{cache:'no-store'}).then(r=>r.json()).then(s=>{
+    if(!s||s.unchanged)return;
+    if(typeof s.rev==='number')SYNC_REV=s.rev;
+    const d=s.data||{}; let changed=false;
+    SYNC_KEYS.forEach(k=>{
+      if(!(k in d))return;
+      let v=d[k];
+      if(k==='shizheng.users.v1'&&v&&typeof v==='object')Object.keys(v).forEach(n=>{if(v[n]&&v[n].deleted)delete v[n]});
+      v=JSON.stringify(v);
+      if(localStorage.getItem(k)!==v){try{localStorage.setItem(k,v);changed=true}catch(e){}}
+    });
+    if(changed&&_syncRefresh)_syncRefresh();
+  }).catch(()=>{});
+},2500);
+
+/* ============ 存储层：与帖子本共用 localStorage ============ */
+const KU='shizheng.users.v1', KS='shizheng.session.v1', KP='shizheng.posts.v1', KCH='shizheng.chats.v1';
+const KB='shizheng.blocks.v1', KN='shizheng.notifs.v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)};
+/* 新注册账号分配 10 位数字 ID（与主页规则一致） */
+function allocNumId(){
+  let id,guard=0;
+  do{id=String(Math.floor(1e9+Math.random()*9e9));}
+  while(Object.values(USERS).some(a=>String(a.numId)===id)&&++guard<50);
+  return id;
+}
+const AV=['#3b82f6','#ef4444','#22c55e','#f59e0b','#a855f7','#06b6d4','#ec4899','#14b8a6'];
+const avc=s=>AV[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%AV.length];
+const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));markDirty(k);return true}catch(e){toast('💾 本地空间不足');return false}};
+let USERS=get(KU,{}), POSTS=get(KP,[]), CHATS=get(KCH,{}), BLOCKS=get(KB,{}), NOTIFS=get(KN,{});
+Object.keys(USERS).forEach(n=>{if(USERS[n]&&USERS[n].deleted)delete USERS[n]});
+if(!USERS||typeof USERS!=='object'||Array.isArray(USERS))USERS={};
+if(!POSTS||!Array.isArray(POSTS))POSTS=[];
+if(!CHATS||typeof CHATS!=='object'||Array.isArray(CHATS))CHATS={};
+if(!BLOCKS||typeof BLOCKS!=='object'||Array.isArray(BLOCKS))BLOCKS={};
+if(!NOTIFS||typeof NOTIFS!=='object'||Array.isArray(NOTIFS))NOTIFS={};
+if(!BLOCKS||typeof BLOCKS!=='object'||Array.isArray(BLOCKS))BLOCKS={};
+const hasBlockedMe=uid=>Array.isArray(BLOCKS[uid])&&BLOCKS[uid].indexOf(ME)>=0;
+const isBlocked=uid=>Array.isArray(BLOCKS[ME])&&BLOCKS[ME].indexOf(uid)>=0;
+let ME=null, CUR=null, pendQuote=null, TT;
+
+const cid=(a,b)=>[a,b].sort().join('|');
+const nick=uid=>(USERS[uid]&&USERS[uid].nick)||uid;
+function full(t){const D=new Date(t),p=n=>String(n).padStart(2,'0');
+  return `${D.getFullYear()}-${p(D.getMonth()+1)}-${p(D.getDate())} ${p(D.getHours())}:${p(D.getMinutes())}`}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(TT);TT=setTimeout(()=>t.classList.remove('on'),1900)}
+function showHint(el,msg,type){el.textContent=msg||'\u00a0';el.className='hint'+(type?' '+type:'')}
+function modal(html,after){
+  $('modal').innerHTML=`<div class="mask" id="mask"><div class="dlg" onclick="event.stopPropagation()">${html}</div></div>`;
+  $('mask').onclick=closeModal; if(after)after();
+}
+function closeModal(){$('modal').innerHTML=''}
+
+/* ============ 账号 ============ */
+function switchTab(login){
+  $('tLogin').classList.toggle('on',login);$('tReg').classList.toggle('on',!login);
+  $('fLogin').classList.toggle('hide',!login);$('fReg').classList.toggle('hide',login);
+  showHint($('lHint'),'');showHint($('rHint'),'');
+}
+$('tLogin').onclick=()=>switchTab(true);
+$('tReg').onclick=()=>switchTab(false);
+$('fLogin').onsubmit=e=>{
+  e.preventDefault();
+  const u=$('lUser').value.trim().toLowerCase(), p=$('lPass').value, acc=USERS[u];
+  if(!acc)return showHint($('lHint'),'⚠️ 账号不存在，请先注册或去帖子本注册','bad');
+  if(acc.p!==hash(p))return showHint($('lHint'),'⚠️ 密码不对','bad');
+  doLogin(u);
+};
+$('fReg').onsubmit=e=>{
+  e.preventDefault();
+  const u=$('rUser').value.trim().toLowerCase(), n=$('rNick').value.trim(),
+        p=$('rPass').value, p2=$('rPass2').value;
+  if(!/^[A-Za-z0-9_]{3,16}$/.test(u))return showHint($('rHint'),'⚠️ 账号需 3–16 位字母数字下划线','bad');
+  if(p.length<6)return showHint($('rHint'),'⚠️ 密码至少 6 位','bad');
+  if(p!==p2)return showHint($('rHint'),'⚠️ 两次输入的密码不一致','bad');
+  if(USERS[u])return showHint($('rHint'),'⚠️ 账号已存在，直接登录吧','bad');
+  USERS[u]={u,nick:n||u,bio:'',p:hash(p),sq:'默认安全问题（建议修改）',sa:'123456',ct:Date.now(),numId:allocNumId()};
+  set(KU,USERS);doLogin(u);
+};
+function doLogin(u){
+  ME=u;set(KS,{u,at:Date.now()});
+  $('auth').classList.add('hide');$('app').classList.remove('hide');
+  $('meName').textContent=nick(u).slice(0,12);
+  $('meAv').textContent=nick(u).slice(0,1).toUpperCase();
+  $('meAv').style.background=avc(u);
+  renderSessions();renderChat();
+}
+$('btnLogout').onclick=()=>{
+  if(!confirm('退出登录？消息还在本机'))return;
+  ME=null;CUR=null;localStorage.removeItem(KS);
+  $('app').classList.add('hide');$('auth').classList.remove('hide');
+};
+
+/* ============ 会话列表 ============ */
+let VIEW='chat';
+const NOTIF_META={like:['👍','赞了你的帖子'],fav:['⭐','收藏了你的帖子'],follow:['🎉','关注了你'],
+  comment:['💬','评论了你的帖子'],reply:['↩️','回复了你的评论'],mention:['📣','提到了你']};
+function setTabs(){
+  $('tabChat').classList.toggle('on',VIEW==='chat');
+  $('tabNotif').classList.toggle('on',VIEW==='notif');
+}
+$('tabChat').onclick=()=>{VIEW='chat';setTabs();renderSessions();};
+$('tabNotif').onclick=()=>{VIEW='notif';setTabs();renderSessions();};
+function unreadOf(uid){
+  return (CHATS[cid(ME,uid)]||[]).filter(m=>m.to===ME&&!m.read).length;
+}
+function renderSessions(){
+  const uns=(NOTIFS[ME]||[]).filter(n=>!n.read).length;
+  if($('notifN'))$('notifN').textContent=uns||'';
+  if(VIEW==='notif')return renderNotifs();
+  const rows=Object.values(USERS).filter(u=>u.u!==ME&&!isBlocked(u.u)&&!hasBlockedMe(u.u)).map(u=>{
+    const arr=CHATS[cid(ME,u.u)]||[], last=arr[arr.length-1];
+    return {u,last,un:unreadOf(u.u),t:last?last.ct:(u.ct||0)};
+  }).sort((a,b)=>b.t-a.t);
+  $('totalUn').textContent=rows.reduce((s,r)=>s+r.un,0)||'';
+  $('sessList').innerHTML=rows.length?rows.map(r=>`<div class="sess ${r.u.u===CUR?'on':''}" data-uid="${esc(r.u.u)}">
+    <div class="sav" style="background:${avc(r.u.u)}">${esc(nick(r.u.u).slice(0,1).toUpperCase())}</div>
+    <div class="sinfo"><b>${esc(nick(r.u.u))}</b><span>${r.last?((r.last.quote?'[引用] ':'')+esc(r.last.text||'（仅引用帖子）')):'还没有消息，打个招呼吧'}</span></div>
+    ${r.un?`<i>${r.un}</i>`:''}</div>`).join('')
+    :'<div class="empty">👥<br>本机还没有其他账号<br>去帖子本注册一个，就能互发消息</div>';
+  $('sessList').querySelectorAll('.sess').forEach(x=>x.onclick=()=>openChat(x.dataset.uid));
+}
+/* ============ 动态通知（被关注 / 被赞 / 被收藏 / 被评论 / 被@） ============ */
+function renderNotifs(){
+  $('totalUn').textContent='';
+  const arr=((NOTIFS[ME]||[])).slice().sort((a,b)=>b.ct-a.ct);
+  $('sessList').innerHTML=arr.length?
+    '<div class="notifs-head"><span style="font-size:11px;color:var(--txt3)">🔔 我的动态（'+arr.length+'）</span><button id="nReadAll">全部已读</button></div>'+
+    arr.map(n=>{
+      const mt=NOTIF_META[n.type]||['🔔','有新动态'];
+      const body=n.ptitle?`《${n.ptitle}》${n.text?'：'+n.text:''}`:(n.text||'');
+      return `<div class="notif ${n.read?'':'un'}" data-id="${esc(n.id)}">
+        <div class="ni">${mt[0]}</div>
+        <div class="nc"><b>${esc(n.fromNick||n.from||'有人')} ${mt[1]}</b>${body?`<span>${esc(body)}</span>`:''}</div>
+        <div class="nt">${full(n.ct)}</div></div>`;
+    }).join('')
+    :'<div class="empty">🔔<br>还没有动态<br>被关注、被赞、被收藏、被评论、被@都会出现在这里</div>';
+  if($('nReadAll'))$('nReadAll').onclick=()=>{
+    (NOTIFS[ME]||[]).forEach(n=>n.read=true);
+    set(KN,NOTIFS); renderSessions(); toast('✅ 全部已读');
+  };
+  $('sessList').querySelectorAll('.notif').forEach(x=>x.onclick=()=>{
+    const n=(NOTIFS[ME]||[]).find(y=>y.id===x.dataset.id); if(!n)return;
+    n.read=true; set(KN,NOTIFS);
+    if(n.type==='follow')location.href='index.html?profile='+encodeURIComponent(n.from||'');
+    else if(n.pid)location.href='index.html?post='+encodeURIComponent(n.pid);
+    else renderSessions();
+  });
+}
+
+/* ============ 聊天 ============ */
+function openChat(uid){
+  if(!USERS[uid]||uid===ME)return;
+  if(isBlocked(uid)||hasBlockedMe(uid))return toast('无法发起私聊（存在拉黑关系）');
+  CUR=uid;
+  let changed=false;
+  (CHATS[cid(ME,uid)]||[]).forEach(m=>{if(m.to===ME&&!m.read){m.read=true;changed=true}});
+  if(changed)set(KCH,CHATS);
+  renderSessions();renderChat();
+}
+function msgHtml(m){
+  const mine=m.from===ME;
+  const q=m.quote?`<div class="mq" data-pid="${esc(m.quote.pid)}"><b>🔗 ${esc(m.quote.title||'原帖')}</b>
+    <span>@${esc(m.quote.nick||'未知')} · ${esc(m.quote.cat||'')}</span></div>`:'';
+  return `<div class="msg ${mine?'me':''}">
+    <div class="mav" style="background:${avc(m.from)}">${esc(nick(m.from).slice(0,1).toUpperCase())}</div>
+    <div class="bub">${q}${m.text?`<div class="mt">${esc(m.text)}</div>`:''}<em>${full(m.ct)}</em></div>
+  </div>`;
+}
+function renderChat(){
+  if(CUR){
+    $('chatHead').innerHTML=`<div class="hav" style="background:${avc(CUR)}">${esc(nick(CUR).slice(0,1).toUpperCase())}</div>
+      <div><b>${esc(nick(CUR))}</b><span>@${esc(CUR)}</span></div>
+      <a class="lnk" href="index.html?profile=${encodeURIComponent(CUR)}">看主页</a>`;
+  }else{
+    $('chatHead').textContent='从左侧选择一个联系人开始聊天';
+  }
+  const arr=CUR?(CHATS[cid(ME,CUR)]||[]):[];
+  $('msgs').innerHTML=CUR?(arr.length?arr.map(msgHtml).join(''):'<div class="empty">👋<br>还没有消息，说点什么吧</div>')
+    :'<div class="empty">💬<br>本机其他账号会出现在左侧</div>';
+  $('msgs').querySelectorAll('.mq').forEach(x=>x.onclick=()=>{
+    location.href='index.html?post='+encodeURIComponent(x.dataset.pid)});
+  $('msgs').scrollTop=$('msgs').scrollHeight;
+}
+function send(){
+  if(!CUR)return toast('先选一个联系人 😄');
+  if(isBlocked(CUR)||hasBlockedMe(CUR))return toast('无法发送（存在拉黑关系）');
+  const t=$('txt').value.trim();
+  if(!t&&!pendQuote)return toast('写点内容再发 😄');
+  const c=cid(ME,CUR), arr=CHATS[c]||(CHATS[c]=[]);
+  arr.push({id:hash(ME+Date.now()+Math.random()),from:ME,to:CUR,text:t,
+    ct:Date.now(),read:false,quote:pendQuote?{...pendQuote}:null});
+  set(KCH,CHATS);$('txt').value='';pendQuote=null;showQuote();
+  renderChat();renderSessions();
+}
+$('btnSend').onclick=send;
+$('txt').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();send()}};
+
+function showQuote(){
+  const bar=$('quoteBar');
+  bar.innerHTML=pendQuote?`<div class="qb"><span>🔗 ${esc(pendQuote.title||'原帖')}<em>@${esc(pendQuote.nick||'未知')}</em></span><b id="qClear">✕</b></div>`:'';
+  if($('qClear'))$('qClear').onclick=()=>{pendQuote=null;showQuote()};
+}
+$('btnQuote').onclick=()=>{
+  modal(`<h3>🔗 引用帖子</h3><div style="font-size:11px;color:var(--txt3);margin-bottom:10px">选一条帖子附在消息里，对方可点开原帖</div>
+    <input id="qSearch" placeholder="搜索标题 / 正文 / 作者"><div id="qList"></div>`,()=>{
+    const draw=()=>{
+      const q=$('qSearch').value.trim().toLowerCase();
+      const arr=POSTS.filter(p=>!q||(p.title+p.body+(p.nick||'')+(p.quote?p.quote.title:'')).toLowerCase().includes(q)).slice(0,60);
+      $('qList').innerHTML=arr.length?arr.map(p=>`<div class="qi" data-id="${esc(p.id)}"><b>${esc(p.title)}</b>
+        <span>@${esc(p.nick||p.uid)} · ${esc(p.cat)} · ${esc(String(p.body||'').slice(0,50))}</span></div>`).join('')
+        :'<div class="empty">没有匹配的帖子</div>';
+      $('qList').querySelectorAll('.qi').forEach(x=>x.onclick=()=>{
+        const p=POSTS.find(y=>y.id===x.dataset.id); if(!p)return;
+        pendQuote={pid:p.id,title:p.title,nick:p.nick||p.uid,cat:p.cat,excerpt:String(p.body||'').slice(0,80),ct:p.ct};
+        showQuote();closeModal();toast('🔗 已引用帖子');
+      });
+    };
+    $('qSearch').oninput=draw;draw();setTimeout(()=>$('qSearch').focus(),50);
+  });
+};
+
+/* 跨页面同步 */
+window.addEventListener('storage',e=>{
+  if(e.key===KCH){CHATS=get(KCH,{});renderSessions();renderChat()}
+  if(e.key===KU){USERS=get(KU,{});renderSessions()}
+  if(e.key===KP){POSTS=get(KP,[])}
+  if(e.key===KB){BLOCKS=get(KB,{})}
+  if(e.key===KN){NOTIFS=get(KN,{});renderSessions()}
+  if(e.key===KS&&!e.newValue&&ME){ME=null;CUR=null;$('app').classList.add('hide');$('auth').classList.remove('hide')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* 局域网共享：别的设备发消息后刷新 */
+setRefresh(function(){
+  USERS=get(KU,{}); if(!USERS||typeof USERS!=='object'||Array.isArray(USERS))USERS={};
+  POSTS=get(KP,[]); if(!Array.isArray(POSTS))POSTS=[];
+  CHATS=get(KCH,{}); if(!CHATS||typeof CHATS!=='object'||Array.isArray(CHATS))CHATS={};
+  BLOCKS=get(KB,{}); if(!BLOCKS||typeof BLOCKS!=='object'||Array.isArray(BLOCKS))BLOCKS={};
+  NOTIFS=get(KN,{}); if(!NOTIFS||typeof NOTIFS!=='object'||Array.isArray(NOTIFS))NOTIFS={};
+  if(!ME)return;
+  renderSessions(); if(CUR&&VIEW==='chat')renderChat();
+});
+setTimeout(()=>{
+  if(!_needSeed||!_online)return;
+  const data={};
+  SYNC_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)try{data[k]=JSON.parse(v)}catch(e){}});
+  fetch(SYNC_BASE+'/api/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})})
+    .then(r=>r.json()).then(s=>{if(s&&typeof s.rev==='number')SYNC_REV=s.rev}).catch(()=>{});
+  _needSeed=false;
+},400);
+
+/* 启动 */
+(function(){
+  const s=get(KS,null);
+  if(s&&USERS[s.u])doLogin(s.u); else switchTab(false);
+  const to=new URLSearchParams(location.search).get('to');
+  if(to&&USERS[to]&&to!==ME)setTimeout(()=>openChat(to),200);
+})();
+</script>
+
+</body>
+</html>
