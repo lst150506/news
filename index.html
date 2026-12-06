@@ -319,6 +319,21 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
 .catsel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .catsel button{padding:5px 12px;border:1px solid var(--line);border-radius:20px;font-size:12px;color:var(--txt2)}
 .catsel button.on{color:#fff;border-color:transparent;font-weight:600}
+.copts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.copts .ecol{flex:1;min-width:120px;padding:7px 11px;border:1px solid var(--line);border-radius:9px;font-size:12.5px;background:var(--card);color:var(--txt)}
+.copts .ctog{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--txt2);cursor:pointer;white-space:nowrap}
+.copts .ctog input{accent-color:#8b5cf6}
+.coltag{cursor:pointer;color:#a78bfa}
+.coltag:hover{text-decoration:underline}
+.draftlist{max-height:52vh;overflow:auto;margin-bottom:12px}
+.draftitem{padding:11px 13px;border:1px solid var(--line);border-radius:11px;margin-bottom:9px;background:var(--card)}
+.draftitem b{display:block;font-size:13.5px;margin-bottom:4px}
+.draftitem span{display:block;font-size:11.5px;color:var(--txt2);line-height:1.5;word-break:break-all}
+.draftitem em{display:block;font-style:normal;font-size:10.5px;color:var(--txt3);margin-top:5px}
+.draftitem div{display:flex;gap:7px;margin-top:8px}
+.draftitem button{padding:4px 11px;border:1px solid var(--line);border-radius:8px;font-size:11.5px;color:var(--txt2)}
+.draftitem button:hover{border-color:var(--acc);color:var(--acc)}
+.draftitem button.dg{color:#f87171;border-color:rgba(248,113,113,.35)}
 .etitle{width:100%;background:#0d1420;border:1px solid var(--line);border-radius:10px;padding:11px 12px;
   font-size:15px;font-weight:600;margin-bottom:9px}
 .etitle:focus,.ebody:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
@@ -343,12 +358,40 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
 .vpreview .vn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vpreview .vs{color:var(--txt3);font-size:10.5px}
 .vpreview b{color:#f87171;cursor:pointer;font-weight:400;padding:0 4px}
+.fchip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:7px 10px;margin:5px 5px 0 0;
+  border:1px solid var(--line2);border-radius:9px;background:#0d1420;color:var(--txt2);font-size:11.5px;
+  text-decoration:none;transition:.15s;vertical-align:middle}
+.fchip:hover{border-color:var(--acc);color:var(--acc2);background:rgba(59,130,246,.07)}
+.fchip em{font-style:normal;color:var(--txt3);font-size:10px;flex:none}
+.fdrop{margin-top:9px;border:1.5px dashed rgba(148,163,184,.4);border-radius:11px;padding:11px;text-align:center;
+  font-size:11.5px;color:var(--txt3);cursor:pointer;transition:.16s}
+.fdrop:hover,.fdrop.over{border-color:var(--acc);color:var(--acc2);background:rgba(59,130,246,.06)}
+.fprev{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:130px;overflow:auto}
+.fprev div{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;
+  background:#0d1420;font-size:11.5px}
+.fprev div span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fprev div em{font-style:normal;color:var(--txt3);font-size:10px}
+.fprev div b{color:#f87171;cursor:pointer;font-weight:400;padding:0 3px}
 .eact{display:flex;gap:8px;margin-top:15px;align-items:center}
 .eact em{font-style:normal;font-size:11px;color:var(--txt3);margin-right:auto}
 .eact button{padding:9px 17px;border-radius:9px;font-size:13px;font-weight:600;transition:.16s}
 .eact .cancel{border:1px solid var(--line);color:var(--txt2);background:#0d1420}
 .eact .ok{background:var(--accg);color:#fff;box-shadow:0 5px 16px rgba(59,130,246,.3)}
 .eact .ok[disabled]{opacity:.5;cursor:not-allowed}
+.dnrow{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:9px;background:#0d1420;cursor:pointer;transition:.15s}
+.dnrow:hover{border-color:var(--line2)}
+.dnrow .di{font-size:19px;width:26px;text-align:center;flex:none}
+.dnrow .dt{flex:1;min-width:0}
+.dnrow .dt b{display:block;font-size:13px;font-weight:600}
+.dnrow .dt span{display:block;font-size:11px;color:var(--txt3);margin-top:3px;line-height:1.5}
+.sw{width:38px;height:22px;border-radius:12px;background:#2a374c;position:relative;flex:none;transition:.18s}
+.sw:after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;
+  background:#94a3b8;transition:.18s}
+.sw.on{background:var(--acc)}
+.sw.on:after{left:19px;background:#fff}
+.dntip{font-size:11.5px;color:var(--txt3);background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);
+  border-radius:9px;padding:9px 11px;line-height:1.7;margin-top:4px}
 
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:70;display:grid;place-items:center;padding:26px}
 .lbwrap{display:flex;align-items:center;gap:14px;max-width:100%}
@@ -447,8 +490,13 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
     <div class="menu hide" id="menu">
       <div id="mHome">👤 我的主页</div>
       <div id="mMsg">💬 消息<em id="mMsgN"></em></div>
+      <div id="mDnd">🔕 免打扰设置</div>
       <div id="mProfile">⚙️ 账号设置</div>
+      <div id="mDrafts">📝 草稿箱<em id="mDraftN"></em></div>
+      <div id="mMyReview" style="display:none">⏳ 我的待审核<em id="mMyRevN"></em></div>
+      <div id="mReview" style="display:none">📋 帖子审核<em id="mRevN"></em></div>
       <div id="mBlocks">🚫 黑名单管理</div>
+      <div id="mReports" style="display:none">📨 举报处理<em id="mRepN"></em></div>
       <div id="mExport">📦 导出我的数据</div>
       <div id="mImport">📥 导入数据</div>
       <hr>
@@ -456,6 +504,8 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
     </div>
   </div>
 </div></header>
+
+<div id="banBar" style="display:none"></div>
 
 <div class="stats">
   <div class="st"><b id="sAll">0</b><span>累计帖子</span></div>
@@ -468,7 +518,9 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
 
 <div class="bar">
   <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  <button class="chip" id="draftEntry" style="color:#a78bfa;border-color:rgba(139,92,246,.4)">📝 草稿箱<em id="draftN"></em></button>
   <button class="chip" id="blockEntry" style="color:#f87171;border-color:rgba(248,113,113,.4)">🚫 黑名单<em id="blkN"></em></button>
+  <button class="chip" id="dndEntry" style="color:#94a3b8;border-color:rgba(148,163,184,.4)">🔔 免打扰</button>
   <div class="srch"><span>🔎</span><input id="q" placeholder="搜标题 / 正文 / 作者"></div>
 </div>
 
@@ -500,7 +552,7 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
 /* ============ 局域网共享同步层 ============
    服务端是唯一数据源；页面启动时同步拉取，写操作即时推送，定时轮询刷新。
    会话不共享——每台设备各自登录；file:// 打开时自动退回纯本地模式。 */
-const SYNC_KEYS=['shizheng.users.v1','shizheng.posts.v1','shizheng.views.v1','shizheng.likes.v1','shizheng.follows.v1','shizheng.comments.v1','shizheng.favorites.v1','shizheng.chats.v1','shizheng.blocks.v1','shizheng.fspecial.v1','shizheng.fgroups.v1','shizheng.notifs.v1'];
+const SYNC_KEYS=['shizheng.users.v1','shizheng.posts.v1','shizheng.views.v1','shizheng.likes.v1','shizheng.follows.v1','shizheng.comments.v1','shizheng.favorites.v1','shizheng.chats.v1','shizheng.blocks.v1','shizheng.fspecial.v1','shizheng.fgroups.v1','shizheng.notifs.v1','shizheng.reports.v1','shizheng.drafts.v1','shizheng.reviews.v1'];
 const SYNC_BASE=location.port==='8765'?'':(location.protocol==='file:'?'http://localhost:8765':'http://'+(location.hostname||'localhost')+':8765');
 let SYNC_REV=0, _dirty=new Set(), _pushTimer=null, _online=false, _needSeed=false, _syncRefresh=null;
 const setRefresh=fn=>{_syncRefresh=fn};
@@ -551,7 +603,7 @@ setInterval(()=>{
 const KU='shizheng.users.v1', KS='shizheng.session.v1', KP='shizheng.posts.v1';
 const KV='shizheng.views.v1', KL='shizheng.likes.v1', KF='shizheng.follows.v1';
 const KCM='shizheng.comments.v1', KFAV='shizheng.favorites.v1';
-const KB='shizheng.blocks.v1', KSF='shizheng.fspecial.v1', KFG='shizheng.fgroups.v1', KN='shizheng.notifs.v1';
+const KB='shizheng.blocks.v1', KSF='shizheng.fspecial.v1', KFG='shizheng.fgroups.v1', KN='shizheng.notifs.v1', KR='shizheng.reports.v1', KD='shizheng.drafts.v1', KRV='shizheng.reviews.v1';
 const KC='shizheng.demoCleaned.v1', SV='shizheng.seen.v1';
 const DEMO_TITLES=new Set([
   '（这条是你自己发的）试试点我看看详情 👉','国务院常务会议部署下一阶段经济工作',
@@ -673,11 +725,56 @@ function videoCover(file){
     setTimeout(()=>finish(''),3000);
   });
 }
+/* ============ 通用附件：任意格式，局域网共享，离线时存本机 ============ */
+const FCACHE={};
+const fmtSize=n=>{n=+n||0;return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'};
+async function saveAttachment(id,blob,name){
+  if(_online){
+    try{
+      const r=await fetch(SYNC_BASE+'/api/file/'+encodeURIComponent(id),{method:'POST',
+        headers:{'Content-Type':blob.type||'application/octet-stream','X-File-Name':encodeURIComponent(name||'文件')},body:blob});
+      if(r.ok)return;
+    }catch(e){}
+  }
+  try{await idb('readwrite',s=>s.put(blob,'f:'+id));}
+  catch(e){throw new Error(blob.size>1.5*1024*1024?'附件保存失败：服务端不可用':'本机空间不足')}
+}
+async function readAttachment(id){
+  if(!id)return null;
+  if(_online){try{const r=await fetch(SYNC_BASE+'/api/file/'+encodeURIComponent(id),{cache:'no-store'});if(r.ok)return await r.blob()}catch(e){}}
+  try{const b=await idb('readonly',s=>s.get('f:'+id));if(b)return b}catch(e){}
+  return null;
+}
+function fileHref(f){return _online?(SYNC_BASE+'/api/file/'+encodeURIComponent(f.id)):'#'}
+function fileChip(f){
+  return `<a class="fchip" href="${esc(fileHref(f))}" data-fid="${esc(f.id)}" data-fname="${esc(f.name||'附件')}" ${_online?'download':''} title="${esc(f.name||'附件')}">📎 ${esc(f.name||'附件')}<em>${fmtSize(f.size)}</em></a>`
+}
+async function downloadAttachment(id,name){
+  const a=document.createElement('a'); a.download=name||'附件';
+  if(_online){a.href=SYNC_BASE+'/api/file/'+encodeURIComponent(id);document.body.appendChild(a);a.click();a.remove();return;}
+  const b=await readAttachment(id);
+  if(!b)return toast('附件不在本机，连上局域网服务后再试');
+  const u=URL.createObjectURL(b);a.href=u;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('.fchip');
+  if(a&&(!_online||a.getAttribute('href')==='#')){
+    e.preventDefault(); downloadAttachment(a.dataset.fid,a.dataset.fname);
+  }
+});
 
 let USERS=get(KU,{}); if(!USERS||typeof USERS!=='object')USERS={};
 Object.keys(USERS).forEach(u=>{if(USERS[u]&&USERS[u].deleted)delete USERS[u]});
 /* 账号数字 ID：管理员 0；新注册默认分配 10 位随机数字；老账号登录时自动补发 */
 const numIdOf=u=>{const a=USERS[u];return a&&a.numId!=null?String(a.numId):''};
+/* 让服务端为账号生成 i/[用户id].html 独立主页，已存在则跳过 */
+function ensureProfiles(list){
+  if(!_online||!list||!list.length)return;
+  fetch(SYNC_BASE+'/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({users:list})}).catch(()=>{});
+}
+function profileUrl(uid){return 'i/'+encodeURIComponent(numIdOf(uid))+'.html'}
 function allocNumId(){
   let id,guard=0;
   do{id=String(Math.floor(1e9+Math.random()*9e9));}
@@ -693,7 +790,9 @@ set(KU,USERS);
 
 let ME=null, POSTS=[], curCat='全部', curQ='', viewIdx=-1;
 let VIEWS=get(KV,{}), LIKES=get(KL,{}), FOLLOWS=get(KF,{});
-let COMMENTS=get(KCM,{}), FAVS=get(KFAV,{});
+let COMMENTS=get(KCM,{}), FAVS=get(KFAV,{}), DRAFTS=get(KD,[]), REVIEWS=get(KRV,[]);
+if(!Array.isArray(DRAFTS))DRAFTS=[];
+if(!Array.isArray(REVIEWS))REVIEWS=[];
 if(!VIEWS||typeof VIEWS!=='object'||Array.isArray(VIEWS))VIEWS={};
 if(!LIKES||typeof LIKES!=='object'||Array.isArray(LIKES))LIKES={};
 if(!FOLLOWS||typeof FOLLOWS!=='object'||Array.isArray(FOLLOWS))FOLLOWS={};
@@ -704,6 +803,8 @@ if(!BLOCKS||typeof BLOCKS!=='object'||Array.isArray(BLOCKS))BLOCKS={};
 if(!FSPECIAL||typeof FSPECIAL!=='object'||Array.isArray(FSPECIAL))FSPECIAL={};
 if(!FGROUPS||typeof FGROUPS!=='object'||Array.isArray(FGROUPS))FGROUPS={};
 if(!NOTIFS||typeof NOTIFS!=='object'||Array.isArray(NOTIFS))NOTIFS={};
+let REPORTS=get(KR,[]);
+if(!Array.isArray(REPORTS))REPORTS=[];
 let SEEN=new Set(); try{SEEN=new Set(JSON.parse(sessionStorage.getItem(SV)||'[]'))}catch(e){}
 
 /* 一次性清理旧示例数据 */
@@ -729,6 +830,11 @@ const isFollowing=uid=>(FOLLOWS[ME]||[]).indexOf(uid)>=0;
 const isBlocked=uid=>(BLOCKS[ME]||[]).indexOf(uid)>=0;
 const hasBlockedMe=uid=>Array.isArray(BLOCKS[uid])&&BLOCKS[uid].indexOf(ME)>=0;
 const isSpecial=uid=>(FSPECIAL[ME]||[]).indexOf(uid)>=0;
+/* 封禁判断：ban.until 为 null 表示永久；封禁期间可浏览/点赞/收藏，其余写操作被限制 */
+const isAdmin=uid=>uid==='admin';
+const isBanned=uid=>{const b=USERS[uid]&&USERS[uid].ban;return !!(b&&(!b.until||b.until>Date.now()))};
+const banLeft=b=>b.until?b.until-Date.now():Infinity;
+const banLeftText=b=>b.until?(banLeft(b)>864e5?Math.ceil(banLeft(b)/864e5)+' 天':Math.max(1,Math.ceil(banLeft(b)/36e5))+' 小时'):'永久';
 const myGroups=()=>FGROUPS[ME]||(FGROUPS[ME]={});
 const quoteOf=p=>p&&p.quote&&p.quote.pid?p.quote:null;
 const makeQuote=p=>({pid:p.id,title:p.title,nick:p.nick||p.uid,cat:p.cat,
@@ -758,9 +864,9 @@ function extractMentions(raw){
   return out;
 }
 /* 写一条动态通知到对方的消息页 */
-function notify(uid,type,extra){
+function notify(uid,type,extra,sys){
   if(!uid||uid===ME||!USERS[uid])return;
-  if(isBlocked(uid)||hasBlockedMe(uid))return;
+  if(!sys&&(isBlocked(uid)||hasBlockedMe(uid)))return;
   const N=NOTIFS[uid]||(NOTIFS[uid]=[]);
   N.push(Object.assign({id:hash(uid+Date.now()+Math.random()+type),type,
     from:ME,fromNick:(USERS[ME]&&USERS[ME].nick)||ME,ct:Date.now(),read:false},extra||{}));
@@ -797,7 +903,9 @@ function toggleFav(pid,fromDetail){
   render(); toast(now?'⭐ 已收藏':'已取消收藏');
 }
 function addComment(pid,text){
+  if(isBanned(ME))return toast('🚫 你已被封禁，无法发表评论');
   const p=POSTS.find(x=>x.id===pid);
+  if(p&&p.uid!==ME&&p.cc==='off')return toast('🔇 作者已关闭评论区');
   if(p&&p.uid!==ME&&hasBlockedMe(p.uid))return toast('作者已将你拉黑，无法评论');
   if(p&&p.uid!==ME&&isBlocked(p.uid))return toast('你已拉黑作者，先解除拉黑再评论');
   if(p&&p.uid!==ME&&hasBlockedMe(p.uid))return toast('对方已将你拉黑，无法评论');
@@ -817,6 +925,23 @@ function delComment(pid,cid){
   arr.splice(k,1); if(!arr.length)delete COMMENTS[pid];
   set(KCM,COMMENTS); render(); toast('🗑 评论已删除');
 }
+/* 作者：精选 / 取消精选一条评论 */
+function toggleCommentFeat(pid,cid){
+  const p=POSTS.find(x=>x.id===pid);
+  if(!p||p.uid!==ME)return toast('只有作者可以精选评论');
+  const c=commentsOf(pid).find(x=>x.id===cid); if(!c)return;
+  c.feat=c.feat?null:Date.now();
+  if(!c.feat)delete c.feat;
+  set(KCM,COMMENTS);
+  toast(c.feat?'⭐ 已设为精选':'已取消精选');
+}
+/* 作者：开启 / 关闭评论区 */
+function toggleCmtOpen(pid){
+  const p=POSTS.find(x=>x.id===pid);
+  if(!p||p.uid!==ME)return toast('只有作者可以修改');
+  p.cc=p.cc==='off'?'on':'off'; savePosts();
+  toast(p.cc==='off'?'🔇 评论区已关闭':'💬 评论区已开启');
+}
 function forgetPost(pid){
   const p=POSTS.find(x=>x.id===pid);
   if(p&&p.video)removeVideo(p.video.id);
@@ -831,7 +956,9 @@ function toggleCommentLike(pid,cid){
   set(KCM,COMMENTS); return true;
 }
 function addReply(pid,cid,text){
+  if(isBanned(ME))return toast('🚫 你已被封禁，无法回复');
   const p=POSTS.find(x=>x.id===pid);
+  if(p&&p.uid!==ME&&p.cc==='off')return toast('🔇 作者已关闭评论区');
   if(p&&p.uid!==ME&&hasBlockedMe(p.uid))return toast('作者已将你拉黑，无法回复');
   if(p&&p.uid!==ME&&isBlocked(p.uid))return toast('你已拉黑作者，先解除拉黑再回复');
   if(p&&p.uid!==ME&&hasBlockedMe(p.uid))return toast('对方已将你拉黑，无法回复');
@@ -855,17 +982,18 @@ function delReply(pid,cid,rid){
   c.replies.splice(k,1); set(KCM,COMMENTS); render(); toast('🗑 回复已删除');
 }
 function renderComments(pid){
-  const arr=commentsOf(pid);
-  if(!arr.length)return '<div class="pfempty">还没有评论，来当第一个吧</div>';
-  return arr.slice().sort((a,b)=>a.ct-b.ct).map(c=>{
+  const p=POSTS.find(x=>x.id===pid);
+  const own=p&&p.uid===ME, featMode=p&&p.cfeat;
+  const cRow=c=>{
     const rp=repliesOf(c), cid=esc(c.id);
     const reps=rp.length?`<div class="crl">${rp.map(r=>`<div class="cr">
       <b data-view="${esc(r.uid)}">${esc(r.nick||r.uid)}</b><em>${ago(r.ct)}</em><span>${mentionHtml(r.text)}</span>
       ${r.uid===ME?`<s data-delreply="${cid}" data-rid="${esc(r.id)}">删除</s>`:''}</div>`).join('')}</div>`:'';
-    return `<div class="cmt">
+    return `<div class="cmt" ${c.feat?'style="background:rgba(245,158,11,.06);border-radius:10px;padding-left:4px"':''}>
     <div class="pav" style="background:${avc(c.uid)}">${esc((c.nick||'u').slice(0,1).toUpperCase())}</div>
     <div class="cc"><div class="cn"><b style="cursor:pointer" data-view="${esc(c.uid)}">${esc(c.nick||c.uid)}</b><em>${ago(c.ct)}</em>
-      ${c.uid===ME?`<span class="cd" data-cid="${cid}">删除</span>`:''}</div>
+      ${c.feat?'<span style="color:#f59e0b;font-size:10.5px">⭐ 精选</span>':''}
+      ${own?`<span class="cd" data-cfeat="${cid}" style="cursor:pointer;color:#f59e0b">${c.feat?'取消精选':'⭐ 精选'}</span><span class="cd" data-cid="${cid}">删除</span>`:''}</div>
     <div class="ct">${mentionHtml(c.text)}</div>
     <div class="cops">
       <span class="cl ${cLiked(c)?'on':''}" data-clike="${cid}">${cLiked(c)?'❤️':'🤍'} ${cLikeN(c)}</span>
@@ -874,7 +1002,17 @@ function renderComments(pid){
     <div class="rbox" data-rbox="${cid}"><input maxlength="200" placeholder="回复 @${esc(c.nick||c.uid)}… Ctrl+Enter 发送">
       <button data-rsend="${cid}">发送</button><button class="gh" data-rcancel="${cid}">取消</button></div>
     </div></div>`;
-  }).join('');
+  };
+  const arr=commentsOf(pid);
+  if(featMode&&!own){
+    const featArr=arr.filter(c=>c.feat);
+    if(!featArr.length)return '<div class="pfempty">⭐ 作者已开启精选评论，精选内容会在这里展示</div>';
+    return `<div style="font-size:11px;color:#f59e0b;margin-bottom:8px">⭐ 作者精选评论（${featArr.length}）</div>`+featArr.slice().sort((a,b)=>a.ct-b.ct).map(cRow).join('');
+  }
+  if(!arr.length)return '<div class="pfempty">还没有评论，来当第一个吧</div>';
+  const featArr=arr.filter(c=>c.feat);
+  const head=featMode&&own?`<div style="font-size:11px;color:#f59e0b;margin-bottom:8px">⭐ 精选模式：${featArr.length} 条精选对外展示，普通评论仅你可见（点评论旁「⭐ 精选」标记）</div>`:'';
+  return head+arr.slice().sort((a,b)=>a.ct-b.ct).map(cRow).join('');
 }
 function toggleLike(pid,fromDetail){
   const arr=LIKES[pid]||(LIKES[pid]=[]);
@@ -890,6 +1028,7 @@ function toggleLike(pid,fromDetail){
   render(); toast(now?'❤️ 已点赞':'已取消点赞');
 }
 function toggleFollow(uid){
+  if(isBanned(ME))return toast('🚫 你已被封禁，无法关注');
   if(uid===ME)return toast('不能关注自己呀');
   const arr=FOLLOWS[ME]||(FOLLOWS[ME]=[]);
   const k=arr.indexOf(uid), now=k<0;
@@ -911,6 +1050,7 @@ function toggleFollow(uid){
 }
 /* 特别关注：必须先关注；帖子流可用「⭐ 特别」只看 TA 们 */
 function toggleSpecial(uid){
+  if(isBanned(ME))return toast('🚫 你已被封禁，无法特别关注');
   if(uid===ME)return toast('不能特别关注自己');
   if(!isFollowing(uid)){
     if(hasBlockedMe(uid))return toast('对方已将你拉黑，无法关注');
@@ -1000,8 +1140,10 @@ $('fReg').onsubmit=e=>{
     if(exist.p===hash(p)){ return doLogin(u.toLowerCase()); }
     return showHint($('rHint'),'⚠️ 账号已存在：输对原密码可直接登录；忘记了请用「忘记密码」找回','bad');
   }
-  USERS[u.toLowerCase()]={u:u.toLowerCase(),p:hash(p),nick:n||u,bio:'',sq,sa,ct:Date.now(),numId:allocNumId()};
+  const nid=allocNumId();
+  USERS[u.toLowerCase()]={u:u.toLowerCase(),p:hash(p),nick:n||u,bio:'',sq,sa,ct:Date.now(),numId:nid};
   set(KU,USERS);
+  ensureProfiles([{id:nid,uid:u.toLowerCase()}]);
   showHint($('rHint'),'✅ 注册成功，正在进入…','good');
   setTimeout(()=>doLogin(u.toLowerCase()),420);
 };
@@ -1048,6 +1190,7 @@ $('goReset').onclick=$('goReset2').onclick=openReset;
 function doLogin(u){
   ME=u; set(KS,{u,at:Date.now()});
   if($('blockEntry'))$('blockEntry').style.display='';
+  if($('draftEntry'))$('draftEntry').style.display='';
   if(USERS[u].numId==null){USERS[u].numId=allocNumId();set(KU,USERS);} /* 老账号补发 ID */
   loadPosts();
   $('auth').classList.add('hide');
@@ -1059,10 +1202,13 @@ function doLogin(u){
 }
 function logout(){ ME=null; localStorage.removeItem(KS); $('auth').classList.remove('hide');
   if($('blockEntry'))$('blockEntry').style.display='none';
+  if($('draftEntry'))$('draftEntry').style.display='none';
+  if($('mReports'))$('mReports').style.display='none';
   $('lPass').value=''; renderAccts(); switchTab(false); }
 
 /* 账号设置 */
 function openAccountSettings(){
+  if(isBanned(ME))return toast('🚫 你已被封禁，无法修改资料');
   const acc=USERS[ME];
   modal(`<h3>⚙️ 账号设置</h3>
     <div class="fld"><label>账号（不可改）</label><div class="inp"><span>👤</span><input value="${esc(acc.u)}" disabled></div></div>
@@ -1127,6 +1273,8 @@ function deleteAccount(){
   delete BLOCKS[uid];
   Object.keys(BLOCKS).forEach(x=>{const a=BLOCKS[x],k=a.indexOf(uid);if(k>=0)a.splice(k,1);if(!a.length)delete BLOCKS[x];});
   set(KB,BLOCKS);
+  /* 清理与该账号相关的举报记录 */
+  REPORTS=REPORTS.filter(r=>r.by!==uid&&r.uid!==uid); set(KR,REPORTS);
   delete FSPECIAL[uid];
   Object.keys(FSPECIAL).forEach(x=>{const a=FSPECIAL[x],k=a.indexOf(uid);if(k>=0)a.splice(k,1);if(!a.length)delete FSPECIAL[x];});
   set(KSF,FSPECIAL);
@@ -1139,6 +1287,12 @@ function deleteAccount(){
   Object.keys(NOTIFS).forEach(x=>{const a=NOTIFS[x].filter(n=>n.from!==uid);
     if(a.length)NOTIFS[x]=a;else delete NOTIFS[x];});
   set(KN,NOTIFS);
+  /* 草稿箱 */
+  DRAFTS.filter(d=>d.uid===uid).forEach(d=>{if(d.video&&d.video.id)removeVideo(d.video.id)});
+  DRAFTS=DRAFTS.filter(d=>d.uid!==uid); set(KD,DRAFTS);
+  /* 待审核帖子 */
+  REVIEWS.filter(r=>r.uid===uid).forEach(r=>{if(r.video&&r.video.id)removeVideo(r.video.id)});
+  REVIEWS=REVIEWS.filter(r=>r.uid!==uid); set(KRV,REVIEWS);
   /* 私信会话 */
   const chats=get('shizheng.chats.v1',{});
   Object.keys(chats).forEach(k=>{if(String(k).split('|').indexOf(uid)>=0)delete chats[k];});
@@ -1153,6 +1307,11 @@ function deleteAccount(){
 $('mProfile').onclick=openAccountSettings;
 $('mBlocks').onclick=openBlocks;
 $('blockEntry').onclick=openBlocks;
+$('mDrafts').onclick=openDrafts;
+$('draftEntry').onclick=openDrafts;
+$('mReview').onclick=openReview;
+$('mMyReview').onclick=openMyReviews;
+$('mReports').onclick=openReports;
 
 /* 黑名单管理：查看已拉黑账号并一键移出 */
 function openBlocks(){
@@ -1171,6 +1330,223 @@ function openBlocks(){
     document.querySelectorAll('#modal .pickrow').forEach(x=>x.onclick=e=>{
       if(e.target.closest('.fbtn'))return;
       openProfile(x.dataset.view);});
+  });
+}
+
+/* ============ 草稿箱 ============ */
+function openDrafts(){
+  const arr=DRAFTS.filter(d=>d.uid===ME).sort((a,b)=>(b.ut||b.ct)-(a.ut||a.ct));
+  modal(`<h3>📝 草稿箱（${arr.length}） <em>未发布的帖子都在这里</em></h3>
+  <div class="draftlist">${arr.length?arr.map(d=>`<div class="draftitem" data-id="${esc(d.id)}">
+    <b>${esc(d.title||'（无标题）')}</b>
+    <span>${esc((d.body||'').slice(0,110)||'（无正文）')}</span>
+    <em>${esc(d.cat||'国内')} · ${full(d.ut||d.ct)}${d.col?' · 📚 '+esc(d.col):''}${(d.imgs||[]).length?' · 🖼 '+d.imgs.length+' 图':''}${d.video?' · 🎬 视频':''}${(d.files||[]).length?' · 📎 '+d.files.length+' 附件':''}</em>
+    <div><button data-dedit="${esc(d.id)}">✏️ 继续编辑并发布</button><button class="dg" data-ddel="${esc(d.id)}">🗑 删除草稿</button></div>
+  </div>`).join(''):'<div class="pfempty">草稿箱是空的<br>发帖时点「💾 存草稿」，下次可以继续编辑发布</div>'}</div>
+  <div class="eact"><em></em><button class="ok" id="drNew">＋ 写新帖子</button></div>`,
+  ()=>{
+    document.querySelectorAll('#modal [data-dedit]').forEach(b=>b.onclick=()=>{
+      const d=DRAFTS.find(x=>x.id===b.dataset.dedit); if(d){closeModal();openEditor(null,{draft:d});}
+    });
+    document.querySelectorAll('#modal [data-ddel]').forEach(b=>b.onclick=()=>{
+      if(!confirm('删除这份草稿？'))return;
+      const k=DRAFTS.findIndex(x=>x.id===b.dataset.ddel);
+      if(k>=0){const d=DRAFTS[k];if(d.video&&d.video.id)removeVideo(d.video.id);DRAFTS.splice(k,1);set(KD,DRAFTS);}
+      openDrafts(); toast('🗑 草稿已删除');
+    });
+    $('drNew').onclick=()=>{closeModal();openEditor(null);};
+  },true);
+}
+
+/* ============ 帖子审核：作者提交 → 管理员通过/驳回 ============ */
+function openReview(){
+  if(!isAdmin(ME))return toast('仅管理员可审核帖子');
+  const arr=REVIEWS.slice().sort((a,b)=>(a.submitAt||a.ct)-(b.submitAt||b.ct));
+  modal(`<h3>📋 帖子审核（${arr.length}） <em>审核通过后才会出现在公开帖子流</em></h3>
+  <div class="draftlist">${arr.length?arr.map(r=>`<div class="draftitem" data-id="${esc(r.id)}">
+    <b>${esc(r.title||'（无标题）')}</b>
+    <span>${esc((r.body||'').slice(0,130)||'（无正文）')}</span>
+    <em>@${esc(r.uid)} · ${esc(r.cat||'国内')} · ${full(r.submitAt||r.ct)}${r.col?' · 📚 '+esc(r.col):''}${(r.imgs||[]).length?' · 🖼 '+r.imgs.length+' 图':''}${r.video?' · 🎬 视频':''}${(r.files||[]).length?' · 📎 '+r.files.length+' 附件':''}</em>
+    <div><button data-rpass="${esc(r.id)}">✅ 通过</button><button class="dg" data-rfail="${esc(r.id)}">❌ 驳回</button></div>
+  </div>`).join(''):'<div class="pfempty">审核队列是空的<br>没有待审核的帖子</div>'}</div>
+  <div class="eact"><em></em><button class="cancel" id="rvC">关闭</button></div>`,
+  ()=>{
+    document.querySelectorAll('#modal [data-rpass]').forEach(b=>b.onclick=()=>approvePost(b.dataset.rpass));
+    document.querySelectorAll('#modal [data-rfail]').forEach(b=>b.onclick=()=>{
+      if(!confirm('驳回这条帖子？帖子将退回作者草稿箱，作者可修改后重新提交'))return;
+      rejectPost(b.dataset.rfail);
+    });
+    $('rvC').onclick=closeModal;
+  },true);
+}
+function approvePost(id){
+  if(!isAdmin(ME))return toast('仅管理员可审核');
+  const k=REVIEWS.findIndex(x=>x.id===id);
+  if(k<0)return toast('该帖子已不在审核队列');
+  const r=REVIEWS[k];
+  const post={...r}; delete post.submitAt;
+  POSTS.push(post); savePosts();
+  REVIEWS.splice(k,1); set(KRV,REVIEWS);
+  notify(r.uid,'approved',{pid:r.id,ptitle:r.title},true);
+  render(); openReview(); toast('✅ 已通过审核，帖子已发布');
+}
+function rejectPost(id){
+  if(!isAdmin(ME))return toast('仅管理员可审核');
+  const k=REVIEWS.findIndex(x=>x.id===id);
+  if(k<0)return toast('该帖子已不在审核队列');
+  const r=REVIEWS[k];
+  DRAFTS.push({id:hash(r.id+'draft'),uid:r.uid,cat:r.cat,title:r.title,body:r.body,
+    imgs:(r.imgs||[]).slice(),video:r.video?{...r.video}:null,
+    files:(r.files||[]).map(f=>({...f})),quote:r.quote?{...r.quote}:null,
+    col:r.col||null,cc:r.cc||'on',cfeat:r.cfeat?true:null,ct:r.ct,ut:Date.now(),rejected:true});
+  set(KD,DRAFTS);
+  REVIEWS.splice(k,1); set(KRV,REVIEWS);
+  notify(r.uid,'rejected',{ptitle:r.title},true);
+  render(); openReview(); toast('❌ 已驳回，帖子已退回作者草稿箱');
+}
+/* 作者查看自己待审帖子的状态 */
+function openMyReviews(){
+  const arr=REVIEWS.filter(r=>r.uid===ME).sort((a,b)=>(b.submitAt||b.ct)-(a.submitAt||a.ct));
+  modal(`<h3>⏳ 我的待审核帖子（${arr.length}）</h3>
+  <div class="draftlist">${arr.length?arr.map(r=>`<div class="draftitem">
+    <b>${esc(r.title||'（无标题）')}</b>
+    <span>${esc((r.body||'').slice(0,110)||'（无正文）')}</span>
+    <em>已提交 ${full(r.submitAt||r.ct)} · 审核通过后将自动出现在帖子流</em>
+  </div>`).join(''):'<div class="pfempty">没有待审核的帖子</div>'}</div>
+  <div class="eact"><em></em><button class="ok" id="mrC">知道了</button></div>`,
+  ()=>{$('mrC').onclick=closeModal;});
+}
+
+/* ============ 举报 → 管理员处理 → 封禁 / 申诉 ============ */
+const REPORT_REASONS=['垃圾广告','违法违规','人身攻击','色情低俗','泄露隐私','其他'];
+const BAN_DUR=[['封 1 周',7],['封 1 月',30],['封 1 年',365],['永久封禁',0]];
+function openReport(pid,uid){
+  if(isAdmin(uid))return toast('不能举报管理员');
+  const u=USERS[uid]; if(!u)return toast('该账号不存在');
+  const p=POSTS.find(x=>x.id===pid);
+  let reason=REPORT_REASONS[0];
+  modal(`<h3>⚠️ 举报</h3>
+  <div style="font-size:12.5px;color:var(--txt2);margin-bottom:10px">举报对象：<b>${esc(u.nick||uid)}</b><i style="font-style:normal;color:var(--txt3);font-size:11px;margin-left:6px">@${esc(uid)}</i>${p?`<br>相关帖子：<span style="color:var(--acc)">${esc(p.title.slice(0,36))}</span>`:''}</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${REPORT_REASONS.map(r=>`<button class="fbtn ${r===reason?'on':''}" data-r="${r}">${r}</button>`).join('')}</div>
+  <div class="fld"><label>补充说明（可选）</label><div class="inp"><span>📝</span><input id="rTxt" maxlength="200" placeholder="补充证据或说明，帮助管理员核实"></div></div>
+  <div class="hint">举报将移交管理员核实，属实将被处以一周 / 一个月 / 一年 / 永久封禁</div>
+  <div class="eact"><em></em><button class="cancel" id="rC">取消</button><button class="ok" id="rOk">提交举报</button></div>`,
+  ()=>{
+    document.querySelectorAll('#modal [data-r]').forEach(b=>b.onclick=()=>{
+      reason=b.dataset.r;
+      document.querySelectorAll('#modal [data-r]').forEach(x=>x.classList.toggle('on',x.dataset.r===reason));
+    });
+    $('rC').onclick=closeModal;
+    $('rOk').onclick=()=>{
+      REPORTS.push({id:hash(uid+Date.now()+Math.random()),by:ME,uid,pid:pid||'',
+        reason,txt:$('rTxt').value.trim(),ct:Date.now(),status:'pending'});
+      set(KR,REPORTS);
+      if(isAdmin('admin'))notify('admin','report',{uid,reason});
+      closeModal(); render(); toast('📨 举报已提交，等待管理员处理');
+    };
+  });
+}
+/* 管理员：执行封禁（days=0 表示永久）并回写举报状态 */
+function applyBan(uid,days,reportId){
+  if(!isAdmin(ME))return toast('仅管理员可操作');
+  if(isAdmin(uid))return toast('不能封禁管理员');
+  const u=USERS[uid]; if(!u)return toast('该账号不存在');
+  if(isBanned(uid))return toast('该账号已在封禁中');
+  u.ban={until:days?Date.now()+days*864e5:null,ct:Date.now(),by:ME,reason:(()=>{const r=REPORTS.find(x=>x.id===reportId);return r?r.reason:'管理员处罚'})()};
+  set(KU,USERS);
+  if(reportId){const r=REPORTS.find(x=>x.id===reportId);if(r){r.status='ok';r.handledAt=Date.now();r.dur=days||0;set(KR,REPORTS);}}
+  notify(uid,'banned',{dur:days||0});
+  render(); toast(days?'⛔ 已封禁 '+days+' 天':'⛔ 已永久封禁');
+}
+function rejectReport(id){
+  if(!isAdmin(ME))return;
+  const r=REPORTS.find(x=>x.id===id); if(!r)return;
+  r.status='rejected'; r.handledAt=Date.now(); set(KR,REPORTS);
+  render(); toast('已驳回该举报');
+}
+function liftBan(uid){
+  if(!isAdmin(ME))return;
+  const u=USERS[uid]; if(!u||!u.ban)return;
+  if(u.ban.appeal)u.ban.appeal.status='ok';
+  delete u.ban; set(KU,USERS);
+  render(); toast('✅ 已解除封禁');
+}
+function denyAppeal(uid){
+  if(!isAdmin(ME))return;
+  const u=USERS[uid]; if(!u||!u.ban||!u.ban.appeal)return;
+  u.ban.appeal.status='denied'; set(KU,USERS);
+  render(); toast('已驳回申诉');
+}
+/* 被封禁者：一次申诉机会 */
+function openAppeal(){
+  const b=USERS[ME]&&USERS[ME].ban;
+  if(!isBanned(ME))return toast('当前没有生效的封禁');
+  if(b.appeal)return toast(b.appeal.status==='pending'?'申诉已在处理中':'申诉机会已使用');
+  modal(`<h3>📮 申诉</h3>
+  <div style="font-size:12.5px;color:var(--txt2);margin-bottom:10px">封禁原因：<b style="color:#f87171">${esc(b.reason||'')}</b> · 剩余 ${banLeftText(b)}<br>申诉机会仅此一次，请认真填写</div>
+  <div class="fld"><label>申诉理由</label><div class="inp"><span>📝</span><input id="apTxt" maxlength="200" placeholder="说明情况，请求管理员复核"></div></div>
+  <div class="eact"><em></em><button class="cancel" id="apC">取消</button><button class="ok" id="apOk">提交申诉</button></div>`,
+  ()=>{
+    $('apC').onclick=closeModal;
+    $('apOk').onclick=()=>{
+      const t=$('apTxt').value.trim(); if(!t)return toast('请填写申诉理由');
+      b.appeal={text:t,ct:Date.now(),status:'pending'}; set(KU,USERS);
+      closeModal(); render(); toast('📮 申诉已提交，等待管理员处理');
+    };
+  });
+}
+/* 管理员：举报处理面板（含待处理申诉） */
+function openReports(){
+  if(!isAdmin(ME))return toast('仅管理员可查看');
+  const pend=REPORTS.filter(r=>r.status==='pending');
+  const appeals=Object.entries(USERS).filter(([uid,u])=>u&&u.ban&&u.ban.appeal&&u.ban.appeal.status==='pending'&&isBanned(uid));
+  const done=REPORTS.filter(r=>r.status!=='pending').sort((a,b)=>(b.handledAt||0)-(a.handledAt||0)).slice(0,20);
+  const rrow=r=>{
+    const u=USERS[r.uid], by=USERS[r.by];
+    const p=r.pid?POSTS.find(x=>x.id===r.pid):null;
+    return `<div class="pickrow" style="align-items:flex-start">
+      <div style="flex:1;font-size:12px;line-height:1.8">
+        <b data-view="${esc(r.uid)}" style="cursor:pointer">${esc((u&&u.nick)||r.uid)}</b><i style="font-style:normal;color:var(--txt3);font-size:10px">@${esc(r.uid)}</i>
+        <span style="color:#f59e0b;font-weight:600"> · ${esc(r.reason)}</span><br>
+        <span style="color:var(--txt3);font-size:11px">举报人：${esc((by&&by.nick)||r.by)} · ${ago(r.ct)}</span>
+        ${p?`<br><span style="cursor:pointer;color:var(--acc)" data-pid="${esc(p.id)}">📄 ${esc(p.title.slice(0,40))}</span>`:''}
+        ${r.txt?`<br><span style="color:var(--txt2);font-size:11px">「${esc(r.txt)}」</span>`:''}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <button class="fbtn" data-reject="${esc(r.id)}">驳回</button>
+        ${BAN_DUR.map(d=>`<button class="fbtn" data-ban="${esc(r.id)}|${d[1]}">${d[0]}</button>`).join('')}
+      </div>
+    </div>`;
+  };
+  const arow=([uid,u])=>`<div class="pickrow" style="align-items:flex-start">
+      <div style="flex:1;font-size:12px;line-height:1.8">
+        <b data-view="${esc(uid)}" style="cursor:pointer">${esc(u.nick||uid)}</b><i style="font-style:normal;color:var(--txt3);font-size:10px">@${esc(uid)}</i>
+        <span style="color:#f87171"> · ${banLeftText(u.ban)}</span><br>
+        <span style="color:var(--txt2);font-size:11px">📮 申诉：「${esc(u.ban.appeal.text)}」</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <button class="fbtn" data-lift="${esc(uid)}">✅ 解除封禁</button>
+        <button class="fbtn" data-deny="${esc(uid)}">驳回申诉</button>
+      </div>
+    </div>`;
+  modal(`<h3>📨 举报处理 <em>待处理 ${pend.length}</em></h3>
+  ${appeals.length?`<div style="font-size:11px;color:#f87171;margin-bottom:8px">📮 有 ${appeals.length} 条待处理申诉</div><div style="margin-bottom:14px">${appeals.map(arow).join('')}</div>`:''}
+  <div>${pend.length?pend.map(rrow).join(''):'<div class="pfempty">暂无待处理的举报</div>'}</div>
+  ${done.length?`<div class="pfh4">已处理（最近 ${done.length} 条）</div><div style="opacity:.65">${done.map(r=>{const u=USERS[r.uid];
+    return `<div class="pickrow" style="align-items:center"><span style="flex:1;font-size:12px">${esc((u&&u.nick)||r.uid)} · ${esc(r.reason)} · ${r.status==='ok'?('⛔ 已'+(r.dur?('封'+(r.dur>=365?'1年':r.dur>=30?'1月':'1周')):'永久封禁')):'已驳回'}</span>
+    ${r.status==='ok'&&isBanned(r.uid)?`<button class="fbtn" data-lift2="${esc(r.uid)}">解除</button>`:''}</div>`}).join('')}</div>`:''}`,
+  ()=>{
+    document.querySelectorAll('#modal [data-ban]').forEach(b=>b.onclick=e=>{e.stopPropagation();
+      const [id,days]=b.dataset.ban.split('|'); const r=REPORTS.find(x=>x.id===id);
+      if(!r)return; applyBan(r.uid,+days,id); openReports();});
+    document.querySelectorAll('#modal [data-reject]').forEach(b=>b.onclick=e=>{e.stopPropagation();
+      rejectReport(b.dataset.reject); openReports();});
+    document.querySelectorAll('#modal [data-lift]').forEach(b=>b.onclick=()=>{liftBan(b.dataset.lift);openReports();});
+    document.querySelectorAll('#modal [data-lift2]').forEach(b=>b.onclick=()=>{liftBan(b.dataset.lift2);openReports();});
+    document.querySelectorAll('#modal [data-deny]').forEach(b=>b.onclick=()=>{denyAppeal(b.dataset.deny);openReports();});
+    document.querySelectorAll('#modal [data-pid]').forEach(x=>x.onclick=()=>{const j=POSTS.findIndex(p=>p.id===x.dataset.pid);if(j>=0){closeModal();viewIdx=j;openDetail(j);}});
+    document.querySelectorAll('#modal [data-view]').forEach(x=>x.onclick=e=>{
+      if(e.target.closest('.fbtn'))return; if(USERS[x.dataset.view]){closeModal();openProfile(x.dataset.view);}});
   });
 }
 
@@ -1206,8 +1582,8 @@ function insAt(inp,text){
   inp.dispatchEvent(new Event('input',{bubbles:true}));
 }
 
-/* ============ 个人主页 ============ */
-function openProfile(uid){
+/* ============ 个人主页：已迁移到 i/[用户id].html 独立页面 ============ */
+function openProfileModal(uid){
   const u=USERS[uid];
   if(!u)return toast('这个账号不存在');
   const mine=uid===ME;
@@ -1216,9 +1592,9 @@ function openProfile(uid){
   const gotViews=list.reduce((s,p)=>s+(p.views||0),0);
   modal(`<div class="pfhead">
     <div class="pfav" style="background:${avc(uid)}">${esc((u.nick||uid).slice(0,1).toUpperCase())}</div>
-    <div><div class="pfname">${esc(u.nick||uid)}</div><div class="pfmeta">@${esc(uid)}${numIdOf(uid)!==''?' · ID:'+numIdOf(uid):''} · ${full(u.ct||Date.now())} 加入</div></div>
+    <div><div class="pfname">${esc(u.nick||uid)}${isBanned(uid)?'<span style="font-size:10.5px;color:#f87171;border:1px solid rgba(239,68,68,.4);border-radius:6px;padding:1px 6px;margin-left:6px">🚫 已封禁</span>':''}</div><div class="pfmeta">@${esc(uid)}${numIdOf(uid)!==''?' · ID:'+numIdOf(uid):''} · ${full(u.ct||Date.now())} 加入${isBanned(uid)?` · 封禁原因：${esc((u.ban&&u.ban.reason)||'')} · 剩余 ${banLeftText(u.ban)}`:''}</div></div>
     ${mine?`<button class="btn pri" id="pfEdit">编辑资料</button>`:(()=>{const bIn=hasBlockedMe(uid),bOut=isBlocked(uid),ok=!bIn&&!bOut;
-      return `<div style="display:flex;align-items:center;flex-wrap:wrap">${ok?`<button class="btn ${isFollowing(uid)?'':'pri'}" id="pfFollow">${isFollowing(uid)?'已关注 · 取关':'＋ 关注'}</button>${isFollowing(uid)?`<button class="btn ${isSpecial(uid)?'pri':''}" id="pfSp" style="margin-left:6px">${isSpecial(uid)?'⭐ 已特别关注':'☆ 特别关注'}</button>`:''}<button class="btn" id="pfDm" style="margin-left:6px">✉ 私信</button>`:''}<button class="btn" id="pfBlock" style="margin-left:6px;${bOut?'color:#4ade80;border-color:rgba(34,197,94,.4)':'color:#f87171'}">${bOut?'✅ 解除拉黑':'🚫 拉黑'}</button>${bIn?'<span style="font-size:11px;color:#f87171;margin-left:8px">🚫 对方已将你拉黑</span>':''}</div>`})()}
+      return `<div style="display:flex;align-items:center;flex-wrap:wrap">${ok?`<button class="btn ${isFollowing(uid)?'':'pri'}" id="pfFollow">${isFollowing(uid)?'已关注 · 取关':'＋ 关注'}</button>${isFollowing(uid)?`<button class="btn ${isSpecial(uid)?'pri':''}" id="pfSp" style="margin-left:6px">${isSpecial(uid)?'⭐ 已特别关注':'☆ 特别关注'}</button>`:''}<button class="btn" id="pfDm" style="margin-left:6px">✉ 私信</button>`:''}<button class="btn" id="pfBlock" style="margin-left:6px;${bOut?'color:#4ade80;border-color:rgba(34,197,94,.4)':'color:#f87171'}">${bOut?'✅ 解除拉黑':'🚫 拉黑'}</button><button class="btn" id="pfReport" style="margin-left:6px;color:#f59e0b">⚠️ 举报</button>${bIn?'<span style="font-size:11px;color:#f87171;margin-left:8px">🚫 对方已将你拉黑</span>':''}</div>`})()}
   </div>
   <div class="pfstats">
     <div><b>${list.length}</b><span>帖子</span></div>
@@ -1236,9 +1612,18 @@ function openProfile(uid){
     if($('pfFollow')) $('pfFollow').onclick=()=>{toggleFollow(uid);openProfile(uid);};
     if($('pfSp')) $('pfSp').onclick=()=>{toggleSpecial(uid);openProfile(uid);};
     if($('pfBlock')) $('pfBlock').onclick=()=>{toggleBlock(uid);openProfile(uid);};
+    if($('pfReport')) $('pfReport').onclick=()=>{closeModal();openReport('',uid);};
     if($('pfDm')) $('pfDm').onclick=()=>{location.href='chat.html?to='+encodeURIComponent(uid)};
     document.querySelectorAll('#modal .pfpost').forEach(x=>x.onclick=()=>{closeModal();viewIdx=+x.dataset.i;openDetail(+x.dataset.i)});
   },true);
+}
+/* 统一跳转到独立主页文件 */
+function openProfile(uid){
+  const u=USERS[uid];
+  if(!u)return toast('这个账号不存在');
+  const id=numIdOf(uid);
+  if(!id)return toast('该账号还没有分配 ID，请重新登录一次');
+  location.href=profileUrl(uid);
 }
 $('mHome').onclick=()=>openProfile(ME);
 
@@ -1328,11 +1713,70 @@ function openGroupMembers(gn){
   },true);
 }
 $('mMsg').onclick=()=>{location.href='chat.html'};
+/* ===== 免打扰设置：存在自己账号里，随局域网一起同步 ===== */
+function dndCfg(){
+  const d=(USERS[ME]||{}).dnd||{};
+  return {n:!!d.n,c:!!d.c,peers:(d.peers&&typeof d.peers==='object'&&!Array.isArray(d.peers))?d.peers:{}};
+}
+function saveDnd(d){
+  if(!USERS[ME])return false;
+  USERS[ME].dnd=d;
+  const ok=set(KU,USERS);
+  render();
+  return ok;
+}
+function dndOn(){const d=dndCfg();return d.n||d.c||Object.keys(d.peers).length>0}
+function openDnd(){
+  const d=dndCfg();
+  modal(`<h3>🔕 免打扰设置</h3>
+    <div class="dnrow" data-k="n"><div class="di">🔔</div><div class="dt"><b>动态通知免打扰</b>
+      <span>点赞、收藏、评论、关注、@、审核结果不再显示未读角标，记录照常保存</span></div><div class="sw ${d.n?'on':''}"></div></div>
+    <div class="dnrow" data-k="c"><div class="di">💬</div><div class="dt"><b>私信免打扰</b>
+      <span>所有私聊不再显示未读角标，消息照常送达，随时可以点开查看</span></div><div class="sw ${d.c?'on':''}"></div></div>
+    <h3 style="font-size:13px;margin:16px 0 9px">👤 单独设置某个联系人（仅影响私信）</h3>
+    <div id="dndPeers" style="max-height:190px;overflow:auto"></div>
+    <div class="dntip">免打扰只影响提醒和角标，不会屏蔽任何人，对方也不会收到提示。取消开关后立即恢复提醒。</div>
+    <div class="eact"><em></em><button class="ok" onclick="closeModal()">完成</button></div>`,
+    ()=>{
+      const draw=()=>{
+        const list=Object.values(USERS).filter(u=>u&&u.u!==ME&&!u.deleted)
+          .sort((a,b)=>(d.peers[b.u]?1:0)-(d.peers[a.u]?1:0)||String(a.nick||a.u).localeCompare(String(b.nick||b.u)));
+        $('dndPeers').innerHTML=list.length?list.map(u=>`<div class="dnrow" data-peer="${esc(u.u)}">
+          <div class="di" style="font-size:15px">${esc(String(u.nick||u.u).slice(0,1).toUpperCase())}</div>
+          <div class="dt"><b>${esc(u.nick||u.u)}</b><span>@${esc(u.u)}</span></div>
+          <div class="sw ${d.peers[u.u]?'on':''}"></div></div>`).join('')
+          :'<div style="font-size:11.5px;color:var(--txt3);padding:8px 2px">还没有其他联系人</div>';
+        $('dndPeers').querySelectorAll('.dnrow').forEach(el=>el.onclick=()=>{
+          const uid=el.dataset.peer;
+          if(d.peers[uid])delete d.peers[uid];else d.peers[uid]=true;
+          saveDnd(d); draw();
+        });
+      };
+      document.querySelectorAll('#modal .dnrow[data-k]').forEach(el=>el.onclick=()=>{
+        const k=el.dataset.k; d[k]=!d[k];
+        el.querySelector('.sw').classList.toggle('on',!!d[k]);
+        saveDnd(d);
+      });
+      draw();
+    });
+}
+$('mDnd').onclick=()=>{$('menu').classList.add('hide');openDnd()};
+$('dndEntry').onclick=openDnd;
 function unreadCount(){
-  try{const c=get('shizheng.chats.v1',{});let n=0;
-    Object.values(c).forEach(arr=>{if(Array.isArray(arr))arr.forEach(m=>{if(m.to===ME&&!m.read)n++})});
-    const N=NOTIFS[ME]||[];
-    if(Array.isArray(N))n+=N.filter(x=>!x.read).length;
+  try{
+    const d=dndCfg(); let n=0;
+    if(!d.c){
+      Object.entries(get('shizheng.chats.v1',{})).forEach(([key,arr])=>{
+        if(!Array.isArray(arr))return;
+        const other=key.split('|').find(x=>x!==ME);
+        if(d.peers[other])return;
+        arr.forEach(m=>{if(m.to===ME&&!m.read)n++});
+      });
+    }
+    if(!d.n){
+      const N=NOTIFS[ME]||[];
+      if(Array.isArray(N))n+=N.filter(x=>!x.read).length;
+    }
     return n}catch(e){return 0}
 }
 
@@ -1352,10 +1796,11 @@ function filtered(){
   else if(curCat==='关注')a=POSTS.filter(p=>isFollowing(p.uid));
   else if(curCat==='特别')a=POSTS.filter(p=>isSpecial(p.uid));
   else if(curCat.indexOf('g:')===0){const m=(FGROUPS[ME]||{})[curCat.slice(2)]||[];a=POSTS.filter(p=>m.indexOf(p.uid)>=0);}
+  else if(curCat.indexOf('col:')===0){const cn=curCat.slice(4);a=POSTS.filter(p=>p.col===cn);}
   else if(curCat==='收藏')a=POSTS.filter(p=>isFav(p));
   else a=POSTS.filter(p=>p.cat===curCat);
   a=a.filter(p=>!isBlocked(p.uid)&&!hasBlockedMe(p.uid));
-  if(curQ) a=a.filter(p=>(p.title+p.body+(p.nick||'')+(p.quote?p.quote.title+' '+p.quote.excerpt:'')).toLowerCase().includes(curQ));
+  if(curQ) a=a.filter(p=>(p.title+p.body+(p.nick||'')+(p.col||'')+(p.quote?p.quote.title+' '+p.quote.excerpt:'')).toLowerCase().includes(curQ));
   return a.sort((x,y)=>(y.top?1:0)-(x.top?1:0)||y.ct-x.ct);
 }
 function ago(t){const d=Date.now()-t;if(d<6e4)return'刚刚';if(d<36e5)return Math.floor(d/6e4)+' 分钟前';
@@ -1367,6 +1812,33 @@ function render(){
   const all=POSTS, mine=all.filter(p=>p.uid===ME), list=filtered();
   const un=unreadCount(); if($('mMsgN'))$('mMsgN').textContent=un?un:'';
   if($('blkN'))$('blkN').textContent=(BLOCKS[ME]||[]).length||'';
+  const dn=DRAFTS.filter(d=>d.uid===ME).length;
+  if($('draftN'))$('draftN').textContent=dn||'';
+  if($('mDraftN'))$('mDraftN').textContent=dn||'';
+  if($('dndEntry'))$('dndEntry').textContent=dndOn()?'🔕 免打扰中':'🔔 免打扰';
+  /* 审核入口：管理员看全部，普通用户看自己的待审状态 */
+  const myRev=REVIEWS.filter(r=>r.uid===ME).length;
+  if($('mMyReview'))$('mMyReview').style.display=(!isAdmin(ME)&&myRev)?'':'none';
+  if($('mMyRevN'))$('mMyRevN').textContent=myRev||'';
+  if($('mReview'))$('mReview').style.display=isAdmin(ME)?'':'none';
+  if($('mRevN'))$('mRevN').textContent=REVIEWS.length||'';
+  /* 管理员：举报处理入口与角标 */
+  if($('mReports'))$('mReports').style.display=isAdmin(ME)?'':'none';
+  if($('mRepN')){const n=REPORTS.filter(r=>r.status==='pending').length
+    +Object.values(USERS).filter(u=>u&&u.ban&&u.ban.appeal&&u.ban.appeal.status==='pending'&&isBanned(Object.keys(USERS).find(k=>USERS[k]===u))).length;
+    $('mRepN').textContent=n||'';}
+  /* 被封禁横幅：仍可浏览/点赞/收藏，其余受限 */
+  const bb=$('banBar');
+  if(bb){
+    if(ME&&isBanned(ME)){
+      const b=USERS[ME].ban;
+      bb.style.display='';
+      bb.innerHTML=`🚫 <b>你已被封禁（剩余 ${banLeftText(b)}）</b> · 原因：${esc(b.reason||'')} · 封禁期间不能发帖/评论/关注/修改资料，仍可浏览、点赞、收藏`+
+        (b.appeal?` · 申诉：${b.appeal.status==='pending'?'<b>待管理员处理</b>':(b.appeal.status==='denied'?'已驳回':'已受理')}`
+        :` · <a id="apBtn" style="cursor:pointer;text-decoration:underline;color:#fbbf24">我有一次申诉机会，去申诉</a>`);
+      const ab=$('apBtn'); if(ab)ab.onclick=openAppeal;
+    } else bb.style.display='none';
+  }
   $('sAll').textContent=all.length;
   $('sToday').textContent=all.filter(p=>new Date(p.ct).toDateString()===new Date().toDateString()).length;
   $('sMine').textContent=mine.length;
@@ -1381,11 +1853,15 @@ function render(){
     if(c==='特别')return all.filter(p=>isSpecial(p.uid)).length;
     if(c==='收藏')return all.filter(p=>isFav(p)).length;
     if(c.indexOf('g:')===0){const m=(FGROUPS[ME]||{})[c.slice(2)]||[];return all.filter(p=>m.indexOf(p.uid)>=0).length;}
+    if(c.indexOf('col:')===0){const cn=c.slice(4);return all.filter(p=>p.col===cn).length;}
     return all.filter(p=>p.cat===c).length;
   };
   const groupNames=Object.keys(FGROUPS[ME]||{});
+  /* 当前正在看某个合集时，在 chips 里补上该合集的激活标签 */
+  const colChips=curCat.indexOf('col:')===0?[{c:curCat,l:'📚 '+curCat.slice(4)}]
+    :(ME?Object.keys(POSTS.reduce((m,p)=>{if(p.uid===ME&&p.col)m[p.col]=1;return m},{})).slice(0,8).map(c=>({c:'col:'+c,l:'📚 '+c})):[]);
   const chipDefs=[{c:'全部',l:'全部'},{c:'关注',l:'关注'},{c:'特别',l:'⭐ 特别'},{c:'收藏',l:'收藏'},
-    ...CATS.map(c=>({c,l:c})),...groupNames.map(g=>({c:'g:'+g,l:'📁 '+g}))];
+    ...CATS.map(c=>({c,l:c})),...groupNames.map(g=>({c:'g:'+g,l:'📁 '+g})),...colChips];
   $('chips').innerHTML=chipDefs.map(d=>`<button class="chip ${curCat===d.c?'on':''}" data-c="${esc(d.c)}">${esc(d.l)}<i>${cnt(d.c)}</i></button>`).join('');
   $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;render()});
 
@@ -1398,16 +1874,17 @@ function render(){
         <span class="pwho" act="profile" data-uid="${esc(p.uid)}">${esc(p.nick||p.uid)}</span>
         ${own?'<span class="pin" style="color:#60a5fa;border-color:rgba(96,165,250,.4)">我</span>':''}
         <span class="cat" style="background:${CC[p.cat]}">${esc(p.cat)}</span>
-        ${p.top?'<span class="pin">📌 置顶</span>':''}
+        ${p.top?'<span class="pin">📌 置顶</span>':''}${p.col?`<span class="pin coltag" act="col" data-col="${esc(p.col)}">📚 ${esc(p.col)}</span>`:''}
         <span class="pt">${ago(p.ct)}</span>
       </div>
       <div class="ptitle">${esc(p.title)}</div>
       <div class="pbody">${mentionHtml(p.body)}</div>
       ${imgs?`<div class="pimgs">${imgs}</div>`:''}
       ${p.video?`<div class="pvdo" act="video" data-i="${i}" title="点击播放视频">${p.video.cover?`<img src="${p.video.cover}">`:'<div class="ph">🎬</div>'}<div class="play">▶</div><span class="vlabel">🎬 ${esc((p.video.name||'视频').slice(0,18))}</span></div>`:''}
+      ${(p.files||[]).length?`<div>${(p.files||[]).map(fileChip).join('')}</div>`:''}
       ${quoteOf(p)?quoteHtml(quoteOf(p),'qcard'):''}
       <div class="pfoot">
-        <s>🖼 ${(p.imgs||[]).length}</s>${p.video?'<s class="vd">🎬 1</s>':''}<s>✍ ${p.body.length} 字</s><s>👁 ${p.views||0}</s>
+        <s>🖼 ${(p.imgs||[]).length}</s>${p.video?'<s class="vd">🎬 1</s>':''}${(p.files||[]).length?`<s>📎 ${p.files.length}</s>`:''}<s>✍ ${p.body.length} 字</s><s>👁 ${p.views||0}</s>
         <s act="comment" data-i="${i}" title="查看评论">💬 ${commentCount(p)}</s>
         <s class="lk ${isLiked(p)?'on':''}" act="like" data-i="${i}">${isLiked(p)?'❤️':'🤍'} ${likeCount(p)}</s>
         <s class="fv ${isFav(p)?'on':''}" act="fav" data-i="${i}">${isFav(p)?'★':'☆'}</s>
@@ -1421,7 +1898,8 @@ function render(){
 
   $('list').querySelectorAll('.post').forEach(el=>{
     const i=+el.dataset.i;
-    el.onclick=e=>{const mn=e.target.closest('.mention');
+    el.onclick=e=>{if(e.target.closest('.fchip'))return;
+      const mn=e.target.closest('.mention');
       if(mn){e.stopPropagation();openProfile(mn.dataset.view);return;}
       const a=e.target.closest('[act]');
       if(a){e.stopPropagation();
@@ -1437,12 +1915,13 @@ function render(){
         if(act==='comment'){viewIdx=+a.dataset.i;openDetail(+a.dataset.i);return;}
         if(act==='video'){viewIdx=+a.dataset.i;openDetail(+a.dataset.i);return;}
         if(act==='quote'){openEditor(null,{quote:makeQuote(p)});return;}
+        if(act==='col'){curCat='col:'+(a.dataset.col||p.col||'');render();window.scrollTo({top:0,behavior:'smooth'});return;}
         if(act==='repost'){openRepost(p);return;}
         if(act==='dm'){location.href='chat.html?to='+encodeURIComponent(p.uid);return;}
         if(act==='follow'){toggleFollow(p.uid);return;}
         if(a.getAttribute('act')==='top'){if(p.uid!==ME)return toast('只能置顶自己的帖子');p.top=!p.top;savePosts();render();toast(p.top?'📌 已置顶':'已取消置顶');}
-        if(a.getAttribute('act')==='edit')openEditor(p);
-        if(a.getAttribute('act')==='del'){if(confirm('删掉这条帖子？图片和评论也一起没了')){forgetPost(p.id);POSTS.splice(+a.dataset.i,1);savePosts();render();toast('🗑 已删除');}}
+        if(a.getAttribute('act')==='edit'){if(isBanned(ME))return toast('🚫 你已被封禁，无法编辑帖子');openEditor(p);}
+        if(a.getAttribute('act')==='del'){if(isBanned(ME))return toast('🚫 你已被封禁，无法删除帖子');if(confirm('删掉这条帖子？图片和评论也一起没了')){forgetPost(p.id);POSTS.splice(+a.dataset.i,1);savePosts();render();toast('🗑 已删除');}}
         return;}
       const im=e.target.closest('.pimgs img,.pimgs .more');
       if(im){e.stopPropagation();viewIdx=i;openDetail(i,+(im.dataset.k||0),true);return;}
@@ -1512,26 +1991,27 @@ function openDetail(i,focusImg,zoomOnly){
     </div>
     <div class="dtitle">${esc(p.title)}</div>
     <div class="dmeta">
-      <s>🕒 ${full(p.ct)}</s><s>👁 浏览 ${p.views}</s><s>🖼 ${(p.imgs||[]).length} 图</s>${p.video?'<s>🎬 视频</s>':''}<s>✍ ${p.body.length} 字</s>
+      <s>🕒 ${full(p.ct)}</s><s>👁 浏览 ${p.views}</s><s>🖼 ${(p.imgs||[]).length} 图</s>${p.video?'<s>🎬 视频</s>':''}${(p.files||[]).length?`<s>📎 ${p.files.length} 个附件</s>`:''}<s>✍ ${p.body.length} 字</s>${p.col?`<s class="coltag" id="dCol" style="cursor:pointer">📚 合集 ${esc(p.col)}</s>`:''}
       ${quoteCount(p.id)?`<s>🔁 被引用 ${quoteCount(p.id)} 次</s>`:''}
     </div>
     <div class="dbody">${mentionHtml(p.body)}</div>
     ${imgs?`<div class="dimgs">${imgs}</div>`:''}
     ${p.video?`<div class="dvdo"><video controls playsinline preload="metadata" data-vid="${esc(p.video.id)}"></video>
       <div class="vtip">🎬 ${esc(p.video.name||'视频')} · ${((p.video.size||0)/1048576).toFixed(1)} MB</div></div>`:''}
+    ${(p.files||[]).length?`<div>${(p.files||[]).map(fileChip).join('')}</div>`:''}
     ${quoteOf(p)?quoteHtml(quoteOf(p),'dqcard'):''}
     <div class="cmts">
-      <h4>💬 评论 <span id="cCount">${commentCount(p)}</span></h4>
+      <h4>💬 评论 <span id="cCount">${commentCount(p)}</span>${p.cfeat?'<span style="font-size:10.5px;color:#f59e0b;font-weight:400;margin-left:6px">⭐ 精选模式</span>':''}${p.cc==='off'?'<span style="font-size:10.5px;color:#f87171;font-weight:400;margin-left:6px">🔇 评论区已关闭</span>':''}</h4>
       <div id="cList">${renderComments(p.id)}</div>
-      <div class="cbox"><button id="cAt" type="button" title="＠提及用户">@</button><input id="cInput" maxlength="300" placeholder="友善地说点什么… Ctrl+Enter 发表"><button id="cSend">发送</button></div>
+      ${p.cc==='off'&&p.uid!==ME?'<div class="pfempty">🔇 作者已关闭评论区</div>':`<div class="cbox"><button id="cAt" type="button" title="＠提及用户">@</button><input id="cInput" maxlength="300" placeholder="友善地说点什么… Ctrl+Enter 发表"><button id="cSend">发送</button></div>`}
     </div>
     <div class="dfoot">
       <button class="pri" id="dCopy">📋 复制全文</button>
       <button id="dLike" class="${isLiked(p)?'pri':''}">${isLiked(p)?'❤️ 已赞':'🤍 点赞'} ${likeCount(p)}</button>
       <button id="dFav" class="${isFav(p)?'pri':''}">${isFav(p)?'⭐ 已收藏':'☆ 收藏'}</button>
       <button id="dQuote">💬 引用</button><button id="dRepost">🔁 转贴</button>
-      ${own?'':`${(isBlocked(p.uid)||hasBlockedMe(p.uid))?'':'<button id="dDm">✉ 私信</button>'}<button id="dBlock">${isBlocked(p.uid)?'✅ 解除拉黑':'🚫 拉黑'}</button>`}
-      ${own?`<button id="dEdit">✏️ 编辑</button><button id="dTop">${p.top?'📌 取消置顶':'📌 置顶'}</button><button class="dg" id="dDel">🗑 删除</button>`:`<button id="dOnly">🔒 仅作者可编辑</button><button id="dFollow">${isFollowing(p.uid)?'✅ 已关注':'＋ 关注'}</button>`}
+      ${own?'':`${(isBlocked(p.uid)||hasBlockedMe(p.uid))?'':'<button id="dDm">✉ 私信</button>'}<button id="dBlock">${isBlocked(p.uid)?'✅ 解除拉黑':'🚫 拉黑'}</button><button id="dReport" style="color:#f59e0b">⚠️ 举报</button>`}
+      ${own?`<button id="dEdit">✏️ 编辑</button><button id="dTop">${p.top?'📌 取消置顶':'📌 置顶'}</button><button id="dCoff">${p.cc==='off'?'💬 开启评论区':'🔇 关闭评论区'}</button><button class="dg" id="dDel">🗑 删除</button>`:`<button id="dOnly">🔒 仅作者可编辑</button><button id="dFollow">${isFollowing(p.uid)?'✅ 已关注':'＋ 关注'}</button>`}
       <button id="dClose" style="margin-left:auto">关闭</button>
     </div></div></div>`;
   const close=()=>{closeModal();render();};
@@ -1550,6 +2030,7 @@ function openDetail(i,focusImg,zoomOnly){
   if($('dDm')) $('dDm').onclick=()=>{location.href='chat.html?to='+encodeURIComponent(p.uid)};
   if($('dBlock')) $('dBlock').onclick=()=>{toggleBlock(p.uid);
     if($('dBlock'))$('dBlock').textContent=isBlocked(p.uid)?'✅ 解除拉黑':'🚫 拉黑';};
+  if($('dReport')) $('dReport').onclick=()=>{close();openReport(p.id,p.uid);};
   /* @提及点击跳主页 */
   $('dlg').addEventListener('click',e=>{const mn=e.target.closest('.mention');
     if(mn){close();openProfile(mn.dataset.view);}});
@@ -1557,10 +2038,12 @@ function openDetail(i,focusImg,zoomOnly){
   if(dqc)dqc.onclick=()=>{const j=POSTS.findIndex(x=>x.id===dqc.dataset.qpid);
     if(j<0)return toast('原帖已不在本机');close();viewIdx=j;openDetail(j)};
   if($('dAuthor')) $('dAuthor').onclick=()=>{close();openProfile(p.uid)};
+  if($('dCol')) $('dCol').onclick=()=>{curCat='col:'+(p.col||'');close();render();};
   const bindC=()=>{
     if(!$('cList'))return;
     const boxOf=cid=>[...$('cList').querySelectorAll('.rbox')].find(b=>b.dataset.rbox===cid);
     $('cList').querySelectorAll('[data-cid]').forEach(x=>x.onclick=()=>{delComment(p.id,x.dataset.cid);refreshC();});
+    $('cList').querySelectorAll('[data-cfeat]').forEach(x=>x.onclick=()=>{toggleCommentFeat(p.id,x.dataset.cfeat);refreshC();});
     $('cList').querySelectorAll('[data-view]').forEach(x=>x.onclick=()=>{close();openProfile(x.dataset.view);});
     $('cList').querySelectorAll('[data-clike]').forEach(x=>x.onclick=()=>{toggleCommentLike(p.id,x.dataset.clike);refreshC();});
     $('cList').querySelectorAll('[data-reply]').forEach(x=>x.onclick=()=>{
@@ -1594,9 +2077,10 @@ function openDetail(i,focusImg,zoomOnly){
   if($('cInput')) $('cInput').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')$('cSend').click()};
   document.querySelectorAll('.dimgs img').forEach((im,k)=>im.onclick=()=>lightbox(p.imgs,k));
   if(own){
-    $('dEdit').onclick=()=>{close();openEditor(p);};
-    $('dTop').onclick=()=>{p.top=!p.top;savePosts();close();toast(p.top?'📌 已置顶':'已取消置顶');};
-    $('dDel').onclick=()=>{if(confirm('删掉这条帖子？评论也会一起没了')){forgetPost(p.id);POSTS.splice(i,1);savePosts();close();toast('🗑 已删除');}};
+    $('dEdit').onclick=()=>{if(isBanned(ME))return toast('🚫 你已被封禁，无法编辑帖子');close();openEditor(p);};
+    $('dTop').onclick=()=>{if(isBanned(ME))return toast('🚫 你已被封禁，无法置顶');p.top=!p.top;savePosts();close();toast(p.top?'📌 已置顶':'已取消置顶');};
+    if($('dCoff'))$('dCoff').onclick=()=>{toggleCmtOpen(p.id);close();openDetail(i);};
+    $('dDel').onclick=()=>{if(isBanned(ME))return toast('🚫 你已被封禁，无法删除帖子');if(confirm('删掉这条帖子？评论也会一起没了')){forgetPost(p.id);POSTS.splice(i,1);savePosts();close();toast('🗑 已删除');}};
   }
   if(p.video) fillVideoEls($('modal'));
   if(zoomOnly) lightbox(p.imgs,focusImg||0);
@@ -1649,17 +2133,26 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ============ 编辑器 ============ */
-let buf=[], eCat='国内', eEdit=null, eVid=null, eDropId=null, eQuote=null;
+let buf=[], eCat='国内', eEdit=null, eVid=null, eDropId=null, eQuote=null, eFiles=[];
 function openEditor(p,opts){
+  if(isBanned(ME))return toast('🚫 你已被封禁，无法发布或编辑帖子');
   opts=opts||{};
-  eEdit=p||null; buf=p?(p.imgs||[]).slice():[];
-  eVid=p&&p.video?{...p.video}:null; eDropId=null;
-  eQuote=opts.quote?{...opts.quote}:(quoteOf(p)?{...p.quote}:null);
-  eCat=p?p.cat:(curCat==='全部'?'国内':curCat);
-  modal(`<h3>${p?'✏️ 编辑帖子':'📝 发布新帖子'} <em>Ctrl+Enter 发布 · Esc 关闭</em></h3>
+  const draft=opts.draft||null;
+  eEdit=p||null; buf=draft?(draft.imgs||[]).slice():(p?(p.imgs||[]).slice():[]);
+  eVid=(draft&&draft.video)?{...draft.video}:(p&&p.video?{...p.video}:null); eDropId=null;
+  eFiles=draft?(draft.files||[]).slice():(p?(p.files||[]).slice():[]);
+  eQuote=opts.quote?{...opts.quote}:(draft&&draft.quote?{...draft.quote}:(quoteOf(p)?{...p.quote}:null));
+  eCat=draft?(draft.cat||'国内'):(p?p.cat:(curCat==='全部'?'国内':curCat));
+  modal(`<h3>${p?'✏️ 编辑帖子':draft?'✏️ 继续编辑草稿':'📝 发布新帖子'} <em>Ctrl+Enter 发布 · Esc 关闭</em></h3>
     <div class="catsel">${CATS.map(c=>`<button data-c="${c}" style="${eCat===c?'background:'+CC[c]:''}">${c}</button>`).join('')}</div>
-    <input class="etitle" id="eT" placeholder="标题（留空自动取正文第一行）" value="${p?esc(p.title):(opts.title?esc(opts.title):'')}">
-    <textarea class="ebody" id="eB" placeholder="写点什么… 支持回车分段&#10;💡 直接 Ctrl+V 粘贴截图就能配图">${p?esc(p.body):(opts.body?esc(opts.body):'')}</textarea>
+    <div class="copts">
+      <input class="ecol" id="eCol" list="colList" maxlength="16" placeholder="📚 合集（可留空，输入名字新建/选择）" value="${draft?esc(draft.col||''):(p&&p.col?esc(p.col):'')}">
+      <datalist id="colList">${[...new Set(POSTS.filter(x=>x.uid===ME&&x.col).map(x=>x.col).concat(DRAFTS.filter(x=>x.uid===ME&&x.col).map(x=>x.col)))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+      <label class="ctog"><input type="checkbox" id="eCoff" ${draft?(draft.cc==='off'?'checked':''):(p&&p.cc==='off'?'checked':'')}> 🔇 关闭评论区</label>
+      <label class="ctog"><input type="checkbox" id="eCfeat" ${draft?(draft.cfeat?'checked':''):(p&&p.cfeat?'checked':'')}> ⭐ 精选评论区</label>
+    </div>
+    <input class="etitle" id="eT" placeholder="标题（留空自动取正文第一行）" value="${draft?esc(draft.title||''):(p?esc(p.title):(opts.title?esc(opts.title):''))}">
+    <textarea class="ebody" id="eB" placeholder="写点什么… 支持回车分段&#10;💡 直接 Ctrl+V 粘贴截图就能配图">${draft?esc(draft.body||''):(p?esc(p.body):(opts.body?esc(opts.body):''))}</textarea>
     <div class="qedit ${eQuote?'on':''}" id="qedit"><b id="qeTitle"></b><span id="qeMeta"></span><button id="qeRm">移除引用</button></div>
     <div class="drop" id="drop">🖼 点击选图 / 把图片拖进来 / 在正文里 <b>Ctrl+V</b> 粘贴截图　（自动压缩后存本地，最多 9 张）</div>
     <div class="prev" id="prev"></div>
@@ -1670,7 +2163,10 @@ function openEditor(p,opts){
       <b id="vrm" title="移除视频">✕</b>
     </div>
     <input type="file" id="videoIn" accept="video/*" style="display:none">
-    <div class="eact"><button class="cancel" id="eAt" type="button">＠ 提及</button><em id="cnt">0 字</em><button class="cancel" id="eC">取消</button><button class="ok" id="eOk">${p?'保存修改':'发 布'}</button></div>`,
+    <div class="fdrop" id="fdrop">📎 点击添加附件（任意格式，可多选）</div>
+    <div class="fprev" id="fprev"></div>
+    <input type="file" id="attachIn" multiple style="display:none">
+    <div class="eact"><button class="cancel" id="eAt" type="button">＠ 提及</button><em id="cnt">0 字</em><button class="cancel" id="eSd" type="button" title="保存后可随时继续编辑">💾 存草稿</button><button class="cancel" id="eC">取消</button><button class="ok" id="eOk">${p?'保存修改':'发 布'}</button></div>`,
   ()=>{
     const sel=e=>{eCat=e.dataset.c;document.querySelectorAll('.catsel button').forEach(b=>b.style.background=b.dataset.c===eCat?CC[eCat]:'')};
     document.querySelectorAll('.catsel button').forEach(b=>b.onclick=()=>sel(b));
@@ -1716,6 +2212,29 @@ function openEditor(p,opts){
       }catch(err){toast('❌ 视频保存失败：'+(err.message||'未知原因'))}
     };
     $('vrm').onclick=()=>{if(eVid){eDropId=eVid.id;eVid=null;}showV();};
+    const showF=()=>{
+      $('fprev').innerHTML=eFiles.map((f,i)=>`<div><span>📎 ${esc(f.name||'附件')}</span><em>${fmtSize(f.size)}</em><b data-i="${i}">✕</b></div>`).join('');
+      $('fprev').querySelectorAll('b').forEach(x=>x.onclick=()=>{eFiles.splice(+x.dataset.i,1);showF()});
+    };
+    $('fdrop').onclick=()=>$('attachIn').click();
+    $('fdrop').ondragover=e=>{e.preventDefault();$('fdrop').classList.add('over')};
+    $('fdrop').ondragleave=()=>$('fdrop').classList.remove('over');
+    $('fdrop').ondrop=e=>{e.preventDefault();$('fdrop').classList.remove('over');
+      const list=[...(e.dataTransfer.files||[])]; if(list.length)$('attachIn').onchange({target:{files:list,value:''}})};
+    $('attachIn').onchange=async e=>{
+      const list=[...(e.target.files||[])]; e.target.value='';
+      if(!list.length)return;
+      toast('📎 正在保存附件…'); let n=0;
+      for(const f of list){
+        if(f.size>200*1048576){toast('单个附件请控制在 200MB 以内');continue;}
+        const id=hash(ME+Date.now()+Math.random()+f.name+n);
+        try{
+          await saveAttachment(id,f,f.name||'附件');
+          eFiles.push({id,name:f.name||'附件',type:f.type||'application/octet-stream',size:f.size}); n++;
+        }catch(err){toast('❌ 附件保存失败：'+(err.message||'未知原因'))}
+      }
+      showF(); if(n)toast('📎 已添加 '+n+' 个附件');
+    };
     const dp=$('drop');
     dp.ondragover=e=>{e.preventDefault();dp.classList.add('over')}; dp.ondragleave=()=>dp.classList.remove('over');
     dp.ondrop=e=>{e.preventDefault();dp.classList.remove('over');add(e.dataTransfer.files)};
@@ -1725,36 +2244,67 @@ function openEditor(p,opts){
         r.onload=()=>compress(r.result,s=>{if(buf.length<9){buf.push(s);pre();toast('🖼 图片已贴上')}});r.readAsDataURL(f);}
       if(has)e.preventDefault();};
     $('eC').onclick=()=>{
-      if(eVid&&(!eEdit||!eEdit.video||eVid.id!==eEdit.video.id))removeVideo(eVid.id);
+      const keep=(draft&&draft.video&&eVid&&draft.video.id===eVid.id)||(eEdit&&eEdit.video&&eVid&&eEdit.video.id===eVid.id);
+      if(eVid&&!keep)removeVideo(eVid.id);
       esc2=true;closeModal()};
+    $('eSd').onclick=()=>saveDraft(draft);
     $('eAt').onclick=()=>openPick(n=>{const ta=$('eB');insAt(ta,'@'+n+' ');ta.focus();});
     $('eOk').onclick=()=>submit();
     $('eB').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')submit();};
     $('eT').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')submit();};
     setTimeout(()=>{const f=p?$('eB'):$('eT'); if(f)f.focus()},60);
-    pre(); showV(); showQ();
+    pre(); showV(); showQ(); showF();
   });
   function submit(){
     const t=$('eT').value.trim(), b=$('eB').value.trim();
     if(!t&&!b) return toast('写点东西再发 😄');
     const title=t||b.split('\n')[0].slice(0,30);
+    const col=($('eCol')&&$('eCol').value.trim().slice(0,16))||'', coff=($('eCoff')||{}).checked, cfeat=($('eCfeat')||{}).checked;
     if(eEdit){
       eEdit.cat=eCat;eEdit.title=title;eEdit.body=b;eEdit.imgs=buf.slice();
+      eEdit.col=col||null; eEdit.cc=coff?'off':'on'; eEdit.cfeat=cfeat?true:null;
       eEdit.video=eVid?{...eVid}:null;
+      eEdit.files=eFiles.map(f=>({...f}));
       eEdit.quote=eQuote?{...eQuote}:null;
       savePosts(); if(eDropId)removeVideo(eDropId);
       esc2=true; closeModal(); toast('✅ 已保存修改');
     }
     else{
       const nid=hash(ME+Date.now()+Math.random());
-      POSTS.push({id:nid,uid:ME,nick:USERS[ME].nick||ME,cat:eCat,
+      const post={id:nid,uid:ME,nick:USERS[ME].nick||ME,cat:eCat,
         title,body:b,imgs:buf.slice(),video:eVid?{...eVid}:null,
-        quote:eQuote?{...eQuote}:null,ct:Date.now(),top:false,views:0});
-      if(!savePosts()){POSTS.pop();if(eVid)removeVideo(eVid.id);return;}
-      extractMentions(t+' '+b).forEach(uid=>notify(uid,'mention',{pid:nid,ptitle:title,text:b.slice(0,60)}));
-      esc2=true; closeModal(); toast('🎉 已发布到帖子流');
+        files:eFiles.map(f=>({...f})),
+        quote:eQuote?{...eQuote}:null,ct:Date.now(),top:false,views:0,
+        col:col||null,cc:coff?'off':'on',cfeat:cfeat?true:null};
+      if(isAdmin(ME)){
+        POSTS.push(post);
+        if(!savePosts()){POSTS.pop();if(eVid)removeVideo(eVid.id);return;}
+        extractMentions(t+' '+b).forEach(uid=>notify(uid,'mention',{pid:nid,ptitle:title,text:b.slice(0,60)}));
+      }else{
+        REVIEWS.push({...post,submitAt:Date.now()});
+        set(KRV,REVIEWS);
+      }
+      if(draft){const k=DRAFTS.findIndex(x=>x.id===draft.id);
+        if(k>=0){DRAFTS.splice(k,1);set(KD,DRAFTS);}}
+      esc2=true; closeModal(); toast(isAdmin(ME)?'🎉 已发布到帖子流':'📨 已提交审核，请等待管理员审核');
     }
     render();
+  }
+  function saveDraft(d){
+    const t=$('eT').value.trim(), b=$('eB').value.trim();
+    if(!t&&!b&&!buf.length&&!eVid&&!eFiles.length)return toast('写点东西再存草稿 😄');
+    const col=($('eCol')&&$('eCol').value.trim().slice(0,16))||'', coff=($('eCoff')||{}).checked, cfeat=($('eCfeat')||{}).checked;
+    const now=Date.now();
+    const item={id:d?d.id:hash(ME+now+Math.random()),uid:ME,cat:eCat,
+      title:t,body:b,imgs:buf.slice(),video:eVid?{...eVid}:null,
+      files:eFiles.map(f=>({...f})),
+      quote:eQuote?{...eQuote}:null,col:col||null,cc:coff?'off':'on',cfeat:cfeat?true:null,
+      ct:d?d.ct:now,ut:now};
+    if(d){const k=DRAFTS.findIndex(x=>x.id===d.id); if(k>=0)DRAFTS[k]=item; else DRAFTS.push(item);}
+    else DRAFTS.push(item);
+    set(KD,DRAFTS);
+    if(eDropId)removeVideo(eDropId);
+    eDropId=null; esc2=true; closeModal(); render(); toast('💾 已存入草稿箱');
   }
 }
 function compress(dataUrl,cb){
@@ -1776,12 +2326,12 @@ $('mLogout').onclick=()=>{ $('menu').classList.add('hide'); if(confirm('退出�
 $('mExport').onclick=$('tExport').onclick=async()=>{
   toast('📦 正在打包备份…');
   const vids={};
-  for(const p of POSTS){
+  for(const p of POSTS.concat(REVIEWS).concat(DRAFTS)){
     if(!p.video||!p.video.id||vids[p.video.id])continue;
     try{const b=await readVideo(p.video.id); if(b)vids[p.video.id]=await blobToDataURL(b)}catch(e){}
   }
   const blob=new Blob([JSON.stringify({v:4,exportAt:Date.now(),posts:POSTS,views:VIEWS,likes:LIKES,
-    follows:FOLLOWS,comments:COMMENTS,favorites:FAVS,blocks:BLOCKS,special:FSPECIAL,groups:FGROUPS,notifs:NOTIFS,videos:vids},null,1)],{type:'application/json'});
+    follows:FOLLOWS,comments:COMMENTS,favorites:FAVS,blocks:BLOCKS,special:FSPECIAL,groups:FGROUPS,notifs:NOTIFS,reports:REPORTS,drafts:DRAFTS,reviews:REVIEWS,videos:vids},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='shizheng_backup_'+new Date().toLocaleDateString('zh-CN').replace(/\//g,'-')+'.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1500);
@@ -1808,8 +2358,11 @@ $('jsonIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new File
     if(d.special&&typeof d.special==='object')Object.assign(FSPECIAL,d.special);
     if(d.groups&&typeof d.groups==='object')Object.assign(FGROUPS,d.groups);
     if(d.notifs&&typeof d.notifs==='object')Object.assign(NOTIFS,d.notifs);
+    if(Array.isArray(d.reports))REPORTS=REPORTS.concat(d.reports.filter(r=>r&&r.uid&&!REPORTS.some(x=>x.id===r.id)));
+    if(Array.isArray(d.drafts))DRAFTS=DRAFTS.concat(d.drafts.filter(x=>x&&x.uid&&!DRAFTS.some(y=>y.id===x.id)));
+    if(Array.isArray(d.reviews))REVIEWS=REVIEWS.concat(d.reviews.filter(x=>x&&x.uid&&!REVIEWS.some(y=>y.id===x.id)&&!POSTS.some(y=>y.id===x.id)));
     set(KV,VIEWS);set(KL,LIKES);set(KF,FOLLOWS);set(KCM,COMMENTS);set(KFAV,FAVS);
-    set(KB,BLOCKS);set(KSF,FSPECIAL);set(KFG,FGROUPS);set(KN,NOTIFS);
+    set(KB,BLOCKS);set(KSF,FSPECIAL);set(KFG,FGROUPS);set(KN,NOTIFS);set(KR,REPORTS);set(KD,DRAFTS);set(KRV,REVIEWS);
     if(d.videos&&typeof d.videos==='object'){
       for(const [vid,data] of Object.entries(d.videos)){
         try{await saveVideo(vid,dataURLtoBlob(data))}catch(e){}
@@ -1842,6 +2395,7 @@ setInterval(()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');
   $('clock').textContent=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`},1000);
 window.addEventListener('storage',e=>{ if(e.key===KP&&ME){loadPosts();render();}
   if(e.key==='shizheng.chats.v1'&&ME)render();
+  if(e.key===KU&&ME){USERS=get(KU,{});render();}
   if(e.key===KS&&!e.newValue&&ME){logout();} });
 
 /* 局域网共享：别的设备改动后刷新本机界面（有弹窗时不打断编辑） */
@@ -1850,6 +2404,10 @@ setRefresh(function(){
   VIEWS=get(KV,{}); LIKES=get(KL,{}); FOLLOWS=get(KF,{});
   COMMENTS=get(KCM,{}); FAVS=get(KFAV,{});
   BLOCKS=get(KB,{}); FSPECIAL=get(KSF,{}); FGROUPS=get(KFG,{}); NOTIFS=get(KN,{});
+  REPORTS=get(KR,[]); DRAFTS=get(KD,[]); REVIEWS=get(KRV,[]);
+  if(!Array.isArray(REPORTS))REPORTS=[];
+  if(!Array.isArray(DRAFTS))DRAFTS=[];
+  if(!Array.isArray(REVIEWS))REVIEWS=[];
   if(typeof VIEWS!=='object'||Array.isArray(VIEWS))VIEWS={};
   if(typeof LIKES!=='object'||Array.isArray(LIKES))LIKES={};
   if(typeof FOLLOWS!=='object'||Array.isArray(FOLLOWS))FOLLOWS={};
@@ -1879,12 +2437,16 @@ setTimeout(()=>{
   if(s&&USERS[s.u]){ doLogin(s.u); } else { switchTab(false); renderAccts(); }
   const qs=new URLSearchParams(location.search);
   const pid=qs.get('post'), prof=qs.get('profile');
+  const ed=qs.get('edit'), rp=qs.get('report'), lst=qs.get('list'), lu=qs.get('uid');
   if(pid&&ME){const j=POSTS.findIndex(p=>p.id===pid);
     if(j>=0)setTimeout(()=>openDetail(j),260);}
   else if(prof&&USERS[prof]&&ME)setTimeout(()=>openProfile(prof),280);
+  else if(ed&&ME)setTimeout(()=>openAccountSettings(),260);
+  else if(rp&&ME)setTimeout(()=>openReport('',rp),260);
+  else if(lst&&lu&&ME)setTimeout(()=>openUserList(lu,lst),260);
+  ensureProfiles(Object.values(USERS).filter(u=>u&&!u.deleted&&u.numId!=null&&u.u)
+    .map(u=>({id:String(u.numId),uid:u.u})));
 })();
 </script>
-
-<!-- 临时冒烟测试已移除 -->
 </body>
 </html>

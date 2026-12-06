@@ -82,7 +82,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,14,23,.92);backdrop-f
   font-size:12px;color:var(--txt3);min-height:57px}
 #chatHead b{color:var(--txt);font-size:13px;display:block}
 #chatHead span{font-size:10.5px;color:var(--txt3)}
-#chatHead .lnk{margin-left:auto}
 #msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
 .empty{text-align:center;color:var(--txt3);font-size:12px;line-height:1.9;margin:auto;padding:20px}
 .msg{display:flex;gap:9px;max-width:84%;align-self:flex-start}
@@ -113,6 +112,16 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,14,23,.92);backdrop-f
 .cbar button:hover{border-color:var(--acc);color:var(--acc2)}
 .cbar #btnSend{margin-left:auto;background:var(--accg);border-color:transparent;color:#fff;font-weight:600;padding:8px 20px}
 .cbar #btnSend:hover{color:#fff;filter:brightness(1.1)}
+.fchip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 9px;margin-top:6px;
+  border:1px solid var(--line2);border-radius:9px;background:#0d1420;color:var(--txt2);font-size:11px;
+  text-decoration:none;transition:.15s}
+.fchip:hover{border-color:var(--acc);color:var(--acc2)}
+.fchip em{font-style:normal;color:var(--txt3);font-size:10px}
+#fileBar:empty{display:none}
+.fprev{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.fprev div{display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);
+  border-radius:8px;background:#0d1420;font-size:11px;color:var(--txt2)}
+.fprev div b{color:#f87171;cursor:pointer;font-weight:400}
 
 /* 弹层 */
 .mask{position:fixed;inset:0;background:rgba(4,7,12,.78);backdrop-filter:blur(5px);z-index:50;
@@ -151,6 +160,27 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,14,23,.92);backdrop-f
 .notifs-head button{margin-left:auto;font-size:11px;color:var(--acc2);border:1px solid var(--line);
   border-radius:8px;padding:4px 9px;background:#0d1420}
 .notifs-head button:hover{border-color:var(--acc)}
+/* 免打扰 */
+.dnrow{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:9px;background:#0d1420;cursor:pointer;transition:.15s}
+.dnrow:hover{border-color:var(--line2)}
+.dnrow .di{font-size:19px;width:26px;text-align:center;flex:none}
+.dnrow .dt{flex:1;min-width:0}
+.dnrow .dt b{display:block;font-size:13px;font-weight:600}
+.dnrow .dt span{display:block;font-size:10.5px;color:var(--txt3);margin-top:3px;line-height:1.5}
+.sw{width:38px;height:22px;border-radius:12px;background:#2a374c;position:relative;flex:none;transition:.18s}
+.sw:after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;
+  background:#94a3b8;transition:.18s}
+.sw.on{background:var(--acc)}
+.sw.on:after{left:19px;background:#fff}
+.dntip{font-size:11px;color:var(--txt3);background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);
+  border-radius:9px;padding:9px 11px;line-height:1.7;margin-top:4px}
+.mutei{font-style:normal;font-size:11px;color:var(--txt3);flex:none}
+.dndbar{font-size:11px;color:var(--txt3);background:rgba(148,163,184,.08);border:1px solid var(--line);
+  border-radius:9px;padding:8px 10px;margin:0 8px 9px;line-height:1.7}
+.dndbar b{color:var(--acc2);cursor:pointer;font-weight:600}
+#chatHead .hact{margin-left:auto;display:flex;gap:6px;align-items:center}
+#chatHead .hact .lnk{font-size:11px;padding:5px 8px}
 @media(max-width:800px){
   .wrap{grid-template-columns:1fr;padding:0 12px}
   .sessions,.chat{height:auto;min-height:0}
@@ -194,6 +224,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,14,23,.92);backdrop-f
     <div class="badge">● 纯本地 · 无服务器</div>
     <div class="spacer"></div>
     <div class="hme"><div class="hav" id="meAv">A</div><b id="meName">我</b></div>
+    <button class="lnk" id="btnDnd">🔕 免打扰</button>
     <a class="lnk" href="index.html">返回帖子本</a>
     <button class="lnk" id="btnLogout">退出</button>
   </div></header>
@@ -207,9 +238,12 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,14,23,.92);backdrop-f
       <div id="msgs"><div class="empty">💬<br>本机其他账号会出现在左侧</div></div>
       <div class="composer" id="composer">
         <div id="quoteBar"></div>
+        <div id="fileBar"></div>
         <textarea id="txt" placeholder="输入消息… Ctrl+Enter 发送"></textarea>
         <div class="cbar">
           <button id="btnQuote">🔗 引用帖子</button>
+          <button id="btnAttach">📎 附件</button>
+          <input type="file" id="attachIn" multiple style="display:none">
           <button id="btnSend">发 送</button>
         </div>
       </div>
@@ -286,6 +320,18 @@ const AV=['#3b82f6','#ef4444','#22c55e','#f59e0b','#a855f7','#06b6d4','#ec4899',
 const avc=s=>AV[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%AV.length];
 const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));markDirty(k);return true}catch(e){toast('💾 本地空间不足');return false}};
+/* 附件：任意格式，存到局域网服务，消息里只留文件信息 */
+const fmtSize=n=>{n=+n||0;return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'};
+async function saveAttachment(id,blob,name){
+  if(!_online)throw new Error('需要启动局域网服务才能发附件');
+  const r=await fetch(SYNC_BASE+'/api/file/'+encodeURIComponent(id),{method:'POST',
+    headers:{'Content-Type':blob.type||'application/octet-stream','X-File-Name':encodeURIComponent(name||'文件')},body:blob});
+  if(!r.ok)throw new Error('文件保存失败');
+}
+function fileChip(f){
+  const href=SYNC_BASE+'/api/file/'+encodeURIComponent(f.id);
+  return `<a class="fchip" href="${href}" download="${esc(f.name||'附件')}" title="${esc(f.name||'附件')}">📎 ${esc(f.name||'附件')} <em>${fmtSize(f.size)}</em></a>`;
+}
 let USERS=get(KU,{}), POSTS=get(KP,[]), CHATS=get(KCH,{}), BLOCKS=get(KB,{}), NOTIFS=get(KN,{});
 Object.keys(USERS).forEach(n=>{if(USERS[n]&&USERS[n].deleted)delete USERS[n]});
 if(!USERS||typeof USERS!=='object'||Array.isArray(USERS))USERS={};
@@ -296,7 +342,52 @@ if(!NOTIFS||typeof NOTIFS!=='object'||Array.isArray(NOTIFS))NOTIFS={};
 if(!BLOCKS||typeof BLOCKS!=='object'||Array.isArray(BLOCKS))BLOCKS={};
 const hasBlockedMe=uid=>Array.isArray(BLOCKS[uid])&&BLOCKS[uid].indexOf(ME)>=0;
 const isBlocked=uid=>Array.isArray(BLOCKS[ME])&&BLOCKS[ME].indexOf(uid)>=0;
-let ME=null, CUR=null, pendQuote=null, TT;
+/* 让服务端为新账号生成 i/[用户id].html 独立主页 */
+function ensureProfiles(list){
+  if(!_online||!list||!list.length)return;
+  fetch(SYNC_BASE+'/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({users:list})}).catch(()=>{});
+}
+/* ===== 免打扰设置：与帖子本共用一个账号字段，局域网同步 ===== */
+function dndCfg(){
+  const d=(USERS[ME]||{}).dnd||{};
+  return {n:!!d.n,c:!!d.c,peers:(d.peers&&typeof d.peers==='object'&&!Array.isArray(d.peers))?d.peers:{}};
+}
+function saveDnd(d){
+  if(!USERS[ME])return false;
+  USERS[ME].dnd=d;
+  const ok=set(KU,USERS);
+  renderSessions();renderChat();
+  return ok;
+}
+function dndOn(){const d=dndCfg();return d.n||d.c||Object.keys(d.peers).length>0}
+function openDnd(){
+  const d=dndCfg(), on=[];
+  if(d.n)on.push('动态通知'); if(d.c)on.push('私信');
+  const pc=Object.keys(d.peers).length;
+  if(pc)on.push(pc+' 个联系人');
+  modal(`<h3>🔕 免打扰设置</h3>
+    <div class="dnrow" data-k="n"><div class="di">🔔</div><div class="dt"><b>动态通知免打扰</b>
+      <span>被赞、被收藏、被评论、被@等不再显示未读角标，记录照常保存</span></div><div class="sw ${d.n?'on':''}"></div></div>
+    <div class="dnrow" data-k="c"><div class="di">💬</div><div class="dt"><b>私信免打扰</b>
+      <span>所有私聊不再显示未读角标，消息照常送达，点开仍能看</span></div><div class="sw ${d.c?'on':''}"></div></div>
+    <h3 style="font-size:13px;margin:16px 0 9px">👤 单个联系人</h3>
+    <div style="font-size:11px;color:var(--txt3);line-height:1.8;margin-bottom:10px">
+      当前已有 ${pc} 个单独免打扰的联系人。可以点开某个聊天，在右上角单独设置；也可以在帖子本首页的「🔕 免打扰」里一次设置全部联系人。
+    </div>
+    <div class="dntip">当前状态：${on.length?esc(on.join('、'))+' 已免打扰':'全部正常提醒'}。免打扰只影响提醒和角标，不屏蔽任何人。</div>
+    <div class="eact"><em></em><button class="ok" onclick="closeModal()">完成</button></div>`,
+    ()=>{
+      document.querySelectorAll('#modal .dnrow[data-k]').forEach(el=>el.onclick=()=>{
+        const k=el.dataset.k; d[k]=!d[k];
+        el.querySelector('.sw').classList.toggle('on',!!d[k]);
+        saveDnd(d);
+      });
+    });
+}
+$('btnDnd').onclick=openDnd;
+
+let ME=null, CUR=null, pendQuote=null, pendFiles=[], TT;
 
 const cid=(a,b)=>[a,b].sort().join('|');
 const nick=uid=>(USERS[uid]&&USERS[uid].nick)||uid;
@@ -333,8 +424,11 @@ $('fReg').onsubmit=e=>{
   if(p.length<6)return showHint($('rHint'),'⚠️ 密码至少 6 位','bad');
   if(p!==p2)return showHint($('rHint'),'⚠️ 两次输入的密码不一致','bad');
   if(USERS[u])return showHint($('rHint'),'⚠️ 账号已存在，直接登录吧','bad');
-  USERS[u]={u,nick:n||u,bio:'',p:hash(p),sq:'默认安全问题（建议修改）',sa:'123456',ct:Date.now(),numId:allocNumId()};
-  set(KU,USERS);doLogin(u);
+  const nid=allocNumId();
+  USERS[u]={u,nick:n||u,bio:'',p:hash(p),sq:'默认安全问题（建议修改）',sa:'123456',ct:Date.now(),numId:nid};
+  set(KU,USERS);
+  ensureProfiles([{id:nid,uid:u}]);
+  doLogin(u);
 };
 function doLogin(u){
   ME=u;set(KS,{u,at:Date.now()});
@@ -353,7 +447,9 @@ $('btnLogout').onclick=()=>{
 /* ============ 会话列表 ============ */
 let VIEW='chat';
 const NOTIF_META={like:['👍','赞了你的帖子'],fav:['⭐','收藏了你的帖子'],follow:['🎉','关注了你'],
-  comment:['💬','评论了你的帖子'],reply:['↩️','回复了你的评论'],mention:['📣','提到了你']};
+  comment:['💬','评论了你的帖子'],reply:['↩️','回复了你的评论'],mention:['📣','提到了你'],
+  report:['📨','收到了一条举报'],banned:['🚫','你已被管理员封禁'],
+  approved:['✅','你的帖子通过了审核'],rejected:['❌','你的帖子未通过审核']};
 function setTabs(){
   $('tabChat').classList.toggle('on',VIEW==='chat');
   $('tabNotif').classList.toggle('on',VIEW==='notif');
@@ -364,17 +460,19 @@ function unreadOf(uid){
   return (CHATS[cid(ME,uid)]||[]).filter(m=>m.to===ME&&!m.read).length;
 }
 function renderSessions(){
+  const d=dndCfg();
   const uns=(NOTIFS[ME]||[]).filter(n=>!n.read).length;
-  if($('notifN'))$('notifN').textContent=uns||'';
+  if($('notifN'))$('notifN').textContent=d.n?'':(uns||'');
+  if($('btnDnd'))$('btnDnd').textContent=dndOn()?'🔕 已免打扰':'🔕 免打扰';
   if(VIEW==='notif')return renderNotifs();
   const rows=Object.values(USERS).filter(u=>u.u!==ME&&!isBlocked(u.u)&&!hasBlockedMe(u.u)).map(u=>{
     const arr=CHATS[cid(ME,u.u)]||[], last=arr[arr.length-1];
-    return {u,last,un:unreadOf(u.u),t:last?last.ct:(u.ct||0)};
+    return {u,last,un:(d.c||d.peers[u.u])?0:unreadOf(u.u),mute:!!(d.c||d.peers[u.u]),t:last?last.ct:(u.ct||0)};
   }).sort((a,b)=>b.t-a.t);
   $('totalUn').textContent=rows.reduce((s,r)=>s+r.un,0)||'';
   $('sessList').innerHTML=rows.length?rows.map(r=>`<div class="sess ${r.u.u===CUR?'on':''}" data-uid="${esc(r.u.u)}">
     <div class="sav" style="background:${avc(r.u.u)}">${esc(nick(r.u.u).slice(0,1).toUpperCase())}</div>
-    <div class="sinfo"><b>${esc(nick(r.u.u))}</b><span>${r.last?((r.last.quote?'[引用] ':'')+esc(r.last.text||'（仅引用帖子）')):'还没有消息，打个招呼吧'}</span></div>
+    <div class="sinfo"><b>${esc(nick(r.u.u))}${r.mute?' 🔕':''}</b><span>${r.last?((r.last.quote?'[引用] ':((r.last.files&&r.last.files.length)?'[文件] ':''))+esc(r.last.text||((r.last.files&&r.last.files.length)?r.last.files[0].name:'（仅引用帖子）'))):'还没有消息，打个招呼吧'}</span></div>
     ${r.un?`<i>${r.un}</i>`:''}</div>`).join('')
     :'<div class="empty">👥<br>本机还没有其他账号<br>去帖子本注册一个，就能互发消息</div>';
   $('sessList').querySelectorAll('.sess').forEach(x=>x.onclick=()=>openChat(x.dataset.uid));
@@ -382,8 +480,10 @@ function renderSessions(){
 /* ============ 动态通知（被关注 / 被赞 / 被收藏 / 被评论 / 被@） ============ */
 function renderNotifs(){
   $('totalUn').textContent='';
+  const d=dndCfg();
+  const bar=d.n?'<div class="dndbar">🔕 动态通知已免打扰，新消息仍会照常保存。<b id="dndOff">点此恢复提醒</b></div>':'';
   const arr=((NOTIFS[ME]||[])).slice().sort((a,b)=>b.ct-a.ct);
-  $('sessList').innerHTML=arr.length?
+  $('sessList').innerHTML=bar+(arr.length?
     '<div class="notifs-head"><span style="font-size:11px;color:var(--txt3)">🔔 我的动态（'+arr.length+'）</span><button id="nReadAll">全部已读</button></div>'+
     arr.map(n=>{
       const mt=NOTIF_META[n.type]||['🔔','有新动态'];
@@ -393,7 +493,8 @@ function renderNotifs(){
         <div class="nc"><b>${esc(n.fromNick||n.from||'有人')} ${mt[1]}</b>${body?`<span>${esc(body)}</span>`:''}</div>
         <div class="nt">${full(n.ct)}</div></div>`;
     }).join('')
-    :'<div class="empty">🔔<br>还没有动态<br>被关注、被赞、被收藏、被评论、被@都会出现在这里</div>';
+    :'<div class="empty">🔔<br>还没有动态<br>被关注、被赞、被收藏、被评论、被@都会出现在这里</div>');
+  if($('dndOff'))$('dndOff').onclick=()=>{const x=dndCfg();x.n=false;saveDnd(x);toast('🔔 动态提醒已恢复')};
   if($('nReadAll'))$('nReadAll').onclick=()=>{
     (NOTIFS[ME]||[]).forEach(n=>n.read=true);
     set(KN,NOTIFS); renderSessions(); toast('✅ 全部已读');
@@ -402,6 +503,8 @@ function renderNotifs(){
     const n=(NOTIFS[ME]||[]).find(y=>y.id===x.dataset.id); if(!n)return;
     n.read=true; set(KN,NOTIFS);
     if(n.type==='follow')location.href='index.html?profile='+encodeURIComponent(n.from||'');
+    else if(n.type==='report')location.href='index.html?profile='+encodeURIComponent(n.uid||'');
+    else if(n.type==='banned')location.href='index.html';
     else if(n.pid)location.href='index.html?post='+encodeURIComponent(n.pid);
     else renderSessions();
   });
@@ -421,19 +524,30 @@ function msgHtml(m){
   const mine=m.from===ME;
   const q=m.quote?`<div class="mq" data-pid="${esc(m.quote.pid)}"><b>🔗 ${esc(m.quote.title||'原帖')}</b>
     <span>@${esc(m.quote.nick||'未知')} · ${esc(m.quote.cat||'')}</span></div>`:'';
+  const fs=(m.files&&m.files.length)?`<div>${m.files.map(fileChip).join('')}</div>`:'';
   return `<div class="msg ${mine?'me':''}">
     <div class="mav" style="background:${avc(m.from)}">${esc(nick(m.from).slice(0,1).toUpperCase())}</div>
-    <div class="bub">${q}${m.text?`<div class="mt">${esc(m.text)}</div>`:''}<em>${full(m.ct)}</em></div>
+    <div class="bub">${q}${fs}${m.text?`<div class="mt">${esc(m.text)}</div>`:''}<em>${full(m.ct)}</em></div>
   </div>`;
 }
 function renderChat(){
+  const d=dndCfg();
   if(CUR){
     $('chatHead').innerHTML=`<div class="hav" style="background:${avc(CUR)}">${esc(nick(CUR).slice(0,1).toUpperCase())}</div>
-      <div><b>${esc(nick(CUR))}</b><span>@${esc(CUR)}</span></div>
-      <a class="lnk" href="index.html?profile=${encodeURIComponent(CUR)}">看主页</a>`;
+      <div><b>${esc(nick(CUR))}${d.peers[CUR]||d.c?' 🔕':''}</b><span>@${esc(CUR)}</span></div>
+      <div class="hact">
+        ${d.c?'<span class="mutei">🔕 全局免打扰中</span>':`<button class="lnk" id="btnPeerDnd">${d.peers[CUR]?'🔔 恢复提醒':'🔕 免打扰'}</button>`}
+        <a class="lnk" href="index.html?profile=${encodeURIComponent(CUR)}">看主页</a>
+      </div>`;
   }else{
     $('chatHead').textContent='从左侧选择一个联系人开始聊天';
   }
+  if($('btnPeerDnd'))$('btnPeerDnd').onclick=()=>{
+    const x=dndCfg();
+    if(x.peers[CUR])delete x.peers[CUR];else x.peers[CUR]=true;
+    saveDnd(x);
+    toast(x.peers[CUR]?'🔕 已将此会话设为免打扰':'🔔 已恢复此会话提醒');
+  };
   const arr=CUR?(CHATS[cid(ME,CUR)]||[]):[];
   $('msgs').innerHTML=CUR?(arr.length?arr.map(msgHtml).join(''):'<div class="empty">👋<br>还没有消息，说点什么吧</div>')
     :'<div class="empty">💬<br>本机其他账号会出现在左侧</div>';
@@ -445,14 +559,36 @@ function send(){
   if(!CUR)return toast('先选一个联系人 😄');
   if(isBlocked(CUR)||hasBlockedMe(CUR))return toast('无法发送（存在拉黑关系）');
   const t=$('txt').value.trim();
-  if(!t&&!pendQuote)return toast('写点内容再发 😄');
+  if(!t&&!pendQuote&&!pendFiles.length)return toast('写点内容或选个文件再发 😄');
   const c=cid(ME,CUR), arr=CHATS[c]||(CHATS[c]=[]);
   arr.push({id:hash(ME+Date.now()+Math.random()),from:ME,to:CUR,text:t,
-    ct:Date.now(),read:false,quote:pendQuote?{...pendQuote}:null});
-  set(KCH,CHATS);$('txt').value='';pendQuote=null;showQuote();
+    ct:Date.now(),read:false,quote:pendQuote?{...pendQuote}:null,
+    files:pendFiles.map(f=>({...f}))});
+  set(KCH,CHATS);$('txt').value='';pendQuote=null;pendFiles=[];showQuote();showFiles();
   renderChat();renderSessions();
 }
 $('btnSend').onclick=send;
+function showFiles(){
+  const bar=$('fileBar'); if(!bar)return;
+  bar.innerHTML=pendFiles.length?'<div class="fprev">'+pendFiles.map((f,i)=>
+    `<div>📎 ${esc(f.name)} <em>${fmtSize(f.size)}</em><b data-i="${i}">✕</b></div>`).join('')+'</div>':'';
+  bar.querySelectorAll('b').forEach(x=>x.onclick=()=>{pendFiles.splice(+x.dataset.i,1);showFiles()});
+}
+$('btnAttach').onclick=()=>$('attachIn').click();
+$('attachIn').onchange=async e=>{
+  const list=[...(e.target.files||[])]; e.target.value='';
+  if(!list.length)return;
+  toast('📎 正在上传附件…'); let n=0;
+  for(const f of list){
+    if(f.size>200*1048576){toast('单个附件请控制在 200MB 以内');continue;}
+    try{
+      const id=hash(ME+Date.now()+Math.random()+f.name+n);
+      await saveAttachment(id,f,f.name||'附件');
+      pendFiles.push({id,name:f.name||'附件',type:f.type||'application/octet-stream',size:f.size}); n++;
+    }catch(err){toast('❌ '+err.message)}
+  }
+  showFiles(); if(n)toast('📎 已添加 '+n+' 个附件');
+};
 $('txt').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();send()}};
 
 function showQuote(){
@@ -482,7 +618,7 @@ $('btnQuote').onclick=()=>{
 /* 跨页面同步 */
 window.addEventListener('storage',e=>{
   if(e.key===KCH){CHATS=get(KCH,{});renderSessions();renderChat()}
-  if(e.key===KU){USERS=get(KU,{});renderSessions()}
+  if(e.key===KU){USERS=get(KU,{});renderSessions();renderChat()}
   if(e.key===KP){POSTS=get(KP,[])}
   if(e.key===KB){BLOCKS=get(KB,{})}
   if(e.key===KN){NOTIFS=get(KN,{});renderSessions()}

@@ -8,9 +8,13 @@ const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, 'data');
 const STATE_FILE = path.join(DATA_DIR, 'state.json');
 const VIDEO_DIR = path.join(DATA_DIR, 'videos');
+const FILE_DIR = path.join(DATA_DIR, 'files');
+const PROFILE_DIR = path.join(ROOT, 'i');
+const PROFILE_TMPL = path.join(PROFILE_DIR, '_template.html');
 const PORT = Number(process.env.PORT || 8765);
 const MAX_JSON = 40 * 1024 * 1024;
 const MAX_VIDEO = 210 * 1024 * 1024;
+const MAX_FILE = 210 * 1024 * 1024;
 
 /* 共享的数据键；会话保持设备独立，每台设备自己登录 */
 const SHARED = [
@@ -32,6 +36,8 @@ const SHARED = [
 ];
 
 fs.mkdirSync(VIDEO_DIR, { recursive: true });
+fs.mkdirSync(FILE_DIR, { recursive: true });
+fs.mkdirSync(PROFILE_DIR, { recursive: true });
 
 let state = { rev: 0, data: {} };
 try {
@@ -89,6 +95,8 @@ const MIME = {
 const safeId = id => (/^[A-Za-z0-9_-]{1,80}$/.test(id) ? id : null);
 const videoFile = id => path.join(VIDEO_DIR, id);
 const videoMeta = id => path.join(VIDEO_DIR, id + '.json');
+const attachmentFile = id => path.join(FILE_DIR, id);
+const attachmentMeta = id => path.join(FILE_DIR, id + '.json');
 
 const server = http.createServer(async (req, res) => {
   let p, url;
@@ -96,7 +104,7 @@ const server = http.createServer(async (req, res) => {
   catch (e) { return json(res, 400, { error: 'bad url' }); }
 
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-File-Name');
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,DELETE,OPTIONS');
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
 
@@ -173,6 +181,67 @@ const server = http.createServer(async (req, res) => {
         try { fs.unlinkSync(videoMeta(id)); } catch (e) {}
         return json(res, 200, { ok: true });
       }
+    }
+
+    /* 通用附件：任意格式文件，上传 / 下载 / 删除 */
+    if (p.indexOf('/api/file/') === 0) {
+      const id = safeId(p.slice('/api/file/'.length));
+      if (!id) return json(res, 400, { error: 'bad id' });
+      const f = attachmentFile(id);
+      if (req.method === 'GET' || req.method === 'HEAD') {
+        if (!fs.existsSync(f)) return json(res, 404, { error: 'not found' });
+        let meta = {};
+        try { meta = JSON.parse(fs.readFileSync(attachmentMeta(id), 'utf8')) || {}; } catch (e) {}
+        const name = String(meta.name || '文件').replace(/[\r\n]/g, '_');
+        const ascii = name.replace(/[^\x20-\x7E]/g, '_').replace(/["\\]/g, '_');
+        const disposition = (url.searchParams.get('inline') === '1' ? 'inline' : 'attachment') +
+          "; filename=\"" + ascii + "\"; filename*=UTF-8''" + encodeURIComponent(name);
+        const stat = fs.statSync(f);
+        res.writeHead(200, {
+          'Content-Type': meta.type || 'application/octet-stream',
+          'Content-Length': stat.size,
+          'Cache-Control': 'no-store',
+          'Content-Disposition': disposition
+        });
+        if (req.method === 'HEAD') return res.end();
+        return fs.createReadStream(f).pipe(res);
+      }
+      if (req.method === 'POST') {
+        const buf = await readBody(req, MAX_FILE);
+        let name = '文件';
+        try { name = decodeURIComponent(String(req.headers['x-file-name'] || '')) || '文件'; } catch (e) {}
+        name = name.replace(/[\\/:*?"<>|]/g, '_').slice(0, 180);
+        const type = String(req.headers['content-type'] || 'application/octet-stream').split(';')[0];
+        fs.writeFileSync(f, buf);
+        fs.writeFileSync(attachmentMeta(id), JSON.stringify({ name, type, size: buf.length, at: Date.now() }));
+        return json(res, 200, { ok: true, size: buf.length, name, type });
+      }
+      if (req.method === 'DELETE') {
+        try { fs.unlinkSync(f); } catch (e) {}
+        try { fs.unlinkSync(attachmentMeta(id)); } catch (e) {}
+        return json(res, 200, { ok: true });
+      }
+    }
+
+    /* 个人主页：按用户 ID 生成 i/[id].html（已存在的不覆盖） */
+    if (p === '/api/profile' && req.method === 'POST') {
+      const body = JSON.parse((await readBody(req, MAX_JSON)).toString('utf8'));
+      const arr = Array.isArray(body.users) ? body.users : (body.id ? [{ id: body.id, uid: body.uid }] : []);
+      if (!arr.length) return json(res, 400, { error: 'invalid body' });
+      let tpl;
+      try { tpl = fs.readFileSync(PROFILE_TMPL, 'utf8'); }
+      catch (e) { return json(res, 500, { error: 'profile template missing' }); }
+      let created = 0;
+      arr.forEach(x => {
+        const id = safeId(String((x && x.id) || ''));
+        const uid = String((x && x.uid) || '');
+        if (!id || !/^[A-Za-z0-9_]{1,32}$/.test(uid)) return;
+        const file = path.join(PROFILE_DIR, id + '.html');
+        if (fs.existsSync(file)) return;
+        fs.writeFileSync(file, tpl.replace(/__VIEW_ID__/g, id).replace(/__VIEW_UID__/g, uid));
+        created++;
+      });
+      return json(res, 200, { ok: true, created });
     }
 
     /* 静态页面 */
