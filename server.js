@@ -32,7 +32,8 @@ const SHARED = [
   'shizheng.notifs.v1',
   'shizheng.reports.v1',
   'shizheng.drafts.v1',
-  'shizheng.reviews.v1'
+  'shizheng.reviews.v1',
+  'shizheng.emojis.v1'
 ];
 
 fs.mkdirSync(VIDEO_DIR, { recursive: true });
@@ -227,6 +228,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/profile' && req.method === 'POST') {
       const body = JSON.parse((await readBody(req, MAX_JSON)).toString('utf8'));
       const arr = Array.isArray(body.users) ? body.users : (body.id ? [{ id: body.id, uid: body.uid }] : []);
+      const force = body.force === true;
       if (!arr.length) return json(res, 400, { error: 'invalid body' });
       let tpl;
       try { tpl = fs.readFileSync(PROFILE_TMPL, 'utf8'); }
@@ -237,7 +239,7 @@ const server = http.createServer(async (req, res) => {
         const uid = String((x && x.uid) || '');
         if (!id || !/^[A-Za-z0-9_]{1,32}$/.test(uid)) return;
         const file = path.join(PROFILE_DIR, id + '.html');
-        if (fs.existsSync(file)) return;
+        if (fs.existsSync(file) && !force) return;
         fs.writeFileSync(file, tpl.replace(/__VIEW_ID__/g, id).replace(/__VIEW_UID__/g, uid));
         created++;
       });

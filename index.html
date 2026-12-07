@@ -378,6 +378,40 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
 .eact .cancel{border:1px solid var(--line);color:var(--txt2);background:#0d1420}
 .eact .ok{background:var(--accg);color:#fff;box-shadow:0 5px 16px rgba(59,130,246,.3)}
 .eact .ok[disabled]{opacity:.5;cursor:not-allowed}
+.langsel{padding:5px 8px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--txt2);font-size:11.5px;outline:none}
+.fmtbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:7px 0 5px}
+.fmtbar button,.fmtbar select{height:29px;padding:0 9px;border:1px solid var(--line2);border-radius:8px;background:#0d1420;color:var(--txt2);font-size:11.5px;cursor:pointer}
+.fmtbar button:hover,.fmtbar select:hover{border-color:var(--acc);color:var(--acc2)}
+.fmtbar input[type=color]{width:29px;height:29px;padding:0;border:1px solid var(--line2);border-radius:7px;background:#0d1420;cursor:pointer}
+.rlink{color:#60a5fa;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.cemoji{width:1.35em;height:1.35em;vertical-align:-.22em;object-fit:contain;display:inline-block;margin:0 1px}
+.vtag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border:1px solid var(--line2);border-radius:20px;font-size:10px;color:var(--txt3)}
+.vislist{max-height:112px;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;padding:8px;border:1px solid var(--line);border-radius:9px;background:#0d1420}
+.vislist label{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border:1px solid var(--line2);border-radius:20px;font-size:11px;color:var(--txt2);cursor:pointer}
+.votebar{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+.votebar button{padding:7px 12px;border:1px solid var(--line2);border-radius:9px;background:#0d1420;color:var(--txt2);font-size:11.5px}
+.votebar button:hover{border-color:var(--acc);color:var(--acc2)}
+.vote,.rate{border:1px solid var(--line2);border-radius:12px;background:#0d1420;padding:12px;margin:10px 0}
+.vote h5,.rate h5{font-size:12.5px;margin-bottom:3px;color:var(--txt)}
+.vote .vsub,.rate .vsub{font-size:10.5px;color:var(--txt3);margin-bottom:10px}
+.voteopt{position:relative;display:flex;align-items:center;gap:8px;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:9px;cursor:pointer;overflow:hidden;font-size:12px}
+.voteopt:hover{border-color:var(--acc)}
+.voteopt .bar{position:absolute;left:0;top:0;bottom:0;background:rgba(59,130,246,.17);z-index:0;transition:width .3s}
+.voteopt span,.voteopt b{position:relative;z-index:1}
+.voteopt span{flex:1;min-width:0}
+.voteopt b{font-size:11px;color:var(--acc2);font-variant-numeric:tabular-nums}
+.voteopt.mine{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.rate .stars{display:flex;gap:5px;align-items:center;font-size:25px;cursor:pointer;user-select:none}
+.rate .stars span{filter:grayscale(1);opacity:.45;transition:.15s}
+.rate .stars span.on,.rate .stars span:hover{filter:none;opacity:1}
+.rate .avg{font-size:22px;font-weight:700;color:#fbbf24;margin-right:9px}
+.emopicker{max-height:290px;overflow:auto;display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:9px 0}
+.emopicker button{height:36px;border:1px solid var(--line);border-radius:8px;background:#0d1420;font-size:19px;cursor:pointer}
+.emopicker button:hover{border-color:var(--acc)}
+.emoupload{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--txt3)}
+.emoupload button{padding:7px 10px;border:1px solid var(--line2);border-radius:8px;background:#0d1420;color:var(--txt2);cursor:pointer}
+.pollrow{display:flex;gap:7px;align-items:center;margin:7px 0}
+.pollrow input{flex:1;min-width:0}
 .dnrow{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);
   border-radius:10px;margin-bottom:9px;background:#0d1420;cursor:pointer;transition:.15s}
 .dnrow:hover{border-color:var(--line2)}
@@ -484,12 +518,14 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
   <div class="badge">● 纯本地 · 无服务器</div>
   <div class="spacer"></div>
   <div class="clock" id="clock">--:--:--</div>
+  <select class="langsel" id="langSel" title="界面语言" aria-label="界面语言"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="fr">Français</option></select>
   <div class="who" id="who">
     <div class="av" id="av">A</div>
     <b id="whoName">admin</b><em>▾</em>
     <div class="menu hide" id="menu">
       <div id="mHome">👤 我的主页</div>
       <div id="mMsg">💬 消息<em id="mMsgN"></em></div>
+      <div id="mNews" data-i18n="关注动态">📰 关注动态</div>
       <div id="mDnd">🔕 免打扰设置</div>
       <div id="mProfile">⚙️ 账号设置</div>
       <div id="mDrafts">📝 草稿箱<em id="mDraftN"></em></div>
@@ -518,6 +554,7 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
 
 <div class="bar">
   <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  <button class="chip" id="newsEntry" style="color:#38bdf8;border-color:rgba(56,189,248,.4)">📰 关注动态</button>
   <button class="chip" id="draftEntry" style="color:#a78bfa;border-color:rgba(139,92,246,.4)">📝 草稿箱<em id="draftN"></em></button>
   <button class="chip" id="blockEntry" style="color:#f87171;border-color:rgba(248,113,113,.4)">🚫 黑名单<em id="blkN"></em></button>
   <button class="chip" id="dndEntry" style="color:#94a3b8;border-color:rgba(148,163,184,.4)">🔔 免打扰</button>
@@ -544,15 +581,17 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
 <button class="fab" id="fab">＋</button>
 <input type="file" id="fileIn" accept="image/*" multiple hidden>
 <input type="file" id="jsonIn" accept=".json" hidden>
+<input type="file" id="emojiIn" accept="image/gif,image/png,image/jpeg,image/webp" hidden>
 
 <div id="modal"></div>
 <div class="toast" id="toast"></div>
 
+<script src="i18n.js"></script>
 <script>
 /* ============ 局域网共享同步层 ============
    服务端是唯一数据源；页面启动时同步拉取，写操作即时推送，定时轮询刷新。
    会话不共享——每台设备各自登录；file:// 打开时自动退回纯本地模式。 */
-const SYNC_KEYS=['shizheng.users.v1','shizheng.posts.v1','shizheng.views.v1','shizheng.likes.v1','shizheng.follows.v1','shizheng.comments.v1','shizheng.favorites.v1','shizheng.chats.v1','shizheng.blocks.v1','shizheng.fspecial.v1','shizheng.fgroups.v1','shizheng.notifs.v1','shizheng.reports.v1','shizheng.drafts.v1','shizheng.reviews.v1'];
+const SYNC_KEYS=['shizheng.users.v1','shizheng.posts.v1','shizheng.views.v1','shizheng.likes.v1','shizheng.follows.v1','shizheng.comments.v1','shizheng.favorites.v1','shizheng.chats.v1','shizheng.blocks.v1','shizheng.fspecial.v1','shizheng.fgroups.v1','shizheng.notifs.v1','shizheng.reports.v1','shizheng.drafts.v1','shizheng.reviews.v1','shizheng.emojis.v1'];
 const SYNC_BASE=location.port==='8765'?'':(location.protocol==='file:'?'http://localhost:8765':'http://'+(location.hostname||'localhost')+':8765');
 let SYNC_REV=0, _dirty=new Set(), _pushTimer=null, _online=false, _needSeed=false, _syncRefresh=null;
 const setRefresh=fn=>{_syncRefresh=fn};
@@ -603,7 +642,7 @@ setInterval(()=>{
 const KU='shizheng.users.v1', KS='shizheng.session.v1', KP='shizheng.posts.v1';
 const KV='shizheng.views.v1', KL='shizheng.likes.v1', KF='shizheng.follows.v1';
 const KCM='shizheng.comments.v1', KFAV='shizheng.favorites.v1';
-const KB='shizheng.blocks.v1', KSF='shizheng.fspecial.v1', KFG='shizheng.fgroups.v1', KN='shizheng.notifs.v1', KR='shizheng.reports.v1', KD='shizheng.drafts.v1', KRV='shizheng.reviews.v1';
+const KB='shizheng.blocks.v1', KSF='shizheng.fspecial.v1', KFG='shizheng.fgroups.v1', KN='shizheng.notifs.v1', KR='shizheng.reports.v1', KD='shizheng.drafts.v1', KRV='shizheng.reviews.v1', KE='shizheng.emojis.v1';
 const KC='shizheng.demoCleaned.v1', SV='shizheng.seen.v1';
 const DEMO_TITLES=new Set([
   '（这条是你自己发的）试试点我看看详情 👉','国务院常务会议部署下一阶段经济工作',
@@ -793,6 +832,8 @@ let VIEWS=get(KV,{}), LIKES=get(KL,{}), FOLLOWS=get(KF,{});
 let COMMENTS=get(KCM,{}), FAVS=get(KFAV,{}), DRAFTS=get(KD,[]), REVIEWS=get(KRV,[]);
 if(!Array.isArray(DRAFTS))DRAFTS=[];
 if(!Array.isArray(REVIEWS))REVIEWS=[];
+let CUSTOM_EMOJIS=get(KE,[]);
+if(!Array.isArray(CUSTOM_EMOJIS))CUSTOM_EMOJIS=[];
 if(!VIEWS||typeof VIEWS!=='object'||Array.isArray(VIEWS))VIEWS={};
 if(!LIKES||typeof LIKES!=='object'||Array.isArray(LIKES))LIKES={};
 if(!FOLLOWS||typeof FOLLOWS!=='object'||Array.isArray(FOLLOWS))FOLLOWS={};
@@ -863,6 +904,79 @@ function extractMentions(raw){
     if(uid&&uid!==ME&&!seen[uid]){seen[uid]=1;out.push(uid);}}
   return out;
 }
+/* ============ 富文本：安全渲染链接 / 颜色 / 字号 / 自定义表情 ============ */
+function decodeHtml(s){const d=document.createElement('div');d.innerHTML=String(s||'');return d.textContent||''}
+function safeHref(raw){
+  let u=decodeHtml(raw).trim(); if(!u)return '';
+  if(!/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(u))u='https://'+u;
+  try{const x=new URL(u,location.href);return ['http:','https:'].indexOf(x.protocol)>=0?x.href:''}catch(e){return ''}
+}
+function richHtml(raw){
+  let s=mentionHtml(raw);
+  s=s.replace(/\[url=([^\]]+)\]([\s\S]*?)\[\/url\]/gi,(m,u,t)=>{
+    const h=safeHref(u); return h?`<a class="rlink" href="${esc(h)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${t}</a>`:t;
+  });
+  s=s.replace(/\[color=(#[0-9a-f]{6})\]([\s\S]*?)\[\/color\]/gi,(m,c,t)=>`<span style="color:${c.toLowerCase()}">${t}</span>`);
+  s=s.replace(/\[size=(\d{1,2})\]([\s\S]*?)\[\/size\]/gi,(m,z,t)=>{
+    const n=Math.max(10,Math.min(32,parseInt(z,10)||14)); return `<span style="font-size:${n}px">${t}</span>`;
+  });
+  s=s.replace(/\[emoji:([a-zA-Z0-9_-]{1,60})\]/g,(m,id)=>{
+    const item=CUSTOM_EMOJIS.find(x=>String(x&&x.id)===id);
+    const src=_online?fileHref({id}):'';
+    return `<img class="cemoji" src="${esc(src)}" data-emoji="${esc(id)}" alt="${esc(item?item.name:'表情')}">`;
+  });
+  return s;
+}
+/* 帖子可见范围：老帖默认公开，管理员为审核需要可看到全部 */
+function canSeePost(p){
+  if(!p)return false;
+  if(p.uid===ME||isAdmin(ME))return true;
+  const v=p.vis||'public';
+  if(v==='private')return false;
+  if(v==='specified')return Array.isArray(p.visTo)&&p.visTo.indexOf(ME)>=0;
+  return true;
+}
+const visiblePosts=()=>POSTS.filter(canSeePost);
+const visLabel=p=>p&&p.vis==='private'?'🔒 私密':(p&&p.vis==='specified'?'👥 指定可见':'');
+/* ============ 表情：100 个内置 + 局域网共享自定义表情（支持 GIF） ============ */
+const BUILTIN_EMOJIS=['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😗','😙','😚','😋','😛','😝','😜','🤪','🤨','🧐','🤓','😎','🥳','🥸','😏','😒','😞','😔','😟','😕','🙁','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','🤯','😳','🥵','🥶','😱','😨','😰','😥','😓','🤗','🤔','🤭','🤫','🤥','😶','😐','😑','😬','🙄','😯','😦','😧','😮','😲','🥱','😴','🤤','😪','😵','🤐','🤢','🤒','🤕','🤠','🤡','🤧','🥲','😷','🤝','👍','👎','🙌','🙏','💪','✌️','🤞','🤟','👉','👀','❤️','🧡'];
+let emojiTargetCb=null;
+function openEmoji(cb){
+  emojiTargetCb=cb;
+  const ov=document.createElement('div');ov.className='mask';ov.style.zIndex=70;ov.id='emojiOv';
+  ov.innerHTML=`<div class="editor" style="max-width:440px" onclick="event.stopPropagation()">
+    <h3>😀 表情 <em>内置 ${BUILTIN_EMOJIS.length} 个 · 支持自定义 GIF</em></h3>
+    <div class="emopicker" id="emojiGrid"></div>
+    <div class="emoupload"><button type="button" id="emojiUp">📎 上传自定义表情</button><span>GIF / PNG / JPG / WEBP，单个不超过 10MB</span></div>
+    <div class="eact"><em id="emojiHint"></em><button class="cancel" id="emojiClose">关闭</button></div>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.onclick=()=>ov.remove();
+  $('emojiClose').onclick=()=>ov.remove();
+  $('emojiUp').onclick=()=>$('emojiIn').click();
+  const draw=()=>{
+    const grid=$('emojiGrid');if(!grid)return;
+    grid.innerHTML=BUILTIN_EMOJIS.map(e=>`<button type="button" data-e="${esc(e)}">${e}</button>`).join('')+
+      CUSTOM_EMOJIS.map(f=>`<button type="button" data-custom="${esc(f.id)}" title="${esc(f.name||'自定义表情')}"><img class="cemoji" src="${esc(_online?fileHref({id:f.id}):'')}"></button>`).join('');
+    grid.querySelectorAll('button[data-e]').forEach(b=>b.onclick=()=>{ov.remove();emojiTargetCb&&emojiTargetCb(b.dataset.e)});
+    grid.querySelectorAll('button[data-custom]').forEach(b=>b.onclick=()=>{ov.remove();emojiTargetCb&&emojiTargetCb('[emoji:'+b.dataset.custom+']')});
+  };
+  draw();
+}
+$('emojiIn').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';
+  if(!f)return;
+  if(f.size>10*1048576)return toast('表情请控制在 10MB 以内');
+  if(!_online)return toast('上传自定义表情需要局域网服务在线');
+  const id=hash(ME+Date.now()+Math.random()+f.name);
+  toast('📎 正在保存表情…');
+  try{
+    await saveAttachment(id,f,f.name||'表情');
+    CUSTOM_EMOJIS.push({id,name:f.name||'表情',type:f.type||'image/gif',size:f.size,uid:ME});
+    set(KE,CUSTOM_EMOJIS); toast('✅ 自定义表情已添加');
+    const ov=$('emojiOv'); if(ov&&emojiTargetCb){const cb=emojiTargetCb;ov.remove();cb('[emoji:'+id+']');}
+  }catch(err){toast('❌ 表情保存失败：'+(err.message||'未知原因'))}
+};
 /* 写一条动态通知到对方的消息页 */
 function notify(uid,type,extra,sys){
   if(!uid||uid===ME||!USERS[uid])return;
@@ -981,20 +1095,123 @@ function delReply(pid,cid,rid){
   if(k<0||c.replies[k].uid!==ME)return toast('只能删除自己的回复');
   c.replies.splice(k,1); set(KCM,COMMENTS); render(); toast('🗑 回复已删除');
 }
+/* ============ 评论区投票与五星评分 ============ */
+const canRateHere=p=>!!(p&&p.uid!==ME&&canSeePost(p)&&!isBanned(ME)&&!isBlocked(p.uid)&&!hasBlockedMe(p.uid));
+const pollClosed=v=>!!(v&&v.end&&Date.now()>v.end);
+function pollStats(v){
+  const votes=v&&v.votes&&typeof v.votes==='object'?v.votes:{};
+  const total=Object.keys(votes).length, counts=(v.options||[]).map(()=>0);
+  Object.values(votes).forEach(i=>{if(Number.isInteger(i)&&counts[i]!=null)counts[i]++});
+  return {votes,total,counts};
+}
+function voteHtml(p){
+  const v=p&&p.poll; if(!v)return '';
+  const {votes,total,counts}=pollStats(v), mine=votes[ME], closed=pollClosed(v);
+  const rows=(v.options||[]).map((o,i)=>{
+    const pct=total?Math.round(counts[i]*100/total):0;
+    return `<div class="voteopt ${mine===i?'mine':''}" ${canRateHere(p)&&!closed&&mine==null?`data-vote="${i}"`:''}>
+      <div class="bar" style="width:${pct}%"></div><span>${esc(o)}</span><b>${pct}% · ${counts[i]}</b></div>`;
+  }).join('');
+  return `<div class="vote"><h5>📊 ${richHtml(v.q||'投票')}</h5>
+    <div class="vsub">${total} 人参与${v.end?' · 截至 '+full(v.end):''}${closed?' · 投票已结束':''}${mine!=null?' · 你已参与':''}</div>${rows}</div>`;
+}
+function rateHtml(p){
+  const v=p&&p.rating; if(!v)return '';
+  const votes=v.votes&&typeof v.votes==='object'?v.votes:{};
+  const vals=Object.values(votes).filter(x=>typeof x==='number'&&x>=1&&x<=5);
+  const avg=vals.length?(Math.round(vals.reduce((a,b)=>a+b,0)/vals.length*10)/10).toFixed(1):'—';
+  const mine=votes[ME];
+  const stars=[1,2,3,4,5].map(n=>`<span class="${mine&&n<=mine?'on':''}" ${canRateHere(p)?`data-rate="${n}"`:''}>★</span>`).join('');
+  return `<div class="rate"><h5>⭐ ${richHtml(v.q||'给这条帖子打分')}</h5>
+    <div class="vsub">${vals.length} 人评分 · 实时平均</div>
+    <div class="stars">${stars}<span class="avg">${avg}</span><span style="font-size:11px;color:var(--txt3);filter:none;opacity:1">/ 5.0</span></div></div>`;
+}
+function bindVoteZone(p){
+  const z=$('voteZone'); if(!z||!p)return;
+  z.querySelectorAll('[data-vote]').forEach(el=>el.onclick=()=>votePoll(p.id,+el.dataset.vote));
+  z.querySelectorAll('[data-rate]').forEach(el=>el.onclick=()=>ratePost(p.id,+el.dataset.rate));
+  if(window.applyLang)applyLang(z);
+}
+function votePoll(pid,idx){
+  const p=POSTS.find(x=>x.id===pid); if(!p||!canRateHere(p))return;
+  if(!p.poll)return; if(pollClosed(p.poll))return toast('⏰ 投票已结束');
+  const votes=p.poll.votes||(p.poll.votes={});
+  if(votes[ME]!=null)return toast('你已经投过票了');
+  votes[ME]=idx; savePosts(); refreshVoteZone(pid); toast('✅ 投票成功');
+}
+function ratePost(pid,n){
+  const p=POSTS.find(x=>x.id===pid); if(!p||!canRateHere(p))return;
+  if(!p.rating)return;
+  const v=p.rating.votes||(p.rating.votes={}); const had=v[ME]!=null;
+  v[ME]=Math.max(1,Math.min(5,n)); savePosts(); refreshVoteZone(pid); toast(had?'⭐ 评分已更新':'⭐ 评分成功');
+}
+function refreshVoteZone(pid){
+  if(!$('voteZone'))return;
+  POSTS=get(KP,POSTS);
+  const p=POSTS.find(x=>x.id===pid); if(!p)return;
+  $('voteZone').innerHTML=voteHtml(p)+rateHtml(p);
+  bindVoteZone(p);
+}
+function openPollEditor(pid){
+  const p=POSTS.find(x=>x.id===pid); if(!p||p.uid!==ME)return toast('仅作者可以发起投票');
+  const v=p.poll||{};
+  const toLocal=ts=>{if(!ts)return '';const d=new Date(ts),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T'+z(d.getHours())+':'+z(d.getMinutes())};
+  const ov=document.createElement('div');ov.className='mask';ov.style.zIndex=70;
+  const opts=(v.options&&v.options.length?v.options:['','']).slice(0,10);
+  ov.innerHTML=`<div class="editor" style="max-width:430px" onclick="event.stopPropagation()"><h3>📊 ${p.poll?'修改投票':'发起投票'}</h3>
+    <input id="pollQ" maxlength="60" placeholder="投票问题" value="${esc(v.q||'')}">
+    <div id="pollOpts">${opts.map(x=>`<div class="pollrow"><input maxlength="20" value="${esc(x)}" placeholder="选项"><b data-delopt style="cursor:pointer;color:#f87171">✕</b></div>`).join('')}</div>
+    <button type="button" id="addOpt" style="padding:6px 10px;border:1px solid var(--line2);border-radius:8px;background:#0d1420;color:var(--txt2)">＋ 添加选项</button>
+    <input type="datetime-local" id="pollEnd" value="${esc(toLocal(v.end))}" title="结束时间（可留空）" style="width:100%;margin-top:10px">
+    <div class="vsub" style="font-size:10.5px;color:var(--txt3)">最多 10 个选项，每项最多 20 字；修改选项会清空已有票数。</div>
+    <div class="eact"><em></em>${p.poll?'<button class="cancel" id="pollDel">删除投票</button>':''}<button class="cancel" id="pollCancel">取消</button><button class="ok" id="pollSave">保存投票</button></div></div>`;
+  document.body.appendChild(ov);ov.onclick=()=>ov.remove();
+  $('pollCancel').onclick=()=>ov.remove();
+  $('addOpt').onclick=()=>{const box=$('pollOpts');if(box.children.length>=10)return toast('最多 10 个选项');
+    box.insertAdjacentHTML('beforeend','<div class="pollrow"><input maxlength="20" placeholder="选项"><b data-delopt style="cursor:pointer;color:#f87171">✕</b></div>');bindDel()};
+  const bindDel=()=>ov.querySelectorAll('[data-delopt]').forEach(b=>b.onclick=()=>{
+    if($('pollOpts').children.length<=2)return toast('至少保留 2 个选项');b.parentNode.remove()});
+  bindDel();
+  if($('pollDel'))$('pollDel').onclick=()=>{p.poll=null;savePosts();ov.remove();refreshVoteZone(pid);toast('已删除投票')};
+  $('pollSave').onclick=()=>{
+    const q=$('pollQ').value.trim().slice(0,60)||'投票';
+    const options=[...ov.querySelectorAll('#pollOpts input')].map(x=>x.value.trim().slice(0,20)).filter(Boolean);
+    if(options.length<2)return toast('至少需要 2 个选项');
+    const end=$('pollEnd').value?new Date($('pollEnd').value).getTime():null;
+    if(end&&end<=Date.now())return toast('结束时间必须晚于现在');
+    p.poll={q,options,votes:{},end:end||null,ct:Date.now()};
+    savePosts();ov.remove();refreshVoteZone(pid);toast('✅ 投票已保存');
+  };
+}
+function openRateEditor(pid){
+  const p=POSTS.find(x=>x.id===pid); if(!p||p.uid!==ME)return toast('仅作者可以发起评分');
+  const v=p.rating||{};
+  const ov=document.createElement('div');ov.className='mask';ov.style.zIndex=70;
+  ov.innerHTML=`<div class="editor" style="max-width:400px" onclick="event.stopPropagation()"><h3>⭐ ${p.rating?'修改评分':'发起评分'}</h3>
+    <input id="rateQ" maxlength="60" placeholder="评分问题（可留空）" value="${esc(v.q||'')}">
+    <div class="vsub" style="font-size:10.5px;color:var(--txt3)">五星评分：点第 N 颗星即 N.0 分；平均分保留 1 位小数（四舍五入）。</div>
+    <div class="eact"><em></em>${p.rating?'<button class="cancel" id="rateDel">删除评分</button>':''}<button class="cancel" id="rateCancel">取消</button><button class="ok" id="rateSave">保存</button></div></div>`;
+  document.body.appendChild(ov);ov.onclick=()=>ov.remove();
+  $('rateCancel').onclick=()=>ov.remove();
+  if($('rateDel'))$('rateDel').onclick=()=>{p.rating=null;savePosts();ov.remove();refreshVoteZone(pid);toast('已删除评分')};
+  $('rateSave').onclick=()=>{const votes=(p.rating&&p.rating.votes)||{};
+    p.rating={q:$('rateQ').value.trim().slice(0,60)||'给这条帖子打分',votes,ct:p.rating?p.rating.ct:Date.now()};
+    savePosts();ov.remove();refreshVoteZone(pid);toast('✅ 评分已保存')};
+}
 function renderComments(pid){
   const p=POSTS.find(x=>x.id===pid);
   const own=p&&p.uid===ME, featMode=p&&p.cfeat;
   const cRow=c=>{
     const rp=repliesOf(c), cid=esc(c.id);
     const reps=rp.length?`<div class="crl">${rp.map(r=>`<div class="cr">
-      <b data-view="${esc(r.uid)}">${esc(r.nick||r.uid)}</b><em>${ago(r.ct)}</em><span>${mentionHtml(r.text)}</span>
+      <b data-view="${esc(r.uid)}">${esc(r.nick||r.uid)}</b><em>${ago(r.ct)}</em><span>${richHtml(r.text)}</span>
       ${r.uid===ME?`<s data-delreply="${cid}" data-rid="${esc(r.id)}">删除</s>`:''}</div>`).join('')}</div>`:'';
     return `<div class="cmt" ${c.feat?'style="background:rgba(245,158,11,.06);border-radius:10px;padding-left:4px"':''}>
     <div class="pav" style="background:${avc(c.uid)}">${esc((c.nick||'u').slice(0,1).toUpperCase())}</div>
     <div class="cc"><div class="cn"><b style="cursor:pointer" data-view="${esc(c.uid)}">${esc(c.nick||c.uid)}</b><em>${ago(c.ct)}</em>
       ${c.feat?'<span style="color:#f59e0b;font-size:10.5px">⭐ 精选</span>':''}
       ${own?`<span class="cd" data-cfeat="${cid}" style="cursor:pointer;color:#f59e0b">${c.feat?'取消精选':'⭐ 精选'}</span><span class="cd" data-cid="${cid}">删除</span>`:''}</div>
-    <div class="ct">${mentionHtml(c.text)}</div>
+    <div class="ct">${richHtml(c.text)}</div>
     <div class="cops">
       <span class="cl ${cLiked(c)?'on':''}" data-clike="${cid}">${cLiked(c)?'❤️':'🤍'} ${cLikeN(c)}</span>
       <span data-reply="${cid}">💬 回复${rp.length?' '+rp.length:''}</span>
@@ -1398,7 +1615,7 @@ function rejectPost(id){
   DRAFTS.push({id:hash(r.id+'draft'),uid:r.uid,cat:r.cat,title:r.title,body:r.body,
     imgs:(r.imgs||[]).slice(),video:r.video?{...r.video}:null,
     files:(r.files||[]).map(f=>({...f})),quote:r.quote?{...r.quote}:null,
-    col:r.col||null,cc:r.cc||'on',cfeat:r.cfeat?true:null,ct:r.ct,ut:Date.now(),rejected:true});
+    col:r.col||null,cc:r.cc||'on',cfeat:r.cfeat?true:null,vis:r.vis||'public',visTo:(r.visTo||[]).slice(),ct:r.ct,ut:Date.now(),rejected:true});
   set(KD,DRAFTS);
   REVIEWS.splice(k,1); set(KRV,REVIEWS);
   notify(r.uid,'rejected',{ptitle:r.title},true);
@@ -1558,7 +1775,8 @@ function modal(html,after,big){
   $('mask').onclick=()=>{if(!esc2)closeModal()};
   if(after)after();
 }
-function closeModal(){ $('modal').innerHTML=''; }
+let DETAIL_TICK=null;
+function closeModal(){ if(DETAIL_TICK){clearInterval(DETAIL_TICK);DETAIL_TICK=null;} $('modal').innerHTML=''; }
 
 /* ＠ 选人弹层：独立覆盖层，不覆盖当前详情/编辑器 */
 function openPick(cb){
@@ -1580,6 +1798,24 @@ function insAt(inp,text){
   inp.value=inp.value.slice(0,s)+text+inp.value.slice(e);
   try{inp.setSelectionRange(s+text.length,s+text.length)}catch(x){}
   inp.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function wrapSel(inp,open,tag,placeholder){
+  const s=inp.selectionStart==null?inp.value.length:inp.selectionStart,
+        e=inp.selectionEnd==null?s:inp.selectionEnd, old=inp.value.slice(s,e);
+  const txt=old||placeholder, ins=open+txt+tag;
+  inp.value=inp.value.slice(0,s)+ins+inp.value.slice(e);
+  try{inp.setSelectionRange(s+open.length,s+open.length+txt.length)}catch(x){}
+  inp.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function openLinkPrompt(cb){
+  const ov=document.createElement('div');ov.className='mask';ov.style.zIndex=70;
+  ov.innerHTML=`<div class="editor" style="max-width:380px" onclick="event.stopPropagation()"><h3>🔗 插入链接</h3>
+    <input id="linkUrl" placeholder="https://example.com" style="width:100%">
+    <div class="eact"><em></em><button class="cancel" id="linkCancel">取消</button><button class="ok" id="linkOk">确定</button></div></div>`;
+  document.body.appendChild(ov);ov.onclick=()=>ov.remove();
+  $('linkCancel').onclick=()=>ov.remove();
+  $('linkOk').onclick=()=>{const u=$('linkUrl').value.trim();if(!u)return toast('请输入链接地址');ov.remove();cb(u)};
+  setTimeout(()=>$('linkUrl').focus(),40);
 }
 
 /* ============ 个人主页：已迁移到 i/[用户id].html 独立页面 ============ */
@@ -1713,6 +1949,7 @@ function openGroupMembers(gn){
   },true);
 }
 $('mMsg').onclick=()=>{location.href='chat.html'};
+$('mNews').onclick=$('newsEntry').onclick=()=>{location.href='news.html'};
 /* ===== 免打扰设置：存在自己账号里，随局域网一起同步 ===== */
 function dndCfg(){
   const d=(USERS[ME]||{}).dnd||{};
@@ -1799,7 +2036,7 @@ function filtered(){
   else if(curCat.indexOf('col:')===0){const cn=curCat.slice(4);a=POSTS.filter(p=>p.col===cn);}
   else if(curCat==='收藏')a=POSTS.filter(p=>isFav(p));
   else a=POSTS.filter(p=>p.cat===curCat);
-  a=a.filter(p=>!isBlocked(p.uid)&&!hasBlockedMe(p.uid));
+  a=a.filter(p=>!isBlocked(p.uid)&&!hasBlockedMe(p.uid)&&canSeePost(p));
   if(curQ) a=a.filter(p=>(p.title+p.body+(p.nick||'')+(p.col||'')+(p.quote?p.quote.title+' '+p.quote.excerpt:'')).toLowerCase().includes(curQ));
   return a.sort((x,y)=>(y.top?1:0)-(x.top?1:0)||y.ct-x.ct);
 }
@@ -1809,7 +2046,7 @@ function full(t){const D=new Date(t);const p=n=>String(n).padStart(2,'0');
   return `${D.getFullYear()}-${p(D.getMonth()+1)}-${p(D.getDate())} ${p(D.getHours())}:${p(D.getMinutes())}:${p(D.getSeconds())}`}
 
 function render(){
-  const all=POSTS, mine=all.filter(p=>p.uid===ME), list=filtered();
+  const all=visiblePosts(), mine=POSTS.filter(p=>p.uid===ME), list=filtered();
   const un=unreadCount(); if($('mMsgN'))$('mMsgN').textContent=un?un:'';
   if($('blkN'))$('blkN').textContent=(BLOCKS[ME]||[]).length||'';
   const dn=DRAFTS.filter(d=>d.uid===ME).length;
@@ -1874,11 +2111,11 @@ function render(){
         <span class="pwho" act="profile" data-uid="${esc(p.uid)}">${esc(p.nick||p.uid)}</span>
         ${own?'<span class="pin" style="color:#60a5fa;border-color:rgba(96,165,250,.4)">我</span>':''}
         <span class="cat" style="background:${CC[p.cat]}">${esc(p.cat)}</span>
-        ${p.top?'<span class="pin">📌 置顶</span>':''}${p.col?`<span class="pin coltag" act="col" data-col="${esc(p.col)}">📚 ${esc(p.col)}</span>`:''}
+        ${p.top?'<span class="pin">📌 置顶</span>':''}${visLabel(p)?`<span class="vtag">${visLabel(p)}</span>`:''}${p.col?`<span class="pin coltag" act="col" data-col="${esc(p.col)}">📚 ${esc(p.col)}</span>`:''}
         <span class="pt">${ago(p.ct)}</span>
       </div>
       <div class="ptitle">${esc(p.title)}</div>
-      <div class="pbody">${mentionHtml(p.body)}</div>
+      <div class="pbody">${richHtml(p.body)}</div>
       ${imgs?`<div class="pimgs">${imgs}</div>`:''}
       ${p.video?`<div class="pvdo" act="video" data-i="${i}" title="点击播放视频">${p.video.cover?`<img src="${p.video.cover}">`:'<div class="ph">🎬</div>'}<div class="play">▶</div><span class="vlabel">🎬 ${esc((p.video.name||'视频').slice(0,18))}</span></div>`:''}
       ${(p.files||[]).length?`<div>${(p.files||[]).map(fileChip).join('')}</div>`:''}
@@ -1898,7 +2135,7 @@ function render(){
 
   $('list').querySelectorAll('.post').forEach(el=>{
     const i=+el.dataset.i;
-    el.onclick=e=>{if(e.target.closest('.fchip'))return;
+    el.onclick=e=>{if(e.target.closest('.fchip,.rlink,.cemoji'))return;
       const mn=e.target.closest('.mention');
       if(mn){e.stopPropagation();openProfile(mn.dataset.view);return;}
       const a=e.target.closest('[act]');
@@ -1967,15 +2204,17 @@ function render(){
   fp.querySelectorAll('.fbtn[data-sp]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleSpecial(b.dataset.sp);});
   fp.querySelectorAll('[data-view]').forEach(x=>x.onclick=()=>openProfile(x.dataset.view));
   const bh=fp.querySelector('#blkHint'); if(bh)bh.onclick=openBlocks;
-  const favList=(FAVS[ME]||[]).map(id=>POSTS.find(p=>p.id===id)).filter(Boolean).slice(0,5);
+  const favList=(FAVS[ME]||[]).map(id=>POSTS.find(p=>p.id===id)).filter(p=>p&&canSeePost(p)).slice(0,5);
   $('favPane').innerHTML=favList.length?favList.map(p=>`<div class="pfpost" data-i="${POSTS.indexOf(p)}"><b>${esc(p.title)}</b><span>${esc(p.nick||p.uid)} · ${ago(p.ct)}</span></div>`).join('')
     :'<div class="pfempty">还没有收藏，点帖子下方的 ☆ 试试</div>';
   $('favPane').querySelectorAll('.pfpost').forEach(x=>x.onclick=()=>{viewIdx=+x.dataset.i;openDetail(+x.dataset.i)});
+  if(window.applyLang)applyLang(document);
 }
 
 /* ============ 详情 ============ */
 function openDetail(i,focusImg,zoomOnly){
   const p=POSTS[i]; if(!p)return;
+  if(!canSeePost(p))return toast('🔒 这条帖子没有对你开放');
   const counted=recordView(p);
   const own=p.uid===ME;
   const imgs=(p.imgs||[]).map(s=>`<img src="${esc(s)}">`).join('');
@@ -1986,7 +2225,7 @@ function openDetail(i,focusImg,zoomOnly){
         <span class="pwho">${esc(p.nick||p.uid)}</span></span>
       ${own?'<span class="pin" style="color:#60a5fa;border-color:rgba(96,165,250,.4)">我</span>':''}
       <span class="cat" style="background:${CC[p.cat]}">${esc(p.cat)}</span>
-      ${p.top?'<span class="pin">📌 置顶</span>':''}
+      ${p.top?'<span class="pin">📌 置顶</span>':''}${visLabel(p)?`<span class="vtag">${visLabel(p)}</span>`:''}
       <div class="nav"><b id="pv">↑</b><b id="nx">↓</b><b class="x" id="cx">✕</b></div>
     </div>
     <div class="dtitle">${esc(p.title)}</div>
@@ -1994,7 +2233,7 @@ function openDetail(i,focusImg,zoomOnly){
       <s>🕒 ${full(p.ct)}</s><s>👁 浏览 ${p.views}</s><s>🖼 ${(p.imgs||[]).length} 图</s>${p.video?'<s>🎬 视频</s>':''}${(p.files||[]).length?`<s>📎 ${p.files.length} 个附件</s>`:''}<s>✍ ${p.body.length} 字</s>${p.col?`<s class="coltag" id="dCol" style="cursor:pointer">📚 合集 ${esc(p.col)}</s>`:''}
       ${quoteCount(p.id)?`<s>🔁 被引用 ${quoteCount(p.id)} 次</s>`:''}
     </div>
-    <div class="dbody">${mentionHtml(p.body)}</div>
+    <div class="dbody">${richHtml(p.body)}</div>
     ${imgs?`<div class="dimgs">${imgs}</div>`:''}
     ${p.video?`<div class="dvdo"><video controls playsinline preload="metadata" data-vid="${esc(p.video.id)}"></video>
       <div class="vtip">🎬 ${esc(p.video.name||'视频')} · ${((p.video.size||0)/1048576).toFixed(1)} MB</div></div>`:''}
@@ -2002,8 +2241,10 @@ function openDetail(i,focusImg,zoomOnly){
     ${quoteOf(p)?quoteHtml(quoteOf(p),'dqcard'):''}
     <div class="cmts">
       <h4>💬 评论 <span id="cCount">${commentCount(p)}</span>${p.cfeat?'<span style="font-size:10.5px;color:#f59e0b;font-weight:400;margin-left:6px">⭐ 精选模式</span>':''}${p.cc==='off'?'<span style="font-size:10.5px;color:#f87171;font-weight:400;margin-left:6px">🔇 评论区已关闭</span>':''}</h4>
+      ${own?`<div class="votebar"><button id="vPoll" type="button">${p.poll?'修改投票':'📊 发起投票'}</button><button id="vRate" type="button">${p.rating?'修改评分':'⭐ 发起评分'}</button></div>`:''}
+      <div id="voteZone">${voteHtml(p)}${rateHtml(p)}</div>
       <div id="cList">${renderComments(p.id)}</div>
-      ${p.cc==='off'&&p.uid!==ME?'<div class="pfempty">🔇 作者已关闭评论区</div>':`<div class="cbox"><button id="cAt" type="button" title="＠提及用户">@</button><input id="cInput" maxlength="300" placeholder="友善地说点什么… Ctrl+Enter 发表"><button id="cSend">发送</button></div>`}
+      ${p.cc==='off'&&p.uid!==ME?'<div class="pfempty">🔇 作者已关闭评论区</div>':`<div class="cbox"><button id="cAt" type="button" title="＠提及用户">@</button><button id="cEmoji" type="button" title="表情">😀</button><input id="cInput" maxlength="300" placeholder="友善地说点什么… Ctrl+Enter 发表"><button id="cSend">发送</button></div>`}
     </div>
     <div class="dfoot">
       <button class="pri" id="dCopy">📋 复制全文</button>
@@ -2032,7 +2273,9 @@ function openDetail(i,focusImg,zoomOnly){
     if($('dBlock'))$('dBlock').textContent=isBlocked(p.uid)?'✅ 解除拉黑':'🚫 拉黑';};
   if($('dReport')) $('dReport').onclick=()=>{close();openReport(p.id,p.uid);};
   /* @提及点击跳主页 */
-  $('dlg').addEventListener('click',e=>{const mn=e.target.closest('.mention');
+  $('dlg').addEventListener('click',e=>{
+    if(e.target.closest('.fchip,.rlink,.cemoji'))return;
+    const mn=e.target.closest('.mention');
     if(mn){close();openProfile(mn.dataset.view);}});
   const dqc=$('modal').querySelector('.dqcard');
   if(dqc)dqc.onclick=()=>{const j=POSTS.findIndex(x=>x.id===dqc.dataset.qpid);
@@ -2067,11 +2310,17 @@ function openDetail(i,focusImg,zoomOnly){
     $('cList').querySelectorAll('.mention').forEach(x=>x.onclick=()=>{close();openProfile(x.dataset.view);});
   };
   const bindCbox=()=>{ if($('cAt'))$('cAt').onclick=()=>openPick(n=>{
-    const i=$('cInput'); insAt(i,'@'+n+' '); i.focus(); }); };
+      const i=$('cInput'); insAt(i,'@'+n+' '); i.focus(); });
+    if($('cEmoji'))$('cEmoji').onclick=()=>openEmoji(n=>{const i=$('cInput');insAt(i,n);i.focus();});
+  };
   bindCbox();
+  if($('vPoll'))$('vPoll').onclick=()=>openPollEditor(p.id);
+  if($('vRate'))$('vRate').onclick=()=>openRateEditor(p.id);
+  bindVoteZone(p);
+  DETAIL_TICK=setInterval(()=>refreshVoteZone(p.id),2500);
   const refreshC=()=>{ if(!$('cList'))return;
     $('cList').innerHTML=renderComments(p.id);
-    if($('cCount'))$('cCount').textContent=commentCount(p); bindC(); bindCbox(); };
+    if($('cCount'))$('cCount').textContent=commentCount(p); bindC(); bindCbox(); bindVoteZone(p); };
   bindC();
   if($('cSend')) $('cSend').onclick=()=>{if(addComment(p.id,$('cInput').value)){$('cInput').value='';refreshC();}};
   if($('cInput')) $('cInput').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')$('cSend').click()};
@@ -2083,6 +2332,7 @@ function openDetail(i,focusImg,zoomOnly){
     $('dDel').onclick=()=>{if(isBanned(ME))return toast('🚫 你已被封禁，无法删除帖子');if(confirm('删掉这条帖子？评论也会一起没了')){forgetPost(p.id);POSTS.splice(i,1);savePosts();close();toast('🗑 已删除');}};
   }
   if(p.video) fillVideoEls($('modal'));
+  if(window.applyLang)applyLang($('modal'));
   if(zoomOnly) lightbox(p.imgs,focusImg||0);
   if(counted) render();
 }
@@ -2143,6 +2393,7 @@ function openEditor(p,opts){
   eFiles=draft?(draft.files||[]).slice():(p?(p.files||[]).slice():[]);
   eQuote=opts.quote?{...opts.quote}:(draft&&draft.quote?{...draft.quote}:(quoteOf(p)?{...p.quote}:null));
   eCat=draft?(draft.cat||'国内'):(p?p.cat:(curCat==='全部'?'国内':curCat));
+  const vis0=(draft&&draft.vis)||(p&&p.vis)||'public', visTo0=(draft&&draft.visTo)||(p&&p.visTo)||[];
   modal(`<h3>${p?'✏️ 编辑帖子':draft?'✏️ 继续编辑草稿':'📝 发布新帖子'} <em>Ctrl+Enter 发布 · Esc 关闭</em></h3>
     <div class="catsel">${CATS.map(c=>`<button data-c="${c}" style="${eCat===c?'background:'+CC[c]:''}">${c}</button>`).join('')}</div>
     <div class="copts">
@@ -2150,9 +2401,22 @@ function openEditor(p,opts){
       <datalist id="colList">${[...new Set(POSTS.filter(x=>x.uid===ME&&x.col).map(x=>x.col).concat(DRAFTS.filter(x=>x.uid===ME&&x.col).map(x=>x.col)))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
       <label class="ctog"><input type="checkbox" id="eCoff" ${draft?(draft.cc==='off'?'checked':''):(p&&p.cc==='off'?'checked':'')}> 🔇 关闭评论区</label>
       <label class="ctog"><input type="checkbox" id="eCfeat" ${draft?(draft.cfeat?'checked':''):(p&&p.cfeat?'checked':'')}> ⭐ 精选评论区</label>
+      <label class="ctog" data-i18n="可见范围">🌐 可见范围 <select id="eVis">
+        <option value="public" ${vis0==='public'?'selected':''}>公开</option>
+        <option value="private" ${vis0==='private'?'selected':''}>私密</option>
+        <option value="specified" ${vis0==='specified'?'selected':''}>仅指定的人可见</option>
+      </select></label>
     </div>
+    <div class="vislist" id="visBox" style="display:${vis0==='specified'?'flex':'none'}">${Object.values(USERS).filter(u=>u&&u.u&&u.u!==ME&&!isBlocked(u.u)&&!hasBlockedMe(u.u)).map(u=>`<label><input type="checkbox" value="${esc(u.u)}" ${visTo0.indexOf(u.u)>=0?'checked':''}> ${esc(u.nick||u.u)}</label>`).join('')||'<span style="font-size:11px;color:var(--txt3)">暂无可选用户</span>'}</div>
     <input class="etitle" id="eT" placeholder="标题（留空自动取正文第一行）" value="${draft?esc(draft.title||''):(p?esc(p.title):(opts.title?esc(opts.title):''))}">
     <textarea class="ebody" id="eB" placeholder="写点什么… 支持回车分段&#10;💡 直接 Ctrl+V 粘贴截图就能配图">${draft?esc(draft.body||''):(p?esc(p.body):(opts.body?esc(opts.body):''))}</textarea>
+    <div class="fmtbar">
+      <button type="button" id="fmtLink" data-i18n="链接">🔗 链接</button>
+      <input type="color" id="fmtColor" value="#60a5fa" title="文字颜色" data-i18n-ph="颜色">
+      <button type="button" id="fmtColorBtn" data-i18n="颜色">🎨 颜色</button>
+      <select id="fmtSize" title="字号"><option value="12">12px</option><option value="14" selected>14px</option><option value="16">16px</option><option value="18">18px</option><option value="22">22px</option><option value="28">28px</option></select>
+      <button type="button" id="fmtSizeBtn" data-i18n="字号">A 字号</button>
+    </div>
     <div class="qedit ${eQuote?'on':''}" id="qedit"><b id="qeTitle"></b><span id="qeMeta"></span><button id="qeRm">移除引用</button></div>
     <div class="drop" id="drop">🖼 点击选图 / 把图片拖进来 / 在正文里 <b>Ctrl+V</b> 粘贴截图　（自动压缩后存本地，最多 9 张）</div>
     <div class="prev" id="prev"></div>
@@ -2249,6 +2513,13 @@ function openEditor(p,opts){
       esc2=true;closeModal()};
     $('eSd').onclick=()=>saveDraft(draft);
     $('eAt').onclick=()=>openPick(n=>{const ta=$('eB');insAt(ta,'@'+n+' ');ta.focus();});
+    const ta=$('eB');
+    $('fmtLink').onclick=()=>openLinkPrompt(u=>{const h=safeHref(u);
+      if(!h)return toast('链接仅支持 http / https');wrapSel(ta,'[url='+h+']','[/url]','链接文字');ta.focus();});
+    $('fmtColorBtn').onclick=()=>{wrapSel(ta,'[color='+$('fmtColor').value+']','[/color]','彩色文字');ta.focus();};
+    $('fmtSizeBtn').onclick=()=>{wrapSel(ta,'[size='+$('fmtSize').value+']','[/size]','文字');ta.focus();};
+    const syncVis=()=>{if($('visBox'))$('visBox').style.display=$('eVis').value==='specified'?'flex':'none'};
+    $('eVis').onchange=syncVis; syncVis();
     $('eOk').onclick=()=>submit();
     $('eB').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')submit();};
     $('eT').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')submit();};
@@ -2260,9 +2531,13 @@ function openEditor(p,opts){
     if(!t&&!b) return toast('写点东西再发 😄');
     const title=t||b.split('\n')[0].slice(0,30);
     const col=($('eCol')&&$('eCol').value.trim().slice(0,16))||'', coff=($('eCoff')||{}).checked, cfeat=($('eCfeat')||{}).checked;
+    const vis=($('eVis')&&$('eVis').value)||'public';
+    const visTo=vis==='specified'?[...document.querySelectorAll('#visBox input:checked')].map(x=>x.value):[];
+    if(vis==='specified'&&!visTo.length)return toast('请至少选择一位可见用户');
     if(eEdit){
       eEdit.cat=eCat;eEdit.title=title;eEdit.body=b;eEdit.imgs=buf.slice();
       eEdit.col=col||null; eEdit.cc=coff?'off':'on'; eEdit.cfeat=cfeat?true:null;
+      eEdit.vis=vis; eEdit.visTo=visTo;
       eEdit.video=eVid?{...eVid}:null;
       eEdit.files=eFiles.map(f=>({...f}));
       eEdit.quote=eQuote?{...eQuote}:null;
@@ -2275,7 +2550,7 @@ function openEditor(p,opts){
         title,body:b,imgs:buf.slice(),video:eVid?{...eVid}:null,
         files:eFiles.map(f=>({...f})),
         quote:eQuote?{...eQuote}:null,ct:Date.now(),top:false,views:0,
-        col:col||null,cc:coff?'off':'on',cfeat:cfeat?true:null};
+        col:col||null,cc:coff?'off':'on',cfeat:cfeat?true:null,vis,visTo};
       if(isAdmin(ME)){
         POSTS.push(post);
         if(!savePosts()){POSTS.pop();if(eVid)removeVideo(eVid.id);return;}
@@ -2294,11 +2569,13 @@ function openEditor(p,opts){
     const t=$('eT').value.trim(), b=$('eB').value.trim();
     if(!t&&!b&&!buf.length&&!eVid&&!eFiles.length)return toast('写点东西再存草稿 😄');
     const col=($('eCol')&&$('eCol').value.trim().slice(0,16))||'', coff=($('eCoff')||{}).checked, cfeat=($('eCfeat')||{}).checked;
+    const vis=($('eVis')&&$('eVis').value)||'public';
+    const visTo=vis==='specified'?[...document.querySelectorAll('#visBox input:checked')].map(x=>x.value):[];
     const now=Date.now();
     const item={id:d?d.id:hash(ME+now+Math.random()),uid:ME,cat:eCat,
       title:t,body:b,imgs:buf.slice(),video:eVid?{...eVid}:null,
       files:eFiles.map(f=>({...f})),
-      quote:eQuote?{...eQuote}:null,col:col||null,cc:coff?'off':'on',cfeat:cfeat?true:null,
+      quote:eQuote?{...eQuote}:null,col:col||null,cc:coff?'off':'on',cfeat:cfeat?true:null,vis,visTo,
       ct:d?d.ct:now,ut:now};
     if(d){const k=DRAFTS.findIndex(x=>x.id===d.id); if(k>=0)DRAFTS[k]=item; else DRAFTS.push(item);}
     else DRAFTS.push(item);
@@ -2331,7 +2608,7 @@ $('mExport').onclick=$('tExport').onclick=async()=>{
     try{const b=await readVideo(p.video.id); if(b)vids[p.video.id]=await blobToDataURL(b)}catch(e){}
   }
   const blob=new Blob([JSON.stringify({v:4,exportAt:Date.now(),posts:POSTS,views:VIEWS,likes:LIKES,
-    follows:FOLLOWS,comments:COMMENTS,favorites:FAVS,blocks:BLOCKS,special:FSPECIAL,groups:FGROUPS,notifs:NOTIFS,reports:REPORTS,drafts:DRAFTS,reviews:REVIEWS,videos:vids},null,1)],{type:'application/json'});
+    follows:FOLLOWS,comments:COMMENTS,favorites:FAVS,blocks:BLOCKS,special:FSPECIAL,groups:FGROUPS,notifs:NOTIFS,reports:REPORTS,drafts:DRAFTS,reviews:REVIEWS,emojis:CUSTOM_EMOJIS,videos:vids},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='shizheng_backup_'+new Date().toLocaleDateString('zh-CN').replace(/\//g,'-')+'.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1500);
@@ -2361,8 +2638,9 @@ $('jsonIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new File
     if(Array.isArray(d.reports))REPORTS=REPORTS.concat(d.reports.filter(r=>r&&r.uid&&!REPORTS.some(x=>x.id===r.id)));
     if(Array.isArray(d.drafts))DRAFTS=DRAFTS.concat(d.drafts.filter(x=>x&&x.uid&&!DRAFTS.some(y=>y.id===x.id)));
     if(Array.isArray(d.reviews))REVIEWS=REVIEWS.concat(d.reviews.filter(x=>x&&x.uid&&!REVIEWS.some(y=>y.id===x.id)&&!POSTS.some(y=>y.id===x.id)));
+    if(Array.isArray(d.emojis))CUSTOM_EMOJIS=CUSTOM_EMOJIS.concat(d.emojis.filter(x=>x&&x.id&&!CUSTOM_EMOJIS.some(y=>y.id===x.id)));
     set(KV,VIEWS);set(KL,LIKES);set(KF,FOLLOWS);set(KCM,COMMENTS);set(KFAV,FAVS);
-    set(KB,BLOCKS);set(KSF,FSPECIAL);set(KFG,FGROUPS);set(KN,NOTIFS);set(KR,REPORTS);set(KD,DRAFTS);set(KRV,REVIEWS);
+    set(KB,BLOCKS);set(KSF,FSPECIAL);set(KFG,FGROUPS);set(KN,NOTIFS);set(KR,REPORTS);set(KD,DRAFTS);set(KRV,REVIEWS);set(KE,CUSTOM_EMOJIS);
     if(d.videos&&typeof d.videos==='object'){
       for(const [vid,data] of Object.entries(d.videos)){
         try{await saveVideo(vid,dataURLtoBlob(data))}catch(e){}
@@ -2404,10 +2682,11 @@ setRefresh(function(){
   VIEWS=get(KV,{}); LIKES=get(KL,{}); FOLLOWS=get(KF,{});
   COMMENTS=get(KCM,{}); FAVS=get(KFAV,{});
   BLOCKS=get(KB,{}); FSPECIAL=get(KSF,{}); FGROUPS=get(KFG,{}); NOTIFS=get(KN,{});
-  REPORTS=get(KR,[]); DRAFTS=get(KD,[]); REVIEWS=get(KRV,[]);
+  REPORTS=get(KR,[]); DRAFTS=get(KD,[]); REVIEWS=get(KRV,[]); CUSTOM_EMOJIS=get(KE,[]);
   if(!Array.isArray(REPORTS))REPORTS=[];
   if(!Array.isArray(DRAFTS))DRAFTS=[];
   if(!Array.isArray(REVIEWS))REVIEWS=[];
+  if(!Array.isArray(CUSTOM_EMOJIS))CUSTOM_EMOJIS=[];
   if(typeof VIEWS!=='object'||Array.isArray(VIEWS))VIEWS={};
   if(typeof LIKES!=='object'||Array.isArray(LIKES))LIKES={};
   if(typeof FOLLOWS!=='object'||Array.isArray(FOLLOWS))FOLLOWS={};

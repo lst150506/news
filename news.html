@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>关注动态 · 时政汇总</title>
+<style>
+:root{--bg:#0a0e17;--card:#141c2b;--line:#232e40;--line2:#2c3a50;--txt:#e6edf7;--txt2:#94a3b8;--txt3:#64748b;--acc:#3b82f6;--acc2:#60a5fa;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1000px 560px at 12% -10%,#16233c 0%,transparent 55%),var(--bg);color:var(--txt);
+ font-family:"WenQuanYi Micro Hei","Microsoft YaHei","PingFang SC",system-ui,sans-serif;min-height:100vh;font-size:13px;padding-bottom:50px}
+header{position:sticky;top:0;z-index:20;background:rgba(10,14,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1000px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:11px}
+.logo{font-size:16px;font-weight:800;background:linear-gradient(135deg,#e6edf7,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo a{color:inherit;text-decoration:none}
+.badge{font-size:10px;color:var(--txt3);border:1px solid var(--line);padding:3px 8px;border-radius:20px}
+.spacer{flex:1}
+.langsel,.lnk{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--txt2);font-size:11.5px;text-decoration:none;cursor:pointer}
+.wrap{max-width:1000px;margin:22px auto;padding:0 20px}
+.hero{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.hero h1{font-size:22px;letter-spacing:.5px}
+.hero span{font-size:11px;color:var(--txt3)}
+.feed{display:flex;flex-direction:column;gap:11px}
+.post{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:15px 17px;transition:.16s}
+.post:hover{border-color:var(--acc);transform:translateY(-1px)}
+.ph{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--txt3);flex-wrap:wrap}
+.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.nick{color:var(--acc2);font-weight:600}
+.cat{padding:2px 7px;border-radius:20px;background:rgba(59,130,246,.12);color:var(--acc2)}
+.pt{font-size:16px;font-weight:700;margin:9px 0 5px}
+.pb{font-size:12.5px;color:var(--txt2);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pf{display:flex;gap:13px;margin-top:9px;font-size:11px;color:var(--txt3)}
+.link{display:inline-block;margin-top:9px;font-size:11.5px;color:var(--acc2)}
+.empty{background:var(--card);border:1px dashed var(--line2);border-radius:var(--r);padding:42px 18px;text-align:center;color:var(--txt3);line-height:2}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);z-index:99;background:#1e293b;border:1px solid var(--line2);color:var(--txt);padding:9px 18px;border-radius:24px;font-size:12px;opacity:0;transition:.24s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:700px){.hero h1{font-size:18px}.hwrap{padding:11px 13px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="logo"><a href="index.html">📰 时政汇总 · 动态</a></div>
+  <div class="badge">● 实时同步</div>
+  <div class="spacer"></div>
+  <select class="langsel" id="langSel" title="界面语言"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="fr">Français</option></select>
+  <a class="lnk" href="index.html" data-i18n="返回帖子本">返回帖子本</a>
+  <button class="lnk" id="btnLogout" data-i18n="退出">退出</button>
+</div></header>
+<div class="wrap">
+  <div class="hero"><h1 data-i18n="关注动态">📰 关注动态</h1><span data-i18n="每 3 秒自动刷新">每 3 秒自动刷新</span></div>
+  <div class="feed" id="feed"><div class="empty" data-i18n="正在加载…">正在加载…</div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="i18n.js"></script>
+<script>
+const SYNC_KEYS=['shizheng.users.v1','shizheng.posts.v1','shizheng.follows.v1','shizheng.blocks.v1','shizheng.likes.v1','shizheng.comments.v1','shizheng.views.v1'];
+const BASE=location.port==='8765'?'':(location.protocol==='file:'?'http://localhost:8765':'http://'+(location.hostname||'localhost')+':8765');
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AV=['#3b82f6','#ef4444','#22c55e','#f59e0b','#a855f7','#06b6d4','#ec4899','#14b8a6'];
+const avc=s=>AV[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%AV.length];
+let REV=0, ME=(get('shizheng.session.v1',{})||{}).u||'';
+let TT=null;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(TT);TT=setTimeout(()=>t.classList.remove('on'),1800)}
+function ago(t){const d=Date.now()-t;if(d<6e4)return'刚刚';if(d<36e5)return Math.floor(d/6e4)+' 分钟前';if(d<864e5)return Math.floor(d/36e5)+' 小时前';
+  const D=new Date(t),p=n=>String(n).padStart(2,'0');return `${D.getMonth()+1}月${D.getDate()}日 ${p(D.getHours())}:${p(D.getMinutes())}`}
+function canSee(p,uid,blocks,following){
+  if(!p)return false;if(p.uid===uid||uid==='admin')return true;
+  const v=p.vis||'public';if(v==='private')return false;
+  if(v==='specified')return Array.isArray(p.visTo)&&p.visTo.indexOf(uid)>=0;
+  return true;
+}
+async function sync(){
+  try{
+    const r=await fetch(BASE+'/api/state',{cache:'no-store'});
+    if(!r.ok)return;
+    const s=await r.json(); if(!s||typeof s.rev!=='number'||s.rev===REV)return;
+    REV=s.rev; const d=s.data||{};
+    SYNC_KEYS.forEach(k=>{if(k in d){try{localStorage.setItem(k,JSON.stringify(d[k]))}catch(e){}}});
+    render();
+  }catch(e){}
+}
+function render(){
+  const U=get('shizheng.users.v1',{}), POSTS=get('shizheng.posts.v1',[]), FOLLOWS=get('shizheng.follows.v1',{});
+  const BLOCKS=get('shizheng.blocks.v1',{}), LIKES=get('shizheng.likes.v1',{}), COMMENTS=get('shizheng.comments.v1',{});
+  ME=(get('shizheng.session.v1',{})||{}).u||'';
+  if(!ME||!U[ME]){
+    $('feed').innerHTML='<div class="empty">🔒<br>请先登录帖子本账号<br><a class="link" href="index.html">去登录</a></div>';
+    if(window.applyLang)applyLang(document);return;
+  }
+  const follow=Array.isArray(FOLLOWS[ME])?FOLLOWS[ME]:[];
+  const blocked=Array.isArray(BLOCKS[ME])?BLOCKS[ME]:[];
+  const blockedMe=Object.keys(BLOCKS).filter(k=>Array.isArray(BLOCKS[k])&&BLOCKS[k].indexOf(ME)>=0);
+  const arr=(Array.isArray(POSTS)?POSTS:[]).filter(p=>{
+    if(follow.indexOf(p.uid)<0)return false;
+    if(blocked.indexOf(p.uid)>=0||blockedMe.indexOf(p.uid)>=0)return false;
+    return canSee(p,ME,BLOCKS,follow);
+  }).sort((a,b)=>b.ct-a.ct).slice(0,80);
+  $('feed').innerHTML=arr.length?arr.map(p=>{
+    const u=U[p.uid]||{}, nick=u.nick||p.nick||p.uid;
+    const body=String(p.body||'').replace(/\[[^\]]+\]/g,'').slice(0,160);
+    const likeN=(LIKES[p.id]||[]).length;
+    const cmtN=(COMMENTS[p.id]||[]).reduce((n,c)=>n+1+((c.replies||[]).length),0);
+    return `<article class="post" data-id="${esc(p.id)}">
+      <div class="ph"><div class="av" style="background:${avc(p.uid)}">${esc(nick.slice(0,1).toUpperCase())}</div>
+        <span class="nick">${esc(nick)}</span><span class="cat">${esc(p.cat||'其他')}</span><span>${ago(p.ct)}</span>
+        ${p.vis==='private'?'<span>🔒 私密</span>':(p.vis==='specified'?'<span>👥 指定可见</span>':'')}</div>
+      <div class="pt">${esc(p.title||'无标题')}</div>
+      <div class="pb">${esc(body)}</div>
+      <div class="pf"><span>👁 ${p.views||0}</span><span>❤️ ${likeN}</span><span>💬 ${cmtN}</span></div>
+      <a class="link" href="index.html?post=${encodeURIComponent(p.id)}" data-i18n="查看原帖">查看原帖 →</a>
+    </article>`;
+  }).join(''):`<div class="empty">📭<br>${follow.length?'还没有可显示的最新帖子':'你还没有关注任何人'}<br>${follow.length?'':'<a class="link" href="index.html">去帖子本关注</a>'}</div>`;
+  if(window.applyLang)applyLang(document);
+}
+$('btnLogout').onclick=()=>{if(confirm('退出登录？')){localStorage.removeItem('shizheng.session.v1');location.href='index.html'}};
+window.addEventListener('storage',e=>{if(SYNC_KEYS.indexOf(e.key)>=0||e.key==='shizheng.session.v1')render()});
+sync();setInterval(sync,3000);
+</script>
+</body>
+</html>
