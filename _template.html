@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人主页 · 时政汇总</title>
+<style>
+:root{--bg:#0a0e17;--card:#141c2b;--card2:#18212f;--line:#232e40;--line2:#2c3a50;
+ --txt:#e6edf7;--txt2:#94a3b8;--txt3:#64748b;--acc:#3b82f6;--acc2:#60a5fa;
+ --accg:linear-gradient(135deg,#3b82f6,#06b6d4);--red:#ef4444;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1000px 560px at 12% -10%,#16233c 0%,transparent 55%),var(--bg);
+ color:var(--txt);font-family:"WenQuanYi Micro Hei","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+ min-height:100vh;padding:18px 14px 40px;font-size:13px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:auto}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:12px;color:var(--txt3)}
+.top a{border:1px solid var(--line);border-radius:8px;padding:6px 11px;color:var(--txt2)}
+.top a:hover{border-color:var(--acc);color:var(--acc2)}
+.top b{margin-left:auto;font-weight:400;font-size:11px}
+.langsel{padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--txt2);font-size:11px;outline:none}
+.box{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);
+ border-radius:16px;padding:22px;box-shadow:0 22px 60px rgba(0,0,0,.45)}
+.pfhead{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.pfav{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;flex:none}
+.pfname{font-size:19px;font-weight:800}
+.pfmeta{font-size:11px;color:var(--txt3);margin-top:4px;line-height:1.7}
+.pfhead .acts{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.btn{padding:7px 13px;border-radius:9px;border:1px solid var(--line);color:var(--txt2);font-size:12px;
+ background:#0d1420;cursor:pointer;transition:.15s;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--acc);color:var(--acc2)}
+.btn.pri{background:var(--accg);border-color:transparent;color:#fff;font-weight:600}
+.btn.dg{color:#f87171;border-color:rgba(248,113,113,.4)}
+.pfstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.pfstats div{background:#0d1420;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;cursor:pointer}
+.pfstats b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.pfstats span{font-size:10px;color:var(--txt3)}
+.pfbio{font-size:12.5px;color:var(--txt2);line-height:1.7;margin-bottom:16px;padding:10px 12px;
+ background:#0d1420;border-radius:10px;word-break:break-word}
+.pfh4{font-size:12px;color:var(--txt3);margin-bottom:8px}
+.pfpost{padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin-bottom:7px;cursor:pointer;transition:.16s}
+.pfpost:hover{border-color:var(--acc);background:rgba(59,130,246,.06)}
+.pfpost b{font-size:12.5px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfpost span{font-size:10.5px;color:var(--txt3)}
+.pfempty{font-size:11.5px;color:var(--txt3);padding:14px 0;text-align:center;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);z-index:99;
+ background:#1e293b;border:1px solid var(--line2);color:var(--txt);padding:9px 18px;border-radius:24px;
+ font-size:12px;opacity:0;transition:.24s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:560px){.pfstats{grid-template-columns:repeat(2,1fr)}.box{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a id="back">← 返回帖子本</a><select class="langsel" id="langSel" title="界面语言"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="fr">Français</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option></select><b>🆔 __VIEW_ID__</b></div>
+  <div class="box" id="box"><div class="pfempty">正在加载主页…</div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="../i18n.js"></script>
+<script>
+const VIEW_ID='__VIEW_ID__', VIEW_UID='__VIEW_UID__';
+const IS_FILE=location.protocol==='file:';
+const BASE=location.port==='8765'?'':(IS_FILE?'http://localhost:8765':'http://'+(location.hostname||'localhost')+':8765');
+const HOME=IS_FILE?BASE+'/index.html':'../index.html';
+const CHAT=IS_FILE?BASE+'/chat.html':'../chat.html';
+const KU='shizheng.users.v1',KP='shizheng.posts.v1',KB='shizheng.blocks.v1',
+      KF='shizheng.follows.v1',KSF='shizheng.fspecial.v1',KS='shizheng.session.v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const AV=['#3b82f6','#ef4444','#22c55e','#f59e0b','#a855f7','#06b6d4','#ec4899','#14b8a6'];
+const avc=s=>AV[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%AV.length];
+let TT;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(TT);TT=setTimeout(()=>t.classList.remove('on'),1900)}
+$('back').href=HOME;
+async function load(){
+  try{
+    const r=await fetch(BASE+'/api/state',{cache:'no-store'});
+    if(r.ok){const s=await r.json();if(s&&s.data)Object.keys(s.data).forEach(k=>{
+      try{localStorage.setItem(k,JSON.stringify(s.data[k]))}catch(e){}})}
+  }catch(e){}
+}
+function full(t){if(!t)return'';const d=new Date(t),p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function ago(t){const d=Date.now()-t;if(d<6e4)return'刚刚';if(d<36e5)return Math.floor(d/6e4)+' 分钟前';
+  if(d<864e5)return Math.floor(d/36e5)+' 小时前';return full(t)}
+function render(){
+  const U=get(KU,{}), POSTS=get(KP,[]), FOLLOWS=get(KF,{}), SP=get(KSF,{}), BLOCKS=get(KB,{});
+  const ses=get(KS,null), ME=ses&&ses.u&&U[ses.u]?ses.u:'';
+  const uid=Object.keys(U).find(k=>String(U[k]&&U[k].numId)===VIEW_ID)||(U[VIEW_UID]?VIEW_UID:'');
+  if(!uid){$('box').innerHTML='<div class="pfempty">这个主页对应的账号不存在。'+'<br>返回帖子本刷新后再试。</div>';return}
+  const u=U[uid], mine=uid===ME;
+  const out=Array.isArray(BLOCKS[uid])&&BLOCKS[uid].indexOf(ME)>=0;
+  const inn=Array.isArray(BLOCKS[ME])&&BLOCKS[ME].indexOf(uid)>=0;
+  const hidden=!!ME&&!mine&&(out||inn);
+  const seePost=p=>{if(mine||ME==='admin')return true;const v=p.vis||'public';
+    if(v==='private')return false;if(v==='specified')return Array.isArray(p.visTo)&&p.visTo.indexOf(ME)>=0;return true};
+  const list=POSTS.filter(p=>p.uid===uid&&seePost(p)).sort((a,b)=>b.ct-a.ct);
+  const vis=hidden?[]:list;
+  const views=list.reduce((s,p)=>s+(p.views||0),0);
+  const fans=Object.keys(FOLLOWS).filter(k=>(FOLLOWS[k]||[]).indexOf(uid)>=0).length;
+  const following=(FOLLOWS[uid]||[]).length;
+  const isF=!!ME&&(FOLLOWS[ME]||[]).indexOf(uid)>=0;
+  const isSp=!!ME&&(SP[ME]||[]).indexOf(uid)>=0;
+  const b=u.ban, banned=!!(b&&(!b.until||b.until>Date.now()));
+  const actBtns=mine?'<a class="btn pri" href="'+HOME+'?edit=1">编辑资料</a>'
+    :(!ME?'<a class="btn pri" href="'+HOME+'">登录后互动</a>':'<div class="acts">'
+      +(hidden?'':`<button class="btn ${isF?'':'pri'}" data-act="follow">${isF?'已关注 · 取关':'＋ 关注'}</button>`
+        +(isF?`<button class="btn" data-act="special">${isSp?'⭐ 已特别关注':'☆ 特别关注'}</button>`:'')
+        +`<a class="btn" href="${CHAT}?to=${encodeURIComponent(uid)}">✉ 私信</a>`)
+      +`<button class="btn ${out?'':'dg'}" data-act="block">${out?'✅ 解除拉黑':'🚫 拉黑'}</button>`
+      +`<a class="btn dg" href="${HOME}?report=${encodeURIComponent(uid)}">⚠️ 举报</a>`
+      +`${inn?'<span style="font-size:11px;color:#f87171;align-self:center">对方已将你拉黑</span>':''}</div>`);
+  $('box').innerHTML=`<div class="pfhead">
+      <div class="pfav" style="background:${avc(uid)}">${esc(String(u.nick||uid).slice(0,1).toUpperCase())}</div>
+      <div><div class="pfname">${esc(u.nick||uid)}${banned?'<span style="font-size:10.5px;color:#f87171">🚫 已封禁</span>':''}</div>
+        <div class="pfmeta">@${esc(uid)} · ID:${esc(VIEW_ID)} · ${u.region?'📍 '+esc(u.region)+' · ':''}${full(u.ct||Date.now())} 加入</div></div>${actBtns}
+    </div>
+    <div class="pfstats">
+      <div data-list="posts"><b>${list.length}</b><span>帖子</span></div>
+      <div><b>${views}</b><span>获浏览</span></div>
+      <div data-list="fans"><b>${fans}</b><span>👥 粉丝</span></div>
+      <div data-list="follow"><b>${following}</b><span>关注</span></div>
+    </div>
+    <div class="pfbio">📝 ${esc(u.bio||'这个人很懒，什么都没留下。')}</div>
+    <div class="pfh4">📰 TA 的帖子（${vis.length}${hidden?' · 因拉黑关系已隐藏':''}）</div>
+    <div>${vis.length?vis.map(p=>`<div class="pfpost" data-pid="${esc(p.id)}"><b>${esc(p.title)}</b>
+      <span>${esc(p.cat||'其他')}${p.vis==='private'?' · 🔒 私密':(p.vis==='specified'?' · 👥 指定可见':'')} · ${ago(p.ct)} · 👁 ${p.views||0} · 💬 ${(p.body||'').length} 字</span></div>`).join('')
+      :'<div class="pfempty">'+(hidden?'因拉黑关系，暂不展示 TA 的帖子':'还没有发过帖子')+'</div>'}</div>`;
+  document.querySelectorAll('.pfpost').forEach(x=>x.onclick=()=>{
+    location.href=HOME+'?post='+encodeURIComponent(x.dataset.pid)});
+  document.querySelectorAll('[data-list]').forEach(x=>x.onclick=()=>{
+    const t=x.dataset.list;
+    if(t==='fans'||t==='follow')location.href=HOME+'?list='+t+'&uid='+encodeURIComponent(uid);
+  });
+  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+    const a=b.dataset.act;
+    if(a==='follow'){
+      const o=get(KF,{}),arr=Array.isArray(o[ME])?o[ME]:(o[ME]=[]);
+      const k=arr.indexOf(uid); if(k>=0)arr.splice(k,1);else arr.push(uid);
+      mutate(KF,o);
+    }else if(a==='special'){
+      const o=get(KSF,{}),arr=Array.isArray(o[ME])?o[ME]:(o[ME]=[]);
+      const k=arr.indexOf(uid); if(k>=0)arr.splice(k,1);else arr.push(uid);
+      mutate(KSF,o);
+    }else if(a==='block'){
+      const o=get(KB,{}),arr=Array.isArray(o[ME])?o[ME]:(o[ME]=[]);
+      const k=arr.indexOf(uid); if(k>=0)arr.splice(k,1);else arr.push(uid);
+      mutate(KB,o);
+    }
+  });
+  if(window.applyLang)applyLang(document);
+}
+async function mutate(k,obj){
+  try{await fetch(BASE+'/api/state',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({data:{[k]:obj}})})}catch(e){}
+  await load();render();
+}
+(async()=>{await load();render()})();
+</script>
+</body>
+</html>
