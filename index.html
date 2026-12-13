@@ -378,6 +378,14 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
 .eact .cancel{border:1px solid var(--line);color:var(--txt2);background:#0d1420}
 .eact .ok{background:var(--accg);color:#fff;box-shadow:0 5px 16px rgba(59,130,246,.3)}
 .eact .ok[disabled]{opacity:.5;cursor:not-allowed}
+#capImg{height:34px;vertical-align:middle;border-radius:6px;cursor:pointer;margin-left:6px}
+.capbtn{padding:6px 10px;border:1px solid var(--line2);border-radius:7px;background:#0d1420;color:var(--txt2);font-size:11px;cursor:pointer}
+.cimgs{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.cimgs img{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid var(--line2);cursor:zoom-in}
+.ipsep{font-size:10px;color:var(--txt3);font-weight:400}
+.cprev{position:relative;display:inline-block}
+.cprev img{width:54px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line2)}
+.cprev b{position:absolute;top:-5px;right:-5px;background:#ef4444;color:#fff;border-radius:50%;width:16px;height:16px;font-size:11px;line-height:16px;text-align:center;cursor:pointer}
 .langsel{padding:5px 8px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--txt2);font-size:11.5px;outline:none}
 .fmtbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:7px 0 5px}
 .fmtbar button,.fmtbar select{height:29px;padding:0 9px;border:1px solid var(--line2);border-radius:8px;background:#0d1420;color:var(--txt2);font-size:11.5px;cursor:pointer}
@@ -512,6 +520,10 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
       <div class="fld"><label>确认密码</label>
         <div class="inp"><span>✅</span><input id="rPass2" type="password" placeholder="再输一次">
           <span class="eye" data-t="rPass2">👁</span></div></div>
+      <div class="fld"><label>所在国家 / 地区</label>
+        <div class="inp"><span>📍</span><select id="rRegion"><option value="">请选择所在地区</option><option>中国大陆</option><option>中国香港</option><option>中国台湾</option><option>中国澳门</option><option>日本</option><option>韩国</option><option>美国</option><option>德国</option><option>法国</option><option>英国</option><option>新加坡</option><option>澳大利亚</option><option>加拿大</option><option>其他</option></select></div></div>
+      <div class="fld"><label>人机验证 <img id="capImg" src="" alt="点击换一张" title="点击换一张"></label>
+        <div class="inp"><span>🛡</span><input id="rCaptcha" placeholder="请输入图中算式结果" maxlength="8"><button type="button" class="capbtn" id="capRefresh">换一张</button></div></div>
       <div class="fld"><label>安全问题（忘记密码时要用）</label>
         <div class="inp"><span>❓</span><input id="rSq" placeholder="如：你最喜欢哪座城市？" maxlength="40" autocomplete="off"></div></div>
       <div class="fld"><label>答案</label>
@@ -529,7 +541,7 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
   <div class="badge">● 纯本地 · 无服务器</div>
   <div class="spacer"></div>
   <div class="clock" id="clock">--:--:--</div>
-  <select class="langsel" id="langSel" title="界面语言" aria-label="界面语言"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="fr">Français</option></select>
+  <select class="langsel" id="langSel" title="界面语言" aria-label="界面语言"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="fr">Français</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option></select>
   <div class="who" id="who">
     <div class="av" id="av">A</div>
     <b id="whoName">admin</b><em>▾</em>
@@ -537,6 +549,7 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
       <div id="mHome">👤 我的主页</div>
       <div id="mMsg">💬 消息<em id="mMsgN"></em></div>
       <div id="mNews" data-i18n="关注动态">📰 关注动态</div>
+      <div id="mElection" data-i18n="选举">🗳 选举频道</div>
       <div id="mVoteHub">📊 投票 / 评分广场</div>
       <div id="mDnd">🔕 免打扰设置</div>
       <div id="mProfile">⚙️ 账号设置</div>
@@ -567,6 +580,7 @@ main{max-width:1180px;margin:16px auto 90px;padding:0 20px;display:grid;
 <div class="bar">
   <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
   <button class="chip" id="newsEntry" style="color:#38bdf8;border-color:rgba(56,189,248,.4)">📰 关注动态</button>
+  <button class="chip" id="electionEntry" style="color:#fbbf24;border-color:rgba(251,191,36,.5)" data-i18n="选举">🗳 选举</button>
   <button class="chip" id="voteEntry" style="color:#34d399;border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.08);font-weight:600">📊 投票 / 评分<em id="voteN"></em></button>
   <button class="chip" id="draftEntry" style="color:#a78bfa;border-color:rgba(139,92,246,.4)">📝 草稿箱<em id="draftN"></em></button>
   <button class="chip" id="blockEntry" style="color:#f87171;border-color:rgba(248,113,113,.4)">🚫 黑名单<em id="blkN"></em></button>
@@ -1029,20 +1043,39 @@ function toggleFav(pid,fromDetail){
   }
   render(); toast(now?'⭐ 已收藏':'已取消收藏');
 }
-function addComment(pid,text){
+/* 评论图片：上传到共享文件服务，随评论一起保存 */
+function showCimgPreview(){
+  const box=$('cimgPrev'); if(!box)return;
+  box.innerHTML=cImgs.map((f,i)=>`<span class="cprev"><img src="${esc(fileHref(f))}"><b data-rmci="${i}">×</b></span>`).join('');
+  box.querySelectorAll('[data-rmci]').forEach(b=>b.onclick=()=>{cImgs.splice(+b.dataset.rmci,1);showCimgPreview()});
+}
+async function addCommentImages(files){
+  for(const f of Array.from(files||[])){
+    if(!/^image\//.test(f.type))continue;
+    if(f.size>6*1024*1024){toast('单张图片请小于 6MB');continue}
+    if(cImgs.length>=4){toast('一条评论最多 4 张图片');break}
+    const id=hash('ci'+Date.now()+Math.random());
+    try{await saveAttachment(id,f,f.name||'评论图片')}
+    catch(e){toast(e.message||'图片上传失败');continue}
+    cImgs.push({id,name:f.name||'评论图片',type:f.type,size:f.size});
+  }
+  showCimgPreview();
+}
+function clearCommentDraft(){cImgs=[];showCimgPreview()}
+function addComment(pid,text,imgs){
   if(isBanned(ME))return toast('🚫 你已被封禁，无法发表评论');
   const p=POSTS.find(x=>x.id===pid);
   if(p&&p.uid!==ME&&p.cc==='off')return toast('🔇 作者已关闭评论区');
   if(p&&p.uid!==ME&&hasBlockedMe(p.uid))return toast('作者已将你拉黑，无法评论');
   if(p&&p.uid!==ME&&isBlocked(p.uid))return toast('你已拉黑作者，先解除拉黑再评论');
-  if(p&&p.uid!==ME&&hasBlockedMe(p.uid))return toast('对方已将你拉黑，无法评论');
-  const t=String(text||'').trim().slice(0,300);
-  if(!t)return toast('写点评论再发 😄');
+  const t=String(text||'').trim().slice(0,300), im=(imgs||[]).slice(0,4);
+  if(!t&&!im.length)return toast('写点评论或加张图片再发 😄');
   const arr=COMMENTS[pid]||(COMMENTS[pid]=[]);
-  arr.push({id:hash(ME+Date.now()+Math.random()),uid:ME,nick:(USERS[ME]&&USERS[ME].nick)||ME,text:t,ct:Date.now()});
+  arr.push({id:hash(ME+Date.now()+Math.random()),uid:ME,nick:(USERS[ME]&&USERS[ME].nick)||ME,text:t,
+    imgs:im,ip:CLIENT_INFO.ip||'',region:CLIENT_INFO.region||'',ct:Date.now()});
   if(arr.length>300)arr.splice(0,arr.length-300);
   set(KCM,COMMENTS); render(); toast('💬 评论已发表');
-  if(p&&p.uid!==ME)notify(p.uid,'comment',{pid,ptitle:p.title,text:t.slice(0,60)});
+  if(p&&p.uid!==ME)notify(p.uid,'comment',{pid,ptitle:p.title,text:t.slice(0,60)||'[图片]'});
   extractMentions(t).forEach(uid=>notify(uid,'mention',{pid,ptitle:p?p.title:'',text:t.slice(0,60)}));
   return true;
 }
@@ -1247,9 +1280,11 @@ function renderComments(pid){
     return `<div class="cmt" ${c.feat?'style="background:rgba(245,158,11,.06);border-radius:10px;padding-left:4px"':''}>
     <div class="pav" style="background:${avc(c.uid)}">${esc((c.nick||'u').slice(0,1).toUpperCase())}</div>
     <div class="cc"><div class="cn"><b style="cursor:pointer" data-view="${esc(c.uid)}">${esc(c.nick||c.uid)}</b><em>${ago(c.ct)}</em>
+      ${c.ip?`<span class="ipsep">📍 ${esc(c.region||'未知')} · ${esc(c.ip)}</span>`:''}
       ${c.feat?'<span style="color:#f59e0b;font-size:10.5px">⭐ 精选</span>':''}
       ${own?`<span class="cd" data-cfeat="${cid}" style="cursor:pointer;color:#f59e0b">${c.feat?'取消精选':'⭐ 精选'}</span><span class="cd" data-cid="${cid}">删除</span>`:''}</div>
     <div class="ct">${richHtml(c.text)}</div>
+    ${(c.imgs||[]).length?`<div class="cimgs">${c.imgs.map((f,k)=>`<img src="${esc(fileHref(f))}" data-cim="${esc(c.id)}" data-cik="${k}" title="点击放大">`).join('')}</div>`:''}
     <div class="cops">
       <span class="cl ${cLiked(c)?'on':''}" data-clike="${cid}">${cLiked(c)?'❤️':'🤍'} ${cLikeN(c)}</span>
       <span data-reply="${cid}">💬 回复${rp.length?' '+rp.length:''}</span>
@@ -1382,21 +1417,77 @@ function renderAccts(){
 }
 renderAccts();
 
-$('fReg').onsubmit=e=>{
+/* ===== 客户端 IP / 属地与人机验证 ===== */
+let CLIENT_INFO={ip:'',region:'',regions:0,captcha:false}, CAP_ID='';
+async function loadClientInfo(){
+  if(!_online)return CLIENT_INFO;
+  try{
+    const r=await fetch(SYNC_BASE+'/api/whoami?key='+encodeURIComponent(ME||'guest'),{cache:'no-store'});
+    const j=await r.json();
+    if(j.ok){
+      CLIENT_INFO=j;
+      const sel=$('rRegion');
+      if(sel&&!sel.value&&[...sel.options].some(o=>o.value===j.region))sel.value=j.region;
+    }
+  }catch(e){}
+  return CLIENT_INFO;
+}
+async function newCaptcha(img){
+  if(!_online)return;
+  try{
+    const r=await fetch(SYNC_BASE+'/api/captcha',{cache:'no-store'}), j=await r.json();
+    CAP_ID=j.id||'';
+    const el=img||$('capImg'); if(el&&j.svg)el.src=j.svg;
+  }catch(e){}
+}
+async function passCaptcha(answer,img){
+  if(!_online)return true;
+  if(!CAP_ID)await newCaptcha(img);
+  try{
+    const r=await fetch(SYNC_BASE+'/api/captcha/check',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({id:CAP_ID,answer:String(answer||'').trim()})});
+    const j=await r.json();
+    await newCaptcha(img);
+    return !!j.ok;
+  }catch(e){return false}
+}
+async function captchaGate(){
+  if(!_online)return true;
+  await loadClientInfo();
+  if(!CLIENT_INFO.captcha)return true;
+  return new Promise(resolve=>{
+    modal(`<h3>🛡 人机验证 <em>检测到 IP 在 3 分钟内频繁变动</em></h3>
+      <div class="fld"><label>请完成下方算式</label><img id="gateImg" style="height:40px;cursor:pointer" title="点击换一张"></div>
+      <div class="fld"><input id="gateAns" placeholder="输入计算结果" maxlength="8"></div>
+      <div class="eact"><button class="ok" id="gateOk">提交</button></div>`,()=>{
+      newCaptcha($('gateImg'));
+      $('gateImg').onclick=()=>newCaptcha($('gateImg'));
+      $('gateOk').onclick=async()=>{const ok=await passCaptcha($('gateAns').value,$('gateImg'));closeModal();resolve(ok)};
+      $('gateAns').onkeydown=e=>{if(e.key==='Enter')$('gateOk').click()};
+    },true);
+  });
+}
+newCaptcha(); loadClientInfo();
+$('capRefresh').onclick=()=>newCaptcha();
+if($('capImg'))$('capImg').onclick=()=>newCaptcha();
+
+$('fReg').onsubmit=async e=>{
   e.preventDefault();
   const u=$('rUser').value.trim(), n=$('rNick').value.trim(), p=$('rPass').value, p2=$('rPass2').value;
-  const sq=$('rSq').value.trim(), sa=$('rSa').value.trim();
+  const sq=$('rSq').value.trim(), sa=$('rSa').value.trim(), region=$('rRegion').value;
   if(!/^[A-Za-z0-9_]{3,16}$/.test(u)) return showHint($('rHint'),'⚠️ 账号需 3–16 位字母、数字或下划线','bad');
   if(p.length<6) return showHint($('rHint'),'⚠️ 密码至少 6 位','bad');
   if(p!==p2) return showHint($('rHint'),'⚠️ 两次输入的密码不一致','bad');
+  if(!region) return showHint($('rHint'),'⚠️ 请选择所在国家 / 地区','bad');
   if(!sq||!sa) return showHint($('rHint'),'⚠️ 请填写安全问题和答案，忘记密码时要用','bad');
   const exist=USERS[u.toLowerCase()];
   if(exist){
     if(exist.p===hash(p)){ return doLogin(u.toLowerCase()); }
     return showHint($('rHint'),'⚠️ 账号已存在：输对原密码可直接登录；忘记了请用「忘记密码」找回','bad');
   }
+  if(!(await passCaptcha($('rCaptcha').value,$('capImg')))) return showHint($('rHint'),'⚠️ 人机验证未通过，请输入算式结果','bad');
   const nid=allocNumId();
-  USERS[u.toLowerCase()]={u:u.toLowerCase(),p:hash(p),nick:n||u,bio:'',sq,sa,ct:Date.now(),numId:nid};
+  USERS[u.toLowerCase()]={u:u.toLowerCase(),p:hash(p),nick:n||u,bio:'',region,sq,sa,ct:Date.now(),numId:nid};
   set(KU,USERS);
   ensureProfiles([{id:nid,uid:u.toLowerCase()}]);
   showHint($('rHint'),'✅ 注册成功，正在进入…','good');
@@ -1655,7 +1746,7 @@ function rejectPost(id){
   DRAFTS.push({id:hash(r.id+'draft'),uid:r.uid,cat:r.cat,title:r.title,body:r.body,
     imgs:(r.imgs||[]).slice(),video:r.video?{...r.video}:null,
     files:(r.files||[]).map(f=>({...f})),quote:r.quote?{...r.quote}:null,
-    col:r.col||null,cc:r.cc||'on',cfeat:r.cfeat?true:null,vis:r.vis||'public',visTo:(r.visTo||[]).slice(),ct:r.ct,ut:Date.now(),rejected:true});
+    col:r.col||null,cc:r.cc||'on',cfeat:r.cfeat?true:null,vis:r.vis||'public',visTo:(r.visTo||[]).slice(),ct:r.ct,ut:Date.now(),ip:r.ip||'',region:r.region||'',rejected:true});
   set(KD,DRAFTS);
   REVIEWS.splice(k,1); set(KRV,REVIEWS);
   notify(r.uid,'rejected',{ptitle:r.title},true);
@@ -1990,6 +2081,7 @@ function openGroupMembers(gn){
 }
 $('mMsg').onclick=()=>{location.href='chat.html'};
 $('mNews').onclick=$('newsEntry').onclick=()=>{location.href='news.html'};
+$('mElection').onclick=$('electionEntry').onclick=()=>{location.href='election/index.html'};
 /* ===== 免打扰设置：存在自己账号里，随局域网一起同步 ===== */
 function dndCfg(){
   const d=(USERS[ME]||{}).dnd||{};
@@ -2165,6 +2257,7 @@ function render(){
       ${quoteOf(p)?quoteHtml(quoteOf(p),'qcard'):''}
       <div class="pfoot">
         <s>🖼 ${(p.imgs||[]).length}</s>${p.video?'<s class="vd">🎬 1</s>':''}${(p.files||[]).length?`<s>📎 ${p.files.length}</s>`:''}<s>✍ ${p.body.length} 字</s><s>👁 ${p.views||0}</s>
+        ${p.ip?`<s class="ipsep">📍 ${esc(p.region||'未知')} · ${esc(p.ip)}</s>`:''}
         <s act="comment" data-i="${i}" title="查看评论">💬 ${commentCount(p)}</s>
         <s class="lk ${isLiked(p)?'on':''}" act="like" data-i="${i}">${isLiked(p)?'❤️':'🤍'} ${likeCount(p)}</s>
         <s class="fv ${isFav(p)?'on':''}" act="fav" data-i="${i}">${isFav(p)?'★':'☆'}</s>
@@ -2274,7 +2367,7 @@ function openDetail(i,focusImg,zoomOnly){
     </div>
     <div class="dtitle">${esc(p.title)}</div>
     <div class="dmeta">
-      <s>🕒 ${full(p.ct)}</s><s>👁 浏览 ${p.views}</s><s>🖼 ${(p.imgs||[]).length} 图</s>${p.video?'<s>🎬 视频</s>':''}${(p.files||[]).length?`<s>📎 ${p.files.length} 个附件</s>`:''}<s>✍ ${p.body.length} 字</s>${p.col?`<s class="coltag" id="dCol" style="cursor:pointer">📚 合集 ${esc(p.col)}</s>`:''}
+      <s>🕒 ${full(p.ct)}</s><s>👁 浏览 ${p.views}</s><s>🖼 ${(p.imgs||[]).length} 图</s>${p.video?'<s>🎬 视频</s>':''}${(p.files||[]).length?`<s>📎 ${p.files.length} 个附件</s>`:''}<s>✍ ${p.body.length} 字</s>${p.ip?`<s class="ipsep">📍 ${esc(p.region||'未知')} · ${esc(p.ip)}</s>`:''}${p.col?`<s class="coltag" id="dCol" style="cursor:pointer">📚 合集 ${esc(p.col)}</s>`:''}
       ${quoteCount(p.id)?`<s>🔁 被引用 ${quoteCount(p.id)} 次</s>`:''}
     </div>
     <div class="dbody">${richHtml(p.body)}</div>
@@ -2292,7 +2385,7 @@ function openDetail(i,focusImg,zoomOnly){
     <div class="cmts">
       <h4>💬 评论 <span id="cCount">${commentCount(p)}</span>${p.cfeat?'<span style="font-size:10.5px;color:#f59e0b;font-weight:400;margin-left:6px">⭐ 精选模式</span>':''}${p.cc==='off'?'<span style="font-size:10.5px;color:#f87171;font-weight:400;margin-left:6px">🔇 评论区已关闭</span>':''}</h4>
       <div id="cList">${renderComments(p.id)}</div>
-      ${p.cc==='off'&&p.uid!==ME?'<div class="pfempty">🔇 作者已关闭评论区</div>':`<div class="cbox"><button id="cAt" type="button" title="＠提及用户">@</button><button id="cEmoji" type="button" title="表情">😀</button><input id="cInput" maxlength="300" placeholder="友善地说点什么… Ctrl+Enter 发表"><button id="cSend">发送</button></div>`}
+      ${p.cc==='off'&&p.uid!==ME?'<div class="pfempty">🔇 作者已关闭评论区</div>':`<div class="cbox"><button id="cAt" type="button" title="＠提及用户">@</button><button id="cEmoji" type="button" title="表情">😀</button><button id="cImgBtn" type="button" title="发图片">📷</button><input type="file" id="cImgIn" accept="image/*" multiple style="display:none"><input id="cInput" maxlength="300" placeholder="友善地说点什么… Ctrl+Enter 发表"><button id="cSend">发送</button></div><div id="cimgPrev" class="cimgs"></div>`}
     </div>
     <div class="dfoot">
       <button class="pri" id="dCopy">📋 复制全文</button>
@@ -2366,11 +2459,23 @@ function openDetail(i,focusImg,zoomOnly){
   if($('vRate'))$('vRate').onclick=()=>openRateEditor(p.id);
   bindVoteZone(p);
   DETAIL_TICK=setInterval(()=>refreshVoteZone(p.id),2500);
+  const bindCimgs=()=>document.querySelectorAll('#cList .cimgs img').forEach(im=>im.onclick=()=>{
+    const c=commentsOf(p.id).find(x=>x.id===im.dataset.cim);
+    if(c&&c.imgs)lightbox(c.imgs.map(f=>fileHref(f)),+im.dataset.cik);
+  });
   const refreshC=()=>{ if(!$('cList'))return;
     $('cList').innerHTML=renderComments(p.id);
-    if($('cCount'))$('cCount').textContent=commentCount(p); bindC(); bindCbox(); bindVoteZone(p); };
+    if($('cCount'))$('cCount').textContent=commentCount(p); bindC(); bindCbox(); bindVoteZone(p); bindCimgs(); };
+  bindCimgs();
   bindC();
-  if($('cSend')) $('cSend').onclick=()=>{if(addComment(p.id,$('cInput').value)){$('cInput').value='';refreshC();}};
+  if($('cImgBtn'))$('cImgBtn').onclick=()=>{if(!_online)return toast('发图片需要局域网服务在线');$('cImgIn').click()};
+  if($('cImgIn'))$('cImgIn').onchange=e=>{addCommentImages(e.target.files);e.target.value=''};
+  clearCommentDraft();
+  if($('cSend')) $('cSend').onclick=async()=>{
+    if(!(await captchaGate()))return;
+    await loadClientInfo();
+    if(addComment(p.id,$('cInput').value,cImgs)){$('cInput').value='';clearCommentDraft();refreshC();}
+  };
   if($('cInput')) $('cInput').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')$('cSend').click()};
   document.querySelectorAll('.dimgs img').forEach((im,k)=>im.onclick=()=>lightbox(p.imgs,k));
   if(own){
@@ -2431,7 +2536,7 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ============ 编辑器 ============ */
-let buf=[], eCat='国内', eEdit=null, eVid=null, eDropId=null, eQuote=null, eFiles=[];
+let buf=[], eCat='国内', eEdit=null, eVid=null, eDropId=null, eQuote=null, eFiles=[], cImgs=[];
 function openEditor(p,opts){
   if(isBanned(ME))return toast('🚫 你已被封禁，无法发布或编辑帖子');
   opts=opts||{};
@@ -2574,7 +2679,9 @@ function openEditor(p,opts){
     setTimeout(()=>{const f=p?$('eB'):$('eT'); if(f)f.focus()},60);
     pre(); showV(); showQ(); showF();
   });
-  function submit(){
+  async function submit(){
+    if(!(await captchaGate()))return toast('人机验证未完成');
+    await loadClientInfo();
     const t=$('eT').value.trim(), b=$('eB').value.trim();
     if(!t&&!b) return toast('写点东西再发 😄');
     const title=t||b.split('\n')[0].slice(0,30);
@@ -2598,7 +2705,8 @@ function openEditor(p,opts){
         title,body:b,imgs:buf.slice(),video:eVid?{...eVid}:null,
         files:eFiles.map(f=>({...f})),
         quote:eQuote?{...eQuote}:null,ct:Date.now(),top:false,views:0,
-        col:col||null,cc:coff?'off':'on',cfeat:cfeat?true:null,vis,visTo};
+        col:col||null,cc:coff?'off':'on',cfeat:cfeat?true:null,vis,visTo,
+        ip:CLIENT_INFO.ip||'',region:CLIENT_INFO.region||''};
       if(isAdmin(ME)){
         POSTS.push(post);
         if(!savePosts()){POSTS.pop();if(eVid)removeVideo(eVid.id);return;}
@@ -2624,7 +2732,7 @@ function openEditor(p,opts){
       title:t,body:b,imgs:buf.slice(),video:eVid?{...eVid}:null,
       files:eFiles.map(f=>({...f})),
       quote:eQuote?{...eQuote}:null,col:col||null,cc:coff?'off':'on',cfeat:cfeat?true:null,vis,visTo,
-      ct:d?d.ct:now,ut:now};
+      ct:d?d.ct:now,ut:now,ip:CLIENT_INFO.ip||'',region:CLIENT_INFO.region||''};
     if(d){const k=DRAFTS.findIndex(x=>x.id===d.id); if(k>=0)DRAFTS[k]=item; else DRAFTS.push(item);}
     else DRAFTS.push(item);
     set(KD,DRAFTS);

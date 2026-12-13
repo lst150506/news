@@ -1,4 +1,4 @@
-/* 时政汇总帖子本：四语言界面（简体 / 繁体 / English / Français）
+/* 时政汇总帖子本：七语言界面（简体 / 繁体 / English / Français / 日本語 / 한국어 / Deutsch）
    只翻译界面文案，不碰用户发布的内容。 */
 (function(){
   const LKEY='shizheng.lang.v1';
@@ -131,14 +131,221 @@
       '投票已结束':'Sondage terminé','你已经投过票了':'Vous avez déjà voté','投票':'Sondage','人参与':'votes',
       '评分':'Note','人评分':'notes','平均':'Moyenne','分':'étoiles','给这条帖子打分':'Noter cette publication',
       '提交评分':'Envoyer la note','自定义表情':'Emoji personnalisé','表情':'Emoji'
+    },
+    'ja':{
+      '时政汇总':'時政まとめ','● 纯本地 · 无服务器':'● ローカル保存・サーバー不要','界面语言':'表示言語',
+      '我的主页':'マイページ','消息':'メッセージ','免打扰设置':'おやすみ設定','免打扰':'おやすみ','免打扰中':'おやすみ中',
+      '账号设置':'アカウント設定','草稿箱':'下書き','我的待审核':'承認待ち','帖子审核':'投稿審査',
+      '黑名单管理':'ブロック管理','黑名单':'ブロック','举报处理':'通報処理','导出我的数据':'データを書き出す',
+      '导入数据':'データを読み込む','退出登录':'ログアウト','退出':'ログアウト','返回帖子本':'投稿一覧に戻る','查看原帖':'元の投稿を見る →',
+      '累计帖子':'投稿総数','今日发布':'今日の投稿','我发布的':'自分の投稿','涉及分类':'カテゴリ数',
+      '累计浏览':'総閲覧数','今日浏览':'今日の閲覧','全部':'すべて','关注':'フォロー','⭐ 特别':'⭐ 特別',
+      '收藏':'お気に入り','搜标题 / 正文 / 作者':'タイトル・本文・作者を検索','滚动播报':'速報ロール',
+      '分类分布':'カテゴリ分布','发布排行':'投稿ランキング','浏览排行':'閲覧ランキング','我的关注':'フォロー中',
+      '我的收藏':'お気に入り','数据工具':'データツール','载入示例':'サンプルを読み込む','导出备份':'バックアップを書き出す',
+      '导入备份':'バックアップを読み込む','清空我的':'自分のデータを削除','清空全部（含其他账号）':'すべて削除（他アカウント含む）',
+      '发布新帖子':'新しい投稿','编辑帖子':'投稿を編集','继续编辑草稿':'下書きを続けて編集',
+      '标题（留空自动取正文第一行）':'タイトル（空欄なら本文1行目）','写点什么… 支持回车分段':'何か書いて… 改行対応',
+      '直接 Ctrl+V 粘贴截图就能配图':'Ctrl+V でスクリーンショットを貼り付け可','关闭评论区':'コメントを閉じる',
+      '精选评论区':'おすすめコメント','合集（可留空，输入名字新建/选择）':'コレクション（任意）',
+      '点击添加附件（任意格式，可多选）':'クリックしてファイルを追加（複数可）','点击添加视频':'クリックして動画を追加',
+      '存草稿':'下書き保存','取消':'キャンセル','发布':'投稿','保存修改':'変更を保存','提及':'メンション','链接':'リンク',
+      '字号':'文字サイズ','颜色':'色','添加表情':'絵文字を追加','点击选择表情':'絵文字を選ぶ','上传自定义表情':'カスタム絵文字をアップロード',
+      '评论':'コメント','还没有评论，来当第一个吧':'まだコメントはありません。最初にどうぞ',
+      '友善地说点什么… Ctrl+Enter 发表':'やさしくコメント… Ctrl+Enter で送信','发送':'送信','关闭':'閉じる',
+      '复制全文':'全文をコピー','点赞':'いいね','已赞':'いいね済み','已收藏':'保存済み','引用':'引用','转贴':'シェア',
+      '私信':'メッセージ','拉黑':'ブロック','解除拉黑':'ブロック解除','举报':'通報','编辑':'編集','删除':'削除',
+      '置顶':'ピン留め','取消置顶':'ピン留め解除','开启评论区':'コメントを開く','仅作者可编辑':'投稿者のみ編集可',
+      '已关注':'フォロー中','我':'自分','关注动态':'フォロー動向','从头看最新帖子':'最新の投稿を見る',
+      '还没有关注的动态':'フォロー中の投稿がまだありません','去关注一些人':'まず誰かをフォロー',
+      '每 3 秒自动刷新':'3秒ごとに自動更新','最新动态':'最新の動き','登录':'ログイン','注册':'登録','忘记密码':'パスワードを忘れた',
+      '账号':'アカウント','密码':'パスワード','注册并登录':'登録してログイン','返回登录':'ログインに戻る',
+      '安全问题（忘记密码时要用）':'セキュリティの質問（再設定用）','答案':'答え',
+      '还没有帖子，点右下角 ＋ 发第一条':'投稿がありません。右下の＋で投稿','分类下还没有帖子':'このカテゴリに投稿はありません',
+      '没有更多了':'これ以上ありません','正在加载…':'読み込み中…','没有可显示的帖子':'表示できる投稿がありません',
+      '从左侧选择一个联系人开始聊天':'左から相手を選んでチャット','看主页':'プロフィールを見る',
+      '输入消息… Ctrl+Enter 发送':'メッセージを入力… Ctrl+Enter で送信','引用帖子':'投稿を引用','附件':'添付ファイル',
+      '全部已读':'すべて既読','还没有动态':'まだ通知はありません','从这里开始':'ここから始める','回到顶部':'トップへ戻る',
+      '公开':'公開','私密':'非公開','仅指定的人可见':'指定した人のみ','可见范围':'公開範囲','选择可见用户':'閲覧者を選択',
+      '发起投票':'投票を開始','发起评分':'評価を開始','修改投票':'投票を編集','删除投票':'投票を削除',
+      '修改评分':'評価を編集','删除评分':'評価を削除','投票问题':'投票の質問','选项':'選択肢','添加选项':'選択肢を追加',
+      '结束时间（可留空）':'終了日時（空欄可）','保存投票':'投票を保存','投票已结束':'投票は終了しました',
+      '你已经投过票了':'投票済みです','投票':'投票','人参与':'人が参加','评分':'評価','人评分':'人が評価',
+      '平均':'平均','分':'点','给这条帖子打分':'この投稿に点数をつける','提交评分':'評価を送信',
+      '自定义表情':'カスタム絵文字','表情':'絵文字'
+    },
+    'ko':{
+      '时政汇总':'시사 요약','● 纯本地 · 无服务器':'● 로컬 저장 · 서버 불필요','界面语言':'화면 언어',
+      '我的主页':'내 홈','消息':'메시지','免打扰设置':'방해 금지 설정','免打扰':'방해 금지','免打扰中':'방해 금지 중',
+      '账号设置':'계정 설정','草稿箱':'임시 저장','我的待审核':'내 심사 대기','帖子审核':'게시물 심사',
+      '黑名单管理':'차단 관리','黑名单':'차단','举报处理':'신고 처리','导出我的数据':'내 데이터 내보내기',
+      '导入数据':'데이터 가져오기','退出登录':'로그아웃','退出':'로그아웃','返回帖子本':'게시판으로 돌아가기','查看原帖':'원글 보기 →',
+      '累计帖子':'전체 게시물','今日发布':'오늘 작성','我发布的':'내 게시물','涉及分类':'카테고리 수',
+      '累计浏览':'총 조회수','今日浏览':'오늘 조회','全部':'전체','关注':'팔로우','⭐ 特别':'⭐ 특별',
+      '收藏':'저장','搜标题 / 正文 / 作者':'제목 / 본문 / 작성자 검색','滚动播报':'속보',
+      '分类分布':'카테고리 분포','发布排行':'작성자 순위','浏览排行':'조회 순위','我的关注':'팔로잉',
+      '我的收藏':'내 저장','数据工具':'데이터 도구','载入示例':'예시 불러오기','导出备份':'백업 내보내기',
+      '导入备份':'백업 가져오기','清空我的':'내 데이터 삭제','清空全部（含其他账号）':'전체 삭제 (다른 계정 포함)',
+      '发布新帖子':'새 게시물','编辑帖子':'게시물 편집','继续编辑草稿':'임시 저장 계속 편집',
+      '标题（留空自动取正文第一行）':'제목 (비우면 본문 첫 줄 사용)','写点什么… 支持回车分段':'내용을 입력… 줄바꿈 지원',
+      '直接 Ctrl+V 粘贴截图就能配图':'Ctrl+V 로 스크린샷 붙여넣기 가능','关闭评论区':'댓글 닫기',
+      '精选评论区':'추천 댓글','合集（可留空，输入名字新建/选择）':'모음 (선택)',
+      '点击添加附件（任意格式，可多选）':'클릭하여 파일 추가 (여러 개 선택 가능)','点击添加视频':'클릭하여 동영상 추가',
+      '存草稿':'임시 저장','取消':'취소','发布':'게시','保存修改':'변경 저장','提及':'멘션','链接':'링크',
+      '字号':'글자 크기','颜色':'색상','添加表情':'이모지 추가','点击选择表情':'이모지 선택','上传自定义表情':'사용자 지정 이모지 업로드',
+      '评论':'댓글','还没有评论，来当第一个吧':'아직 댓글이 없습니다. 첫 댓글을 남겨보세요',
+      '友善地说点什么… Ctrl+Enter 发表':'친절하게 댓글… Ctrl+Enter 전송','发送':'전송','关闭':'닫기',
+      '复制全文':'전문 복사','点赞':'좋아요','已赞':'좋아요 누름','已收藏':'저장됨','引用':'인용','转贴':'공유',
+      '私信':'쪽지','拉黑':'차단','解除拉黑':'차단 해제','举报':'신고','编辑':'편집','删除':'삭제',
+      '置顶':'고정','取消置顶':'고정 해제','开启评论区':'댓글 열기','仅作者可编辑':'작성자만 편집 가능',
+      '已关注':'팔로잉','我':'나','关注动态':'팔로우 소식','从头看最新帖子':'최신 게시물 보기',
+      '还没有关注的动态':'팔로우한 게시물이 없습니다','去关注一些人':'먼저 누군가를 팔로우하세요',
+      '每 3 秒自动刷新':'3초마다 자동 새로고침','最新动态':'최근 소식','登录':'로그인','注册':'회원가입','忘记密码':'비밀번호 찾기',
+      '账号':'계정','密码':'비밀번호','注册并登录':'가입하고 로그인','返回登录':'로그인으로 돌아가기',
+      '安全问题（忘记密码时要用）':'보안 질문 (비밀번호 재설정용)','答案':'답변',
+      '还没有帖子，点右下角 ＋ 发第一条':'게시물이 없습니다. 오른쪽 아래 ＋ 를 누르세요','分类下还没有帖子':'이 카테고리에 게시물이 없습니다',
+      '没有更多了':'더 이상 없습니다','正在加载…':'불러오는 중…','没有可显示的帖子':'표시할 게시물이 없습니다',
+      '从左侧选择一个联系人开始聊天':'왼쪽에서 상대를 선택하세요','看主页':'프로필 보기',
+      '输入消息… Ctrl+Enter 发送':'메시지 입력… Ctrl+Enter 전송','引用帖子':'게시물 인용','附件':'첨부 파일',
+      '全部已读':'모두 읽음','还没有动态':'알림이 없습니다','从这里开始':'여기서 시작','回到顶部':'맨 위로',
+      '公开':'공개','私密':'비공개','仅指定的人可见':'지정된 사람만 볼 수 있음','可见范围':'공개 범위','选择可见用户':'열람자 선택',
+      '发起投票':'투표 시작','发起评分':'평점 시작','修改投票':'투표 편집','删除投票':'투표 삭제',
+      '修改评分':'평점 편집','删除评分':'평점 삭제','投票问题':'투표 질문','选项':'선택지','添加选项':'선택지 추가',
+      '结束时间（可留空）':'종료 시각 (비워도 됨)','保存投票':'투표 저장','投票已结束':'투표가 종료되었습니다',
+      '你已经投过票了':'이미 투표했습니다','投票':'투표','人参与':'명 참여','评分':'평점','人评分':'명 평가',
+      '平均':'평균','分':'점','给这条帖子打分':'이 게시물에 점수 주기','提交评分':'평점 제출',
+      '自定义表情':'사용자 지정 이모지','表情':'이모지'
+    },
+    'de':{
+      '时政汇总':'Nachrichten-Übersicht','● 纯本地 · 无服务器':'● Lokal gespeichert · Kein Server nötig','界面语言':'Sprache',
+      '我的主页':'Mein Profil','消息':'Nachrichten','免打扰设置':'Ruhezustand-Einstellungen','免打扰':'Ruhezustand','免打扰中':'Ruhezustand aktiv',
+      '账号设置':'Kontoeinstellungen','草稿箱':'Entwürfe','我的待审核':'Meine ausstehenden Prüfungen','帖子审核':'Beitragsprüfung',
+      '黑名单管理':'Blockierte Benutzer','黑名单':'Blockiert','举报处理':'Meldungen','导出我的数据':'Meine Daten exportieren',
+      '导入数据':'Daten importieren','退出登录':'Abmelden','退出':'Abmelden','返回帖子本':'Zurück zu den Beiträgen','查看原帖':'Original öffnen →',
+      '累计帖子':'Beiträge insgesamt','今日发布':'Heute veröffentlicht','我发布的':'Meine Beiträge','涉及分类':'Kategorien',
+      '累计浏览':'Aufrufe insgesamt','今日浏览':'Aufrufe heute','全部':'Alle','关注':'Folgt','⭐ 特别':'⭐ Besonders',
+      '收藏':'Gespeichert','搜标题 / 正文 / 作者':'Titel / Text / Autor suchen','滚动播报':'Live-Ticker',
+      '分类分布':'Nach Kategorie','发布排行':'Top-Autoren','浏览排行':'Meist gelesen','我的关注':'Meine Abos',
+      '我的收藏':'Meine Favoriten','数据工具':'Datenwerkzeuge','载入示例':'Beispiele laden','导出备份':'Backup exportieren',
+      '导入备份':'Backup importieren','清空我的':'Meine Daten löschen','清空全部（含其他账号）':'Alles löschen (inkl. anderer Konten)',
+      '发布新帖子':'Neuer Beitrag','编辑帖子':'Beitrag bearbeiten','继续编辑草稿':'Entwurf fortsetzen',
+      '标题（留空自动取正文第一行）':'Titel (leer = erste Textzeile)','写点什么… 支持回车分段':'Schreib etwas… Zeilenumbrüche möglich',
+      '直接 Ctrl+V 粘贴截图就能配图':'Screenshots mit Ctrl+V einfügen','关闭评论区':'Kommentare deaktivieren',
+      '精选评论区':'Empfohlene Kommentare','合集（可留空，输入名字新建/选择）':'Sammlung (optional)',
+      '点击添加附件（任意格式，可多选）':'Dateien hinzufügen (alle Formate, mehrere möglich)','点击添加视频':'Video hinzufügen',
+      '存草稿':'Als Entwurf speichern','取消':'Abbrechen','发布':'Veröffentlichen','保存修改':'Änderungen speichern','提及':'Erwähnen','链接':'Link',
+      '字号':'Schriftgröße','颜色':'Farbe','添加表情':'Emoji hinzufügen','点击选择表情':'Emoji auswählen','上传自定义表情':'Eigene Emojis hochladen',
+      '评论':'Kommentare','还没有评论，来当第一个吧':'Noch keine Kommentare. Sei der Erste.',
+      '友善地说点什么… Ctrl+Enter 发表':'Freundlich kommentieren… Strg+Enter zum Senden','发送':'Senden','关闭':'Schließen',
+      '复制全文':'Text kopieren','点赞':'Gefällt mir','已赞':'Geliked','已收藏':'Gespeichert','引用':'Zitieren','转贴':'Weiterleiten',
+      '私信':'Nachricht','拉黑':'Blockieren','解除拉黑':'Entblocken','举报':'Melden','编辑':'Bearbeiten','删除':'Löschen',
+      '置顶':'Anheften','取消置顶':'Anheften aufheben','开启评论区':'Kommentare aktivieren','仅作者可编辑':'Nur vom Autor bearbeitbar',
+      '已关注':'Abonniert','我':'Ich','关注动态':'Neuigkeiten','从头看最新帖子':'Neueste Beiträge ansehen',
+      '还没有关注的动态':'Noch keine Neuigkeiten von Abonnements','去关注一些人':'Zuerst jemanden abonnieren',
+      '每 3 秒自动刷新':'Aktualisiert alle 3 Sekunden','最新动态':'Neueste Aktivitäten','登录':'Anmelden','注册':'Registrieren','忘记密码':'Passwort vergessen',
+      '账号':'Benutzername','密码':'Passwort','注册并登录':'Registrieren & anmelden','返回登录':'Zurück zur Anmeldung',
+      '安全问题（忘记密码时要用）':'Sicherheitsfrage (zum Zurücksetzen)','答案':'Antwort',
+      '还没有帖子，点右下角 ＋ 发第一条':'Noch keine Beiträge. Unten rechts + antippen.','分类下还没有帖子':'Keine Beiträge in dieser Kategorie',
+      '没有更多了':'Keine weiteren Beiträge','正在加载…':'Lädt…','没有可显示的帖子':'Keine Beiträge anzuzeigen',
+      '从左侧选择一个联系人开始聊天':'Kontakt links auswählen','看主页':'Profil ansehen',
+      '输入消息… Ctrl+Enter 发送':'Nachricht schreiben… Strg+Enter zum Senden','引用帖子':'Beitrag zitieren','附件':'Datei',
+      '全部已读':'Alle als gelesen markieren','还没有动态':'Noch keine Benachrichtigungen','从这里开始':'Hier beginnen','回到顶部':'Nach oben',
+      '公开':'Öffentlich','私密':'Privat','仅指定的人可见':'Nur ausgewählte Personen','可见范围':'Sichtbarkeit','选择可见用户':'Leser auswählen',
+      '发起投票':'Umfrage starten','发起评分':'Bewertung starten','修改投票':'Umfrage bearbeiten','删除投票':'Umfrage löschen',
+      '修改评分':'Bewertung bearbeiten','删除评分':'Bewertung löschen','投票问题':'Umfragefrage','选项':'Option','添加选项':'Option hinzufügen',
+      '结束时间（可留空）':'Endzeit (optional)','保存投票':'Umfrage speichern','投票已结束':'Umfrage beendet',
+      '你已经投过票了':'Du hast bereits abgestimmt','投票':'Umfrage','人参与':'Stimmen','评分':'Bewertung','人评分':'Bewertungen',
+      '平均':'Durchschnitt','分':'Punkte','给这条帖子打分':'Beitrag bewerten','提交评分':'Bewertung senden',
+      '自定义表情':'Eigene Emojis','表情':'Emoji'
     }
   };
+  /* 选举页与投票广场文案：七种语言共用一组补充词条 */
+  const EXTRA={
+    'zh-CN':{'投票 / 评分':'投票 / 评分','投票 / 评分广场':'投票 / 评分广场','所有正在进行的互动都在这里':'所有正在进行的互动都在这里',
+      '选举':'选举','选举频道':'选举频道','选举结果':'选举结果','新建频道':'新建频道','频道名称':'频道名称','数据来源':'数据来源',
+      '抓取网址':'抓取网址','手动输入':'手动输入','立即抓取':'立即抓取','抓取时间':'抓取时间','每3分钟自动抓取':'每 3 分钟自动抓取',
+      '暂无频道':'暂无频道','添加结果':'添加结果','保存结果':'保存结果','删除频道':'删除频道','来源':'来源','更新于':'更新于',
+      '未抓取过':'未抓取过','抓取失败':'抓取失败','仅管理员可管理频道':'仅管理员可管理频道','抓取中…':'抓取中…',
+      '自动抓取由服务端每3分钟执行一次':'自动抓取由服务端每 3 分钟执行一次','抓取到的网页正文会显示在这里':'抓取到的网页正文会显示在这里'},
+    'zh-TW':{'投票 / 评分':'投票 / 評分','投票 / 评分广场':'投票 / 評分廣場','所有正在进行的互动都在这里':'所有正在進行的互動都在這裡',
+      '选举':'選舉','选举频道':'選舉頻道','选举结果':'選舉結果','新建频道':'新增頻道','频道名称':'頻道名稱','数据来源':'資料來源',
+      '抓取网址':'抓取網址','手动输入':'手動輸入','立即抓取':'立即抓取','抓取时间':'抓取時間','每3分钟自动抓取':'每 3 分鐘自動抓取',
+      '暂无频道':'尚無頻道','添加结果':'新增結果','保存结果':'儲存結果','删除频道':'刪除頻道','来源':'來源','更新于':'更新於',
+      '未抓取过':'尚未抓取','抓取失败':'抓取失敗','仅管理员可管理频道':'僅管理員可管理頻道','抓取中…':'抓取中…',
+      '自动抓取由服务端每3分钟执行一次':'自動抓取由伺服器每 3 分鐘執行一次','抓取到的网页正文会显示在这里':'抓取到的網頁內容會顯示在這裡'},
+    'en':{'投票 / 评分':'Vote / Rate','投票 / 评分广场':'Vote & rate hub','所有正在进行的互动都在这里':'All ongoing polls and ratings',
+      '选举':'Elections','选举频道':'Election channels','选举结果':'Election results','新建频道':'New channel','频道名称':'Channel name','数据来源':'Data source',
+      '抓取网址':'Source URL','手动输入':'Manual entry','立即抓取':'Fetch now','抓取时间':'Fetched at','每3分钟自动抓取':'Auto-fetch every 3 min',
+      '暂无频道':'No channels yet','添加结果':'Add result','保存结果':'Save result','删除频道':'Delete channel','来源':'Source','更新于':'Updated',
+      '未抓取过':'Never fetched','抓取失败':'Fetch failed','仅管理员可管理频道':'Only admins can manage channels','抓取中…':'Fetching…',
+      '自动抓取由服务端每3分钟执行一次':'Server auto-fetches every 3 minutes','抓取到的网页正文会显示在这里':'Fetched page content appears here'},
+    'fr':{'投票 / 评分':'Vote / Note','投票 / 评分广场':'Espace vote & note','所有正在进行的互动都在这里':'Tous les sondages et notes en cours',
+      '选举':'Élections','选举频道':'Canaux électoraux','选举结果':'Résultats électoraux','新建频道':'Nouveau canal','频道名称':'Nom du canal','数据来源':'Source des données',
+      '抓取网址':'URL source','手动输入':'Saisie manuelle','立即抓取':'Actualiser','抓取时间':'Récupéré le','每3分钟自动抓取':'Actualisation toutes les 3 min',
+      '暂无频道':'Aucun canal','添加结果':'Ajouter un résultat','保存结果':'Enregistrer','删除频道':'Supprimer le canal','来源':'Source','更新于':'Mis à jour',
+      '未抓取过':'Jamais récupéré','抓取失败':'Échec','仅管理员可管理频道':'Seuls les admins gèrent les canaux','抓取中…':'Récupération…',
+      '自动抓取由服务端每3分钟执行一次':'Le serveur récupère toutes les 3 min','抓取到的网页正文会显示在这里':'Le contenu récupéré s’affiche ici'},
+    'ja':{'投票 / 评分':'投票 / 評価','投票 / 评分广场':'投票・評価ハブ','所有正在进行的互动都在这里':'進行中の投票と評価はすべてここに',
+      '选举':'選挙','选举频道':'選挙チャンネル','选举结果':'選挙結果','新建频道':'チャンネルを追加','频道名称':'チャンネル名','数据来源':'データソース',
+      '抓取网址':'取得URL','手动输入':'手動入力','立即抓取':'今すぐ取得','抓取时间':'取得時刻','每3分钟自动抓取':'3分ごとに自動取得',
+      '暂无频道':'チャンネルがありません','添加结果':'結果を追加','保存结果':'結果を保存','删除频道':'チャンネルを削除','来源':'ソース','更新于':'更新',
+      '未抓取过':'未取得','抓取失败':'取得失敗','仅管理员可管理频道':'チャンネル管理は管理者のみ','抓取中…':'取得中…',
+      '自动抓取由服务端每3分钟执行一次':'サーバーが3分ごとに自動取得します','抓取到的网页正文会显示在这里':'取得した本文がここに表示されます'},
+    'ko':{'投票 / 评分':'투표 / 평가','投票 / 评分广场':'투표·평가 허브','所有正在进行的互动都在这里':'진행 중인 투표와 평가가 모두 여기에',
+      '选举':'선거','选举频道':'선거 채널','选举结果':'선거 결과','新建频道':'채널 추가','频道名称':'채널 이름','数据来源':'데이터 출처',
+      '抓取网址':'가져올 주소','手动输入':'수동 입력','立即抓取':'지금 가져오기','抓取时间':'가져온 시각','每3分钟自动抓取':'3분마다 자동 가져오기',
+      '暂无频道':'채널이 없습니다','添加结果':'결과 추가','保存结果':'결과 저장','删除频道':'채널 삭제','来源':'출처','更新于':'업데이트',
+      '未抓取过':'가져온 적 없음','抓取失败':'가져오기 실패','仅管理员可管理频道':'관리자만 채널을 관리할 수 있습니다','抓取中…':'가져오는 중…',
+      '自动抓取由服务端每3分钟执行一次':'서버가 3분마다 자동으로 가져옵니다','抓取到的网页正文会显示在这里':'가져온 본문이 여기에 표시됩니다'},
+    'de':{'投票 / 评分':'Abstimmung / Bewertung','投票 / 评分广场':'Abstimmungs-Hub','所有正在进行的互动都在这里':'Alle laufenden Umfragen und Bewertungen',
+      '选举':'Wahlen','选举频道':'Wahlkanäle','选举结果':'Wahlergebnisse','新建频道':'Neuer Kanal','频道名称':'Kanalname','数据来源':'Datenquelle',
+      '抓取网址':'Abruf-URL','手动输入':'Manuelle Eingabe','立即抓取':'Jetzt abrufen','抓取时间':'Abgerufen am','每3分钟自动抓取':'Alle 3 Minuten automatisch',
+      '暂无频道':'Noch keine Kanäle','添加结果':'Ergebnis hinzufügen','保存结果':'Ergebnis speichern','删除频道':'Kanal löschen','来源':'Quelle','更新于':'Aktualisiert',
+      '未抓取过':'Noch nie abgerufen','抓取失败':'Abruf fehlgeschlagen','仅管理员可管理频道':'Nur Admins verwalten Kanäle','抓取中…':'Wird abgerufen…',
+      '自动抓取由服务端每3分钟执行一次':'Server ruft alle 3 Minuten automatisch ab','抓取到的网页正文会显示在这里':'Abgerufener Text erscheint hier'}
+  };
+  /* 补充词条：选举页细节文案，英文包作为缺省 */
+  const MORE={
+    'zh-CN':{'刚刚':'刚刚','分钟前':' 分钟前','编辑频道':'编辑频道','预设来源':'预设来源','删除频道？':'删除频道？','抓取网址 需以 http:// 或 https:// 开头':'抓取网址需以 http:// 或 https:// 开头'},
+    'zh-TW':{'刚刚':'剛剛','分钟前':' 分鐘前','编辑频道':'編輯頻道','预设来源':'預設來源','删除频道？':'刪除頻道？','抓取网址 需以 http:// 或 https:// 开头':'抓取網址需以 http:// 或 https:// 開頭'},
+    'en':{'刚刚':'just now','分钟前':' min ago','编辑频道':'Edit channel','预设来源':'Preset sources','删除频道？':'Delete channel?','抓取网址 需以 http:// 或 https:// 开头':'URL must start with http:// or https://'},
+    'fr':{'刚刚':'à l’instant','分钟前':' min','编辑频道':'Modifier le canal','预设来源':'Sources prédéfinies','删除频道？':'Supprimer le canal ?','抓取网址 需以 http:// 或 https:// 开头':'L’URL doit commencer par http:// ou https://'},
+    'ja':{'刚刚':'たった今','分钟前':' 分前','编辑频道':'チャンネルを編集','预设来源':'プリセット元','删除频道？':'チャンネルを削除しますか？','抓取网址 需以 http:// 或 https:// 开头':'URLは http:// または https:// で始めてください'},
+    'ko':{'刚刚':'방금','分钟前':'분 전','编辑频道':'채널 편집','预设来源':'미리 설정된 출처','删除频道？':'채널을 삭제할까요?','抓取网址 需以 http:// 或 https:// 开头':'주소는 http:// 또는 https:// 로 시작해야 합니다'},
+    'de':{'刚刚':'gerade eben','分钟前':' Min.','编辑频道':'Kanal bearbeiten','预设来源':'Voreinstellungen','删除频道？':'Kanal löschen?','抓取网址 需以 http:// 或 https:// 开头':'URL muss mit http:// oder https:// beginnen'}
+  };
+  /* 选举要点展示：开票率 / 候选人表格（七语） */
+  const FACTS={
+    'zh-CN':{'开票率':'开票率','候选人':'候选人','政党':'政党','得票率':'得票率','票数':'票数','更新时间':'更新时间','查看原始信息':'查看原始信息'},
+    'zh-TW':{'开票率':'開票率','候选人':'候選人','政党':'政黨','得票率':'得票率','票数':'票數','更新时间':'更新時間','查看原始信息':'查看原始資訊'},
+    'en':{'开票率':'Turnout','候选人':'Candidate','政党':'Party','得票率':'Vote share','票数':'Votes','更新时间':'Updated','查看原始信息':'View raw information'},
+    'fr':{'开票率':'Participation','候选人':'Candidat','政党':'Parti','得票率':'Part des voix','票数':'Voix','更新时间':'Mis à jour','查看原始信息':'Voir les informations brutes'},
+    'ja':{'开票率':'投票率','候选人':'候補者','政党':'政党','得票率':'得票率','票数':'票数','更新时间':'更新時刻','查看原始信息':'元情報を表示'},
+    'ko':{'开票率':'투표율','候选人':'후보자','政党':'정당','得票率':'득표율','票数':'득표수','更新时间':'업데이트','查看原始信息':'원본 정보 보기'},
+    'de':{'开票率':'Wahlbeteiligung','候选人':'Kandidat','政党':'Partei','得票率':'Stimmenanteil','票数':'Stimmen','更新时间':'Aktualisiert','查看原始信息':'Rohdaten anzeigen'}
+  };
+  /* 地区 / IP / 人机验证 / 评论图片（七语） */
+  const SECURITY={
+    'zh-CN':{'所在国家 / 地区':'所在国家 / 地区','请选择所在地区':'请选择所在地区','人机验证':'人机验证','请输入图中算式结果':'请输入图中算式结果','换一张':'换一张','请完成下方算式':'请完成下方算式','输入计算结果':'输入计算结果','检测到 IP 在 3 分钟内频繁变动':'检测到 IP 在 3 分钟内频繁变动','所在地区':'所在地区','发图片':'发图片','一条评论最多 4 张图片':'一条评论最多 4 张图片'},
+    'zh-TW':{'所在国家 / 地区':'所在國家 / 地區','请选择所在地区':'請選擇所在地區','人机验证':'人機驗證','请输入图中算式结果':'請輸入圖中算式結果','换一张':'換一張','请完成下方算式':'請完成下方算式','输入计算结果':'輸入計算結果','检测到 IP 在 3 分钟内频繁变动':'偵測到 IP 在 3 分鐘內頻繁變動','所在地区':'所在地區','发图片':'傳圖片','一条评论最多 4 张图片':'一則留言最多 4 張圖片'},
+    'en':{'所在国家 / 地区':'Country / Region','请选择所在地区':'Select your region','人机验证':'Human verification','请输入图中算式结果':'Enter the calculation result','换一张':'Refresh','请完成下方算式':'Solve the calculation below','输入计算结果':'Enter the result','检测到 IP 在 3 分钟内频繁变动':'IP changed across regions too often in 3 minutes','所在地区':'Region','发图片':'Add image','一条评论最多 4 张图片':'Up to 4 images per comment'},
+    'fr':{'所在国家 / 地区':'Pays / Région','请选择所在地区':'Choisissez votre région','人机验证':'Vérification humaine','请输入图中算式结果':'Saisissez le résultat','换一张':'Actualiser','请完成下方算式':'Résolvez le calcul ci-dessous','输入计算结果':'Saisissez le résultat','检测到 IP 在 3 分钟内频繁变动':'IP ayant changé de région trop souvent en 3 minutes','所在地区':'Région','发图片':'Ajouter une image','一条评论最多 4 张图片':'4 images maximum par commentaire'},
+    'ja':{'所在国家 / 地区':'国・地域','请选择所在地区':'地域を選択','人机验证':'人間確認','请输入图中算式结果':'計算結果を入力','换一张':'別の画像','请完成下方算式':'下の計算を解いてください','输入计算结果':'結果を入力','检测到 IP 在 3 分钟内频繁变动':'3分以内にIPが頻繁に変化しました','所在地区':'地域','发图片':'画像を追加','一条评论最多 4 张图片':'コメントあたり最大4枚'},
+    'ko':{'所在国家 / 地区':'국가 / 지역','请选择所在地区':'지역을 선택하세요','人机验证':'사람 확인','请输入图中算式结果':'계산 결과를 입력하세요','换一张':'다른 이미지','请完成下方算式':'아래 계산을 풀어주세요','输入计算结果':'결과 입력','检测到 IP 在 3 分钟内频繁变动':'3분 내 IP 지역이 자주 변경됨','所在地区':'지역','发图片':'사진 추가','一条评论最多 4 张图片':'댓글당 최대 4장'},
+    'de':{'所在国家 / 地区':'Land / Region','请选择所在地区':'Region auswählen','人机验证':'Menschenprüfung','请输入图中算式结果':'Ergebnis eingeben','换一张':'Neu laden','请完成下方算式':'Berechnung unten lösen','输入计算结果':'Ergebnis eingeben','检测到 IP 在 3 分钟内频繁变动':'IP-Wechsel zwischen Regionen in 3 Minuten','所在地区':'Region','发图片':'Bild hinzufügen','一条评论最多 4 张图片':'Maximal 4 Bilder pro Kommentar'}
+  };
+  Object.keys(SECURITY).forEach(l=>{PACKS[l]=PACKS[l]||{};Object.assign(PACKS[l],SECURITY[l]);});
+  Object.keys(FACTS).forEach(l=>{PACKS[l]=PACKS[l]||{};Object.assign(PACKS[l],FACTS[l]);});
+  Object.keys(MORE).forEach(l=>{PACKS[l]=PACKS[l]||{};Object.assign(PACKS[l],MORE[l]);});
+  Object.keys(EXTRA).forEach(l=>{PACKS[l]=PACKS[l]||{};Object.assign(PACKS[l],EXTRA[l]);});
   let lang='zh-CN';
   try{const v=localStorage.getItem(LKEY);if(v&&PACKS[v])lang=v}catch(e){}
-  const tr=s=>{const k=String(s==null?'':s).trim();return (PACKS[lang]&&PACKS[lang][k])||k};
+  const tr=s=>{const k=String(s==null?'':s).trim();
+    return (PACKS[lang]&&PACKS[lang][k])||(PACKS['en']&&PACKS['en'][k])||k};
+  const HTML_LANG={'zh-CN':'zh-CN','zh-TW':'zh-Hant','en':'en','fr':'fr','ja':'ja','ko':'ko','de':'de'};
   function applyLang(root){
     root=root||document;
-    document.documentElement.lang=lang==='zh-TW'?'zh-Hant':lang==='en'?'en':lang==='fr'?'fr':'zh-CN';
+    document.documentElement.lang=HTML_LANG[lang]||'zh-CN';
     const sel=document.getElementById('langSel'); if(sel)sel.value=lang;
     root.querySelectorAll('[data-i18n]').forEach(el=>{
       const key=el.getAttribute('data-i18n');
